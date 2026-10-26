@@ -10,3 +10,6 @@ app/static/uploads/*
 !app/static/uploads/.gitkeep
 *.log
 .python/
+
+# Dữ liệu ngoài tải về cho thí nghiệm (xem docs/guides/real-data-experiment.md)
+data/external/
