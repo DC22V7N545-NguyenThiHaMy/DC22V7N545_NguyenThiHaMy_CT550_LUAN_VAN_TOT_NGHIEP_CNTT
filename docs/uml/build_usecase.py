@@ -38,6 +38,7 @@ CASES = {
     'track': 'Theo dõi đơn hàng', 'cancel': 'Hủy đơn hàng', 'pay_again': 'Thanh toán lại đơn', 'order_mail': 'Gửi email xác nhận đơn',
     'paid_report': 'Báo đã chuyển khoản', 'request_return': 'Yêu cầu đổi trả và theo dõi hoàn tiền',
     'selected': 'Đặt riêng các món đã chọn', 'points_use': 'Dùng điểm thưởng', 'warranty_req': 'Gửi yêu cầu bảo hành',
+    'received': 'Xác nhận đã nhận hàng',
     # AI
     'for_you': 'Xem gợi ý Dành riêng cho bạn', 'session': 'Xem gợi ý theo phiên', 'similar': 'Xem sản phẩm tương tự', 'also': 'Xem món người khác cũng quan tâm', 'outfit': 'Xem gợi ý phối đồ', 'semantic': 'Tìm bằng câu mô tả',
     'image': 'Tìm bằng ảnh', 'quiz': 'Chọn sở thích (trắc nghiệm phong cách)', 'reason': 'Xem lý do gợi ý', 'dismiss': 'Ẩn gợi ý hoặc hoàn tác', 'assistant': 'Hỏi trợ lý mua sắm',
@@ -50,6 +51,7 @@ CASES = {
     'campaigns': 'Quản lý email marketing mô phỏng', 'broadcasts': 'Gửi thông báo trong ứng dụng', 'moderation': 'Kiểm duyệt đánh giá',
     'returns': 'Xử lý đổi trả và hoàn tiền mô phỏng', 'members': 'Quản lý thành viên và điểm',
     'media': 'Quản lý thư viện media', 'settings': 'Quản lý cài đặt và SEO', 'reconciliation': 'Đối soát thanh toán', 'segments': 'Phân nhóm khách',
+    'admin_log': 'Xem nhật ký hoạt động',
     'embed': 'Tạo đặc trưng CLIP', 'cf': 'Xây lại mô hình hành vi', 'evaluate': 'Đánh giá mô hình', 'config': 'Cấu hình mô hình gợi ý', 'experiment': 'Thí nghiệm A/B',
     'analytics': 'Xem thống kê', 'dataset': 'Kiểm tra chất lượng dữ liệu', 'export': 'Xuất báo cáo Excel và CSV', 'methodology': 'Xem phương pháp và bằng chứng', 'audit': 'Xem nhật ký và hoàn tác cấu hình',
 }
@@ -74,12 +76,13 @@ DIAGRAMS = [
      'extend': [('keyword', 'browse'), ('review_photo', 'review')], 'generalize': [('customer', 'guest')]},
     {'title': 'UC03 Đặt hàng và thanh toán', 'left': ['customer'], 'right': ['smtp', 'bank', 'payos'],
      # POST /api/orders (whole cart) or /api/orders/selected (ticked items), with points_to_use; warranty from an order line.
+     # Only the customer completes a shipped order (POST /api/orders/{id}/received; owner, 18/12/2026).
      'cases': [('order_mail', 1, 0), ('shipping', 1, 1), ('voucher', 1, 2), ('selected', 1, 3), ('checkout', 0, 3.5), ('points_use', 1, 4), ('pay_cod', 1, 5), ('pay_qr', 1, 6), ('pay_os', 1, 7),
-               ('cancel', 1, 8), ('track', 0, 9), ('pay_again', 1, 9), ('paid_report', 1, 10), ('request_return', 0, 10.5), ('warranty_req', 0, 11.5)],
+               ('cancel', 1, 8), ('track', 0, 9), ('pay_again', 1, 9), ('paid_report', 1, 10), ('request_return', 0, 10.5), ('received', 1, 11), ('warranty_req', 0, 11.5)],
      'uses': [('customer', 'checkout'), ('customer', 'track'), ('customer', 'request_return'), ('customer', 'warranty_req'), ('smtp', 'order_mail'), ('payos', 'pay_os'), ('bank', 'pay_qr')],
      'include': [('checkout', 'shipping'), ('checkout', 'order_mail')],
      'extend': [('selected', 'checkout'), ('voucher', 'checkout'), ('points_use', 'checkout'), ('pay_cod', 'checkout'), ('pay_qr', 'checkout'), ('pay_os', 'checkout'),
-                ('cancel', 'track'), ('pay_again', 'track'), ('paid_report', 'track')]},
+                ('cancel', 'track'), ('pay_again', 'track'), ('paid_report', 'track'), ('received', 'track')]},
     {'title': 'UC04 Nhận gợi ý và tìm kiếm thông minh', 'left': ['guest', 'customer'], 'right': ['llm'],
      'cases': [('for_you', 0, 0), ('reason', 1, 0), ('dismiss', 1, 1), ('session', 0, 1), ('similar', 0, 2), ('also', 0, 3), ('outfit', 0, 4), ('semantic', 0, 5), ('quiz', 0, 6), ('assistant', 0, 7), ('image', 0, 8)],
      'uses': [('guest', 'for_you'), ('guest', 'session'), ('guest', 'similar'), ('guest', 'also'), ('guest', 'outfit'), ('guest', 'semantic'), ('guest', 'quiz'), ('guest', 'assistant'), ('customer', 'image'), ('llm', 'assistant')],
@@ -88,13 +91,16 @@ DIAGRAMS = [
      # One actor, drawn on both sides of the box: the left view reaches the left column, the right view the right column, so
      # no line crosses the box. The four «extend» cases sit at the foot of the right column, level with the case they extend,
      # so the right-hand view reaches only the ten cases above them and no line passes through another ellipse.
+     # "Xem nhật ký hoạt động" (/quan-tri/nhat-ky, GET /api/admin/audit; owner, 19/12/2026) sits under the settings, in the
+     # same Hệ thống group of the sidebar; the cases below it moved down one row.
      'cases': [('dashboard', 0, 0), ('taxonomy', 0, 1), ('stock', 0, 2), ('suppliers', 0, 3), ('returns', 0, 4), ('warranty_admin', 0, 5),
-               ('reconciliation', 0, 6), ('moderation', 0, 7), ('members', 0, 8), ('settings', 0, 9), ('users', 0, 10), ('products', 0, 11.5), ('orders', 0, 13),
+               ('reconciliation', 0, 6), ('moderation', 0, 7), ('members', 0, 8), ('settings', 0, 9), ('admin_log', 0, 10), ('users', 0, 11),
+               ('products', 0, 12.5), ('orders', 0, 14),
                ('vouchers', 1, 0), ('sales', 1, 1), ('collections_admin', 1, 2), ('editorial', 1, 3), ('web_content', 1, 4), ('campaigns', 1, 5),
                ('broadcasts', 1, 6), ('segments', 1, 7), ('interactions', 1, 8), ('media', 1, 9),
-               ('lock', 1, 10), ('upload', 1, 11), ('import_csv', 1, 12), ('confirm_pay', 1, 13)],
+               ('lock', 1, 11), ('upload', 1, 12), ('import_csv', 1, 13), ('confirm_pay', 1, 14)],
      'uses': [('admin', case) for case in ('dashboard', 'taxonomy', 'stock', 'suppliers', 'returns', 'warranty_admin',
-                                          'reconciliation', 'moderation', 'members', 'settings', 'users', 'products', 'orders')]
+                                          'reconciliation', 'moderation', 'members', 'settings', 'admin_log', 'users', 'products', 'orders')]
              + [('admin_right', case) for case in ('vouchers', 'sales', 'collections_admin', 'editorial', 'web_content',
                                                   'campaigns', 'broadcasts', 'segments', 'interactions', 'media')],
      'extend': [('lock', 'users'), ('upload', 'products'), ('import_csv', 'products'), ('confirm_pay', 'orders')]},

@@ -112,6 +112,10 @@ class Builder:
         source['ownedElements'].append(item)
         return item
 
+# The background thread of main.py (sweep_orders): unpaid online orders past their window are cancelled and, since 18/12/2026,
+# orders still "Đang giao" 7 days after shipping that the customer did not confirm are completed.
+SWEEP = 'Luồng quét đơn (hủy đơn quá hạn, tự hoàn thành đơn)'
+
 def bottom(view):
     return view['top'] + view['height']
 
@@ -123,7 +127,8 @@ def mid_y(view):
 
 def components(builder):
     """KT01 — Hình 3.1: every arrow is a «use» dependency (dashed, open head) from the part that calls to the part it calls.
-    main.py runs the lifespan (starts the warm-up threads and the unpaid-order sweep) and the origin-check middleware; routes only declare
+    main.py runs the lifespan (starts the warm-up threads and the order sweep, which cancels unpaid orders past their window and, since
+    18/12/2026, completes orders the customer did not confirm 7 days after shipping) and the origin-check middleware; routes only declare
     endpoints and call services; the AI jobs are started by a service (services/admin/ai.py, run_task); the shopping assistant is a service
     (app/services/assistant/) and calls the LLM from there. core (settings, engine, Base) sits under the models and opens the database."""
     d = Diagram(builder, 'UMLComponentDiagram', 'KT01 Sơ đồ thành phần của hệ thống HỲ.MA')
@@ -135,7 +140,7 @@ def components(builder):
     app = d.box('app', C, 'Ứng dụng FastAPI', 450, app_top, 860, h=100)  # height fixed below
     mw = d.box('mw', C, 'main.py · khởi động và middleware kiểm tra nguồn gốc', 450, app_top + 44, 500, inside='app')
     row2 = bottom(mw) + 46
-    sweep = d.box('sweep', C, 'Luồng hủy đơn quá hạn', 105, row2, 130, inside='app')
+    sweep = d.box('sweep', C, SWEEP, 105, row2, 130, inside='app')
     routes = d.box('routes', C, 'Routes (auth, pages, shop, admin) · cookie hyma_session · current_user / admin_user theo từng route',
                    450, row2, 480, inside='app')
     warm = d.box('warm', C, 'Luồng nạp sẵn gợi ý và CLIP', 805, row2, 130, inside='app')
@@ -210,7 +215,7 @@ def deployment(builder):
     top = bottom(vite) + 50
     uvicorn = d.box('uvicorn', N, 'Uvicorn (cổng 8010)', U, top, 250, h=100, inside='machine')
     y = top + 10 + 12 + LINE_H + 8
-    for key, name in (('app', 'Ứng dụng FastAPI'), ('jobs', 'Luồng tác vụ AI'), ('sweep', 'Luồng hủy đơn quá hạn'),
+    for key, name in (('app', 'Ứng dụng FastAPI'), ('jobs', 'Luồng tác vụ AI'), ('sweep', SWEEP),
                       ('warm_rec', 'Luồng nạp sẵn mô hình gợi ý'), ('warm', 'Luồng nạp sẵn CLIP')):
         view = d.box(key, C, name, U - 5, y, 214, inside='uvicorn')
         y = bottom(view) + 12
