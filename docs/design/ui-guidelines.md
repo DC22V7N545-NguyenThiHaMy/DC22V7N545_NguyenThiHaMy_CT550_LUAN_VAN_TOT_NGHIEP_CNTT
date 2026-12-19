@@ -743,7 +743,7 @@ Người dùng gửi ảnh bộ giao diện Style+ và yêu cầu: giữ nhận 
 - Header không còn chế độ trong suốt trên trang chủ.
 - **Header trở lại kiểu thẻ trắng bo góc nổi (như trước đợt Style+), theo yêu cầu người dùng.** Giữ menu mới (Trang chủ · Sản phẩm ▾ · Bộ sưu tập · Ưu đãi · Cảm hứng · ✦ Gợi ý AI), số đếm yêu thích và giỏ, avatar tròn. Trong `plus.css` chỉ còn kiểu cho số đếm và avatar. Thanh thông báo trên cùng vẫn bỏ.
 
-**Trở lại phong cách 06/11 (08/11/2026, theo yêu cầu người dùng; mốc so sánh: ảnh trong `artifacts/screens-2026-11-06`, chụp 22:20 06/11, trước commit f35a183).** Giữ nguyên bảng màu hiện tại (token `--hyma-*`) và banner 4 ảnh của trang chủ (`HomeHero.tsx` không đổi).
+**Trở lại phong cách 06/11 (08/11/2026, theo yêu cầu người dùng; mốc so sánh: ảnh trong `artifacts/screens-2026-11-06`, chụp 22:20 06/11, trước commit 534dbd7).** Giữ nguyên bảng màu hiện tại (token `--hyma-*`) và banner 4 ảnh của trang chủ (`HomeHero.tsx` không đổi).
 - **Chữ:** tiêu đề trang 46–112 px, tiêu đề mục 36–64 px, tên sản phẩm 38–64 px (chữ có chân, như 06/11). Các luật thu nhỏ của đợt 08/11 (vòng 1–4) và kiểu chữ đậm không chân của Style+ đã bỏ.
 - **Thanh thông báo:** bản đầy đủ (TUYỂN CHỌN HỲ.MA · dòng chạy có nhãn · liên kết đổi trả/bộ sưu tập · đếm 01/06 · nút tạm dừng), nền tối của bảng màu, bông hoa HỲ.MA thay ✳.
 - **Header:** giữ thẻ trắng bo góc với menu mới, số đếm yêu thích/giỏ và avatar.

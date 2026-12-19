@@ -1,6 +1,6 @@
 # Nghiệm thu tổng hợp HỲ.MA
 
-Ngày 07/12/2026, giờ Việt Nam (UTC+7). Nhánh `feature/nera-ai-commerce-3d`. Mốc đã nghiệm thu `5faa96249c2079456075cfe510b9dcbd8fd35fb9`. Các bản sửa của lượt này được kiểm thử trong working tree và các bản sao cô lập.
+Ngày 07/12/2026, giờ Việt Nam (UTC+7). Nhánh `feature/nera-ai-commerce-3d`. Mốc đã nghiệm thu `dc46e30edc4491596e4e926518f240d4b4e1e28c`. Các bản sửa của lượt này được kiểm thử trong working tree và các bản sao cô lập.
 
 ## Kết luận và phạm vi
 
@@ -92,7 +92,7 @@ Kiểm tra bảo mật theo phạm vi ứng dụng gồm ràng buộc quyền se
 | Mức | Việc còn lại | Điều kiện |
 |---|---|---|
 | Trước vận hành thực tế | OAuth Google/Facebook, SMTP và payOS với dịch vụ bên ngoài | Các ca hiện có dùng mock hoặc outbox. Cần cấu hình thử riêng, tài khoản kiểm thử và phê duyệt gọi dịch vụ. |
-| Trước vận hành thực tế | Khởi động bản sửa và quyết định bật tác vụ thanh toán quá hạn | Mốc startup được duyệt trước là commit `5faa962`. Lập cửa sổ, sao lưu mốc `0031` và diễn tập khôi phục độc lập trước khi vận hành tiếp. Chỉ bật tác vụ nền sau khi duyệt phạm vi các đơn có thể đổi trạng thái. |
+| Trước vận hành thực tế | Khởi động bản sửa và quyết định bật tác vụ thanh toán quá hạn | Mốc startup được duyệt trước là commit `dc46e30`. Lập cửa sổ, sao lưu mốc `0031` và diễn tập khôi phục độc lập trước khi vận hành tiếp. Chỉ bật tác vụ nền sau khi duyệt phạm vi các đơn có thể đổi trạng thái. |
 | Theo nhu cầu triển khai | CLIP encoder thật, tìm bằng ảnh/ngữ nghĩa và chatbot dùng LLM thật | Lượt này xác minh pipeline xếp hạng với vector có sẵn và trợ lý quy tắc. Encoder thật và LLM thật cần cache hoặc dịch vụ của môi trường độc lập để xác minh thêm. |
 | Tối ưu | Dung lượng chunk React | Vite xây thành công và có cảnh báo kích thước. Có thể đánh giá hiệu năng trên thiết bị mục tiêu trước khi tối ưu code-splitting. |
 | Đóng gói tài liệu | Ảnh ERD toàn bộ schema | Đã bổ sung sơ đồ và ràng buộc `0031` trong tài liệu kiến trúc. Tệp StarUML và ảnh cũ được ghi nhãn là tư liệu để dùng đúng mốc khi trích vào luận văn. |
@@ -109,4 +109,4 @@ Hướng dẫn tái lập nội bộ. Dùng bản sao không có `.env` thật, 
 - `docs/uml/README.md`
 - Báo cáo tổng hợp này.
 
-Hai báo cáo đã tạo ở các lượt trước vẫn là tệp cục bộ, gồm [startup](kiem-thu-startup-thong-thuong-hyma-0031-2026-12-07.md) và [chuẩn bị kiểm thử gợi ý](chuan-bi-kiem-thu-goi-y-chi-doc-hyma-0031-2026-12-07.md). Chuyển duyệt diff và danh sách tệp trước khi tạo commit. Git HEAD vẫn ở `5faa962`. Không stage, commit, push hoặc merge trong lượt này.
+Hai báo cáo đã tạo ở các lượt trước vẫn là tệp cục bộ, gồm [startup](kiem-thu-startup-thong-thuong-hyma-0031-2026-12-07.md) và [chuẩn bị kiểm thử gợi ý](chuan-bi-kiem-thu-goi-y-chi-doc-hyma-0031-2026-12-07.md). Chuyển duyệt diff và danh sách tệp trước khi tạo commit. Git HEAD vẫn ở `dc46e30`. Không stage, commit, push hoặc merge trong lượt này.

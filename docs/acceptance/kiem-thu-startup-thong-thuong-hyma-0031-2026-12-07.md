@@ -8,7 +8,7 @@ Ngày 07/12/2026, giờ Việt Nam (UTC+7).
 
 | Hạng mục | Kết quả xác minh |
 |---|---|
-| Phiên bản Git | `5faa96249c2079456075cfe510b9dcbd8fd35fb9` trên `feature/nera-ai-commerce-3d`. Working tree và index sạch trước khi chạy và sau khi dừng, trước khi lưu báo cáo này. |
+| Phiên bản Git | `dc46e30edc4491596e4e926518f240d4b4e1e28c` trên `feature/nera-ai-commerce-3d`. Working tree và index sạch trước khi chạy và sau khi dừng, trước khi lưu báo cáo này. |
 | Đích PostgreSQL | `127.0.0.1:5432/hyma`, PostgreSQL 17.11, schema `public`. Snapshot chạy trong giao dịch `REPEATABLE READ READ ONLY`. |
 | Alembic | Revision database `0031`, head mã nguồn duy nhất `0031`, revision cha `0030`. |
 | Tiến trình và kết nối | Cổng `8010` trống. Không tìm thấy tiến trình ứng dụng liên quan đang chạy, không có kết nối khác tới `hyma` hoặc giao dịch đã chuẩn bị tại thời điểm kiểm tra. |

@@ -2,7 +2,7 @@
 
 **Ngày:** 07/11/2026.
 
-**Phạm vi:** mọi thay đổi chưa commit kể từ commit `f35a183` (07/11/2026 02:58, “NÉRA Modern Atelier…”).
+**Phạm vi:** mọi thay đổi chưa commit kể từ commit `534dbd7` (07/11/2026 02:58, “NÉRA Modern Atelier…”).
 
 **Tài liệu kèm theo:**
 - Ma trận phạm vi: [docs/architecture/scope-matrix.md](../architecture/scope-matrix.md), sinh từ mã nguồn bằng `docs/architecture/build_scope_matrix.py`.
@@ -36,7 +36,7 @@ Các luồng ghi dữ liệu thật (đặt hàng, hủy, đổi mật khẩu, n
 
 | Đợt | Nội dung | Trạng thái | Bằng chứng |
 |---|---|---|---|
-| 0 · Baseline & an toàn | Chạy app, chụp màn hình, xác định API AI thật, theme, route, nguồn số liệu | Đạt | Ảnh “trước” dựng lại từ bundle của `f35a183`; ma trận phạm vi đối chiếu 113 lời gọi API với OpenAPI của FastAPI (0 sai). Thay đổi backend liệt kê riêng ở mục 6 |
+| 0 · Baseline & an toàn | Chạy app, chụp màn hình, xác định API AI thật, theme, route, nguồn số liệu | Đạt | Ảnh “trước” dựng lại từ bundle của `534dbd7`; ma trận phạm vi đối chiếu 113 lời gọi API với OpenAPI của FastAPI (0 sai). Thay đổi backend liệt kê riêng ở mục 6 |
 | 1 · Design system | Token màu/chữ/khoảng cách/bo góc, sáng/tối; button, card, form, toast, modal, table, skeleton, empty state; header/footer/admin | Đạt (đợt trước) | `scripts/build_brown_theme.py` kiểm tra tương phản WCAG AA; axe sạch ở nền sáng và tối |
 | 2 · Shopping core | Trang chủ, danh mục, chi tiết, giỏ khách/đăng nhập, thanh toán | Đạt | Test backend về lọc, giỏ, tồn kho, voucher, phí giao, phương thức thanh toán, trạng thái đơn; kiểm tra 320/390/768/1440 px |
 | 3 · AI-first | Gợi ý trang chủ, khách và người đăng nhập, “Dành cho bạn”; trang chi tiết tách CLIP/CF/Hybrid; tìm bằng ảnh chỉ CLIP; lý do, dự phòng, cold-start, phản hồi | Đạt | `reason_code` trên mọi gợi ý (có test); tìm bằng ảnh thử với CLIP thật; “Không quan tâm” chỉ ghi khi máy chủ nhận |
@@ -106,11 +106,11 @@ Các luồng ghi dữ liệu thật (đặt hàng, hủy, đổi mật khẩu, n
 
 **Ảnh trước/sau:**
 - 17 cặp ảnh (8 trang khách ở 1440 px, 3 ở 390 px, 6 trang quản trị).
-- “Trước” là bundle JS/CSS của `f35a183`, chạy trên cùng máy chủ và cùng dữ liệu.
+- “Trước” là bundle JS/CSS của `534dbd7`, chạy trên cùng máy chủ và cùng dữ liệu.
 - Ảnh chụp ở chế độ giảm chuyển động, để không bắt nhầm khung giữa hiệu ứng.
 - Xem tại trang báo cáo riêng tư: https://claude.ai/artifact/M1nsh1Sobzn1np1dvpWoUk (người khác chỉ mở được sau khi được chia sẻ).
 
-## 5. Changelog theo route (so với `f35a183`)
+## 5. Changelog theo route (so với `534dbd7`)
 
 | Route | Thay đổi |
 |---|---|

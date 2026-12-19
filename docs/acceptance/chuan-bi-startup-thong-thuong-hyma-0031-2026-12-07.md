@@ -6,7 +6,7 @@ Ngày 07/12/2026, giờ Việt Nam (UTC+7).
 
 ## 1. Danh sách tệp đề nghị đưa vào commit
 
-Git HEAD lúc rà soát là `0ae1599`, vùng stage trống. Có **63 tệp** thay đổi hoặc mới trước khi lưu báo cáo này. Bản build React chạy trong thư mục tạm bằng lệnh TypeScript và Vite của dự án. Cả **27 tệp** đầu ra khớp SHA-256 với tệp đang đặt trong `app/static/dist/`. Cần đưa **22 thay đổi build** dưới đây vào cùng phiên bản với mã nguồn. Năm chunk còn lại của build đã được Git theo dõi với nội dung tương ứng. Các tệp build cũ ngoài đầu ra hiện hành được giữ nguyên.
+Git HEAD lúc rà soát là `98c7a46`, vùng stage trống. Có **63 tệp** thay đổi hoặc mới trước khi lưu báo cáo này. Bản build React chạy trong thư mục tạm bằng lệnh TypeScript và Vite của dự án. Cả **27 tệp** đầu ra khớp SHA-256 với tệp đang đặt trong `app/static/dist/`. Cần đưa **22 thay đổi build** dưới đây vào cùng phiên bản với mã nguồn. Năm chunk còn lại của build đã được Git theo dõi với nội dung tương ứng. Các tệp build cũ ngoài đầu ra hiện hành được giữ nguyên.
 
 ### Mã ứng dụng và migration (20 tệp)
 

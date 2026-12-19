@@ -2,7 +2,7 @@
 
 **Ngày:** 08/11/2026.
 
-**Phạm vi:** mọi thay đổi chưa commit kể từ commit `15356ef` (07/11/2026 21:07, “NÉRA: nghiệm thu mục 9–17…”). Gồm ba phần:
+**Phạm vi:** mọi thay đổi chưa commit kể từ commit `037b4df` (07/11/2026 21:07, “NÉRA: nghiệm thu mục 9–17…”). Gồm ba phần:
 1. Hiệu ứng mở trang **Soft Fade + Luxury Reveal** thay cho rèm 3D lúc tải trang.
 2. Thiết kế lại theo bài học bố cục Style+, đợt 1 rồi đợt 2–4. Vẫn giữ nhận diện NÉRA: nền #FAF8F5, đỏ rượu #582638, chữ #292323, nền phụ #F0E8E0, vàng đồng #B99D7D.
 3. Danh sách sản phẩm `docs/san_pham.docx`. Tài liệu này chỉ đọc dữ liệu, không thay đổi website.
@@ -36,7 +36,7 @@ Mọi kiểm tra trình duyệt của đợt này chạy trên **server cô lậ
 
 | Quy tắc | Đối chiếu | Kết quả |
 |---|---|---|
-| Không migrate/đổi database, endpoint, auth, payment, mô hình gợi ý, quyền admin, framework | `git diff 15356ef`: không tệp `.py`, `.sql` hay `requirements` nào trong `app/` thay đổi. Template `react.html` chỉ đổi phần màn chờ: bỏ lớp nhung, sửa chú thích. Không thêm thư viện | Đạt |
+| Không migrate/đổi database, endpoint, auth, payment, mô hình gợi ý, quyền admin, framework | `git diff 037b4df`: không tệp `.py`, `.sql` hay `requirements` nào trong `app/` thay đổi. Template `react.html` chỉ đổi phần màn chờ: bỏ lớp nhung, sửa chú thích. Không thêm thư viện | Đạt |
 | Không viết lại module AI chỉ vì UI; đọc API thật trước | Chỉ đổi tham số `k` của các lời gọi gợi ý sẵn có, đều trong giới hạn của backend (bảng dưới) | Đạt |
 | Không biến dữ liệu minh họa thành dữ liệu production; không ảnh AI giả sản phẩm | Ô danh mục lấy tên và số lượng từ `/api/storefront`, ảnh là sản phẩm phổ biến nhất của danh mục đó; danh mục không có hàng thì không hiện. Tồn kho theo size lấy từ `variants`. “Địa chỉ nhận hàng” đọc từ các đơn đã đặt. Không thêm ảnh nào | Đạt |
 | Không ghi số liệu là “mới nhất” nếu không có nguồn thật; luôn kèm thời điểm | Biểu đồ mới (Hit Rate, Coverage, CTR, chuyển đổi) đọc cùng API với bảng, dưới mốc “Số liệu lấy từ máy chủ lúc …”. Vị trí A/B chưa đủ ≥ 30 người xem và ≥ 200 lượt hiển thị thì bị làm mờ, ghi “Chưa đủ”, không được tô là tốt nhất. Không có câu “Hybrid tốt hơn” | Đạt |
@@ -118,15 +118,15 @@ Mọi kiểm tra trình duyệt của đợt này chạy trên **server cô lậ
 
 **LCP điện thoại.** Chrome 390 px, Slow 4G (RTT 150 ms, 1,6 Mbps), không cache, server cô lập. Chỉ giới hạn mạng, không giới hạn CPU: hôm nay máy bận nên số đo có CPU 4× dao động quá mạnh (xem mục 9 của nghiệm thu 07/11).
 
-| Trang | Trước (`15356ef`) | Sau mở trang, trước thiết kế lại | Bản cuối 08/11 | Phần tử LCP cuối |
+| Trang | Trước (`037b4df`) | Sau mở trang, trước thiết kế lại | Bản cuối 08/11 | Phần tử LCP cuối |
 |---|---|---|---|---|
 | `/` | 3,02–3,03 s | 2,82–2,86 s | 3,12–3,52 s (4 lần) | Ảnh hero |
 | `/san-pham` | 3,05–3,10 s | 3,12–3,16 s | 2,62–2,66 s | Đoạn mô tả đầu trang (trước là ảnh) |
 
-- Trang chủ chậm hơn 0,1–0,5 s so với `15356ef`. Đây là cái giá của việc chờ ảnh hero để ảnh luôn hiện trước chữ.
+- Trang chủ chậm hơn 0,1–0,5 s so với `037b4df`. Đây là cái giá của việc chờ ảnh hero để ảnh luôn hiện trước chữ.
 - Ở `/san-pham`, phần tử lớn nhất đổi từ ảnh sang đoạn chữ, nên hai con số không cùng thước đo.
 
-**Changelog theo route (so với `15356ef`)**
+**Changelog theo route (so với `037b4df`)**
 
 | Route | Thay đổi |
 |---|---|
@@ -154,7 +154,7 @@ Mọi kiểm tra trình duyệt của đợt này chạy trên **server cô lậ
 
 ## 8. Tồn tại chưa sửa hoặc chưa kiểm được
 
-1. LCP trang chủ trên điện thoại 3,1–3,5 s, chậm hơn khoảng 0,1–0,5 s so với `15356ef` (mục 6).
+1. LCP trang chủ trên điện thoại 3,1–3,5 s, chậm hơn khoảng 0,1–0,5 s so với `037b4df` (mục 6).
 2. Tìm bằng ảnh: nhánh có kết quả chưa chụp và kiểm bằng trình duyệt. Database tạm không có embedding CLIP. Tạo embedding sẽ ghi vào `data/embeddings/`, nên không làm.
 3. Mỗi sản phẩm chỉ có 1 ảnh, nên dải thumbnail ở trang chi tiết chưa xuất hiện.
 4. “Địa chỉ nhận hàng” chỉ đọc từ các đơn trước. Muốn có sổ địa chỉ thật (thêm, sửa, đặt mặc định) phải thêm bảng vào database, nằm ngoài phạm vi mục 14.

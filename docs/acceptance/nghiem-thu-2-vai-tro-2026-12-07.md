@@ -1,6 +1,6 @@
 # Nghiệm thu hai vai trò HỲ.MA · 07/12/2026
 
-Đối chiếu 15 tiêu chí ở mục 7 của tài liệu yêu cầu hai vai trò. Phạm vi triển khai theo kế hoạch bản gọn G0–G7 và quyết định D1–D7. Mốc trước thay đổi là commit `29dfbbb`. Kết quả dùng SQLite cô lập và PostgreSQL thử nghiệm riêng. Database `hyma` chỉ được đọc để sao lưu và xác minh số liệu. [Kế hoạch được duyệt](../../.claude/plans/2026-12-07-two-roles-compact.md) · [Báo cáo trước triển khai](https://github.com/DC22V7N545-NguyenThiHaMy/DC22V7N545_NguyenThiHaMy_LUAN_VAN/blob/f6565e6bac27bf5b09ed61c9fef31e78bc674d4e/BAO_CAO_KIEM_TRA_2_VAI_TRO.md)
+Đối chiếu 15 tiêu chí ở mục 7 của tài liệu yêu cầu hai vai trò. Phạm vi triển khai theo kế hoạch bản gọn G0–G7 và quyết định D1–D7. Mốc trước thay đổi là commit `f475c41`. Kết quả dùng SQLite cô lập và PostgreSQL thử nghiệm riêng. Database `hyma` chỉ được đọc để sao lưu và xác minh số liệu. [Kế hoạch được duyệt](../../.claude/plans/2026-12-07-two-roles-compact.md) · [Báo cáo trước triển khai](https://github.com/DC22V7N545-NguyenThiHaMy/DC22V7N545_NguyenThiHaMy_LUAN_VAN/blob/4fb7a597fe7b613ca523457390134222e48b2591/BAO_CAO_KIEM_TRA_2_VAI_TRO.md)
 
 Bản yêu cầu gốc được lưu trong `deadline_LUAN_VAN.zip`, tại `deadline_LUAN_VAN/yeu_cau_codex_2_vai_tro_web_thoi_trang.md`.
 
@@ -50,7 +50,7 @@ Qua năm seed, Hybrid NDCG@10 đạt 0,166 ± 0,007, so với RP3β 0,161 ± 0,0
 
 | Gói | Kiểm tra | Kết quả |
 | --- | --- | --- |
-| G0 | Commit mốc và bộ test ban đầu | `29dfbbb`. Python SQLite 336 đạt / 5 bỏ qua. React 99 đạt. Chrome 1 bài đạt và 1 bài lỗi, cấu trúc đạt 35/37. |
+| G0 | Commit mốc và bộ test ban đầu | `f475c41`. Python SQLite 336 đạt / 5 bỏ qua. React 99 đạt. Chrome 1 bài đạt và 1 bài lỗi, cấu trúc đạt 35/37. |
 | G1 | React riêng và Chrome | 3 ca kiểm tra khối dự phòng/lỗi gợi ý. Hai bài Chrome đạt sau khi sửa checklist. |
 | G2 | Chính sách dữ liệu đầu vào và xuất dữ liệu | Test xác nhận lọc admin ở CF, đánh giá và báo cáo, giữ dữ liệu thô có cờ và giữ khóa cache khi chỉ thêm tương tác admin. Xác nhận số lượng 145 dòng trên bản sao. |
 | G3 | Hai đánh giá offline, tác vụ quản trị và năm seed | Hoàn tất. Artefact mới được lưu riêng. ModelRun #45 chỉ tồn tại trên bản sao. |

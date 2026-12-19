@@ -1,6 +1,6 @@
 # Chuẩn bị kiểm thử gợi ý CF + CLIP chỉ đọc trên hyma
 
-Ngày 07/12/2026, giờ Việt Nam (UTC+7). Commit mã nguồn `5faa96249c2079456075cfe510b9dcbd8fd35fb9`.
+Ngày 07/12/2026, giờ Việt Nam (UTC+7). Commit mã nguồn `dc46e30edc4491596e4e926518f240d4b4e1e28c`.
 
 **Đã chuẩn bị, chờ phê duyệt lượt kiểm thử.** Đã rà mã nguồn, đọc metadata và dữ liệu tổng hợp trên PostgreSQL `127.0.0.1:5432/hyma`, schema `public`, revision `0031`, trong giao dịch `REPEATABLE READ READ ONLY`. Đã kiểm tra tệp embedding và đối chiếu ModelRun #44. Chưa gọi hàm xếp hạng hoặc endpoint gợi ý trên `hyma`.
 
