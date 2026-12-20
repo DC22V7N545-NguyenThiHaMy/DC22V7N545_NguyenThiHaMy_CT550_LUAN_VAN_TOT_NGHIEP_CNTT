@@ -22,13 +22,13 @@ import { useQuickView } from './ProductDetail';
  */
 type Message = {
   from: 'me' | 'bot'; text: string; products?: Product[]; links?: AssistantReply['links']; actions?: AssistantReply['actions'];
-  at?: number; source?: AssistantReply['source'] | 'claude'; private?: boolean; numbered?: boolean;
+  at?: number; source?: AssistantReply['source']; private?: boolean; numbered?: boolean;
   // A photo the shopper sent: a blob: URL kept in memory only, never in the
   // saved transcript; `notes` are the image search's hints, such as a photo too small to read well.
   photo?: string; notes?: string[];
 };
 type Conversation = { owner: number | null; id: string | null; messages: Message[]; chips: string[] };
-const REPLY_LABEL = { rules: 'Trợ lý', gemini: 'Trợ lý · Gemini soạn', nvidia: 'Trợ lý · NVIDIA soạn', claude: 'Trợ lý · Claude soạn' };
+const REPLY_LABEL = { rules: 'Trợ lý', gemini: 'Trợ lý · Gemini soạn', nvidia: 'Trợ lý · NVIDIA soạn' };
 const PROVIDER_NOTICE = {
   rules: 'Cuộc trò chuyện này do trợ lý tự động của HỲ.MA trả lời từ dữ liệu cửa hàng và có thể có sai sót.',
   gemini: 'Trợ lý tra cứu sản phẩm, chính sách và đơn hàng từ dữ liệu HỲ.MA.',
