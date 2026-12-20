@@ -150,7 +150,6 @@ Mọi kiểm tra trình duyệt của đợt này chạy trên **server cô lậ
 - 5 ảnh chỉ có bản sau: mở trang 1280 và 390 px, mega menu, A/B theo vị trí, biểu đồ đánh giá.
 - “Trước” được chụp ngay trước mỗi đợt thiết kế lại, trên server cô lập với dữ liệu seed. Ảnh chụp ở chế độ giảm chuyển động, trừ ảnh mở trang.
 - Cặp “Dành cho bạn” khác vai trò: trước là khách theo phiên, sau là tài khoản `linh`.
-- Xem tại trang báo cáo riêng tư, phần “Đợt 08/11”: https://claude.ai/artifact/M1nsh1Sobzn1np1dvpWoUk (người khác chỉ mở được sau khi được chia sẻ).
 
 ## 8. Tồn tại chưa sửa hoặc chưa kiểm được
 

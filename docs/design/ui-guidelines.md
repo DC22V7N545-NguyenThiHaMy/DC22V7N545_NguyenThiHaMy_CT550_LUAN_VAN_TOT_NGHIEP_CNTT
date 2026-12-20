@@ -394,7 +394,7 @@ Nhỏ và không bao giờ cản đường. Mọi hiệu ứng nằm trong `@med
 - Dùng icon qua `<Icon name="..." />` (bảng `paths` trong `frontend/src/components/icons.tsx`).
 - React tự escape dữ liệu; định dạng tiền bằng `money()` trong `frontend/src/lib/format.ts`.
 - Kiểm tra desktop và ~390 px; ghi rõ nếu chưa kiểm tra được.
-- Chữ và nhãn (đợt đánh bóng unslop, 01/12/2026, plan `.claude/plans/2026-12-01-unslop-polish.md`):
+- Chữ và nhãn (đợt đánh bóng giao diện, 01/12/2026):
   - Tiêu đề h1/h2/h3 đậm 500, viết theo kiểu câu như trong mã nguồn, không in hoa bằng CSS, không dấu chấm cuối.
   - Nhãn nhỏ và eyebrow viết chữ thường kiểu câu, không giãn chữ.
   - Chỉ menu chính và nút được in hoa (lựa chọn của chủ dự án); nút đậm 600, giãn chữ .06em.
@@ -1003,7 +1003,7 @@ Tên màu đang xem hiện cạnh nhãn “Màu sắc”. Mỗi màu của cùng
 
 ### Trang phụ và tính năng đặc trưng (02/12/2026)
 
-Chi tiết và lý do: [.claude/plans/2026-12-02-signature-features-and-pages.md](../../.claude/plans/2026-12-02-signature-features-and-pages.md). CSS ở cuối `app/static/css/editorial.css`.
+CSS ở cuối `app/static/css/editorial.css`.
 
 - **Trang thông tin:**
   - Mua hàng: các bước có icon (`.guide-steps`).
@@ -1019,8 +1019,6 @@ Chi tiết và lý do: [.claude/plans/2026-12-02-signature-features-and-pages.md
 
 ### Trang quản trị: tab, biểu đồ, khối mở rộng (02/12/2026)
 
-Chi tiết: [.claude/plans/2026-12-02-admin-redesign.md](../../.claude/plans/2026-12-02-admin-redesign.md).
-
 - **Thành phần dùng chung** (`components/admin/adminUi.tsx`):
   - `Tabs`: tab ARIA, phím mũi tên / Home / End, nhớ tab bằng `#id`;
   - `FilterTabs` xếp nhãn và số lượng trên một hàng. Khi thiếu chỗ, thanh cuộn ngang để hiện bộ lọc đang chọn trong `?loc=`.
@@ -1033,7 +1031,7 @@ Chi tiết: [.claude/plans/2026-12-02-admin-redesign.md](../../.claude/plans/202
 
 ### Biểu đồ Tổng quan quản trị (03/12/2026)
 
-Chi tiết: [.claude/plans/2026-12-03-admin-dashboard-charts.md](../../.claude/plans/2026-12-03-admin-dashboard-charts.md). Mã: `components/admin/adminCharts.tsx` (Recharts), CSS ở khối "Admin overview charts" cuối `editorial.css`.
+Mã: `components/admin/adminCharts.tsx` (Recharts), CSS ở khối "Admin overview charts" cuối `editorial.css`.
 
 - **Bố cục:** bộ chọn 7, 30 hoặc 90 ngày (mặc định 30) và 6 thẻ trong lưới hai cột. Biểu đồ đường doanh thu thuần 6 tháng chiếm cả hàng. Vòng trạng thái đơn và cột doanh thu theo danh mục đặt cạnh nhau, xuống hai hàng ở khung hẹp. Cuối khối là tối đa 4 sản phẩm xếp theo số lượng bán.
 - **Thẻ chỉ số:** doanh thu thuần, tổng đơn, khách mới và tỷ lệ chuyển đổi so với kỳ liền trước cùng độ dài. Đơn chờ xử lý và sản phẩm sắp hết lấy số lượng tại thời điểm hiện tại.
@@ -1081,7 +1079,7 @@ Chủ dự án chọn bảng 6 màu cho mọi nhãn trạng thái trong trang qu
 
 ### Quản trị theo file 5 nhóm chức năng (09/12/2026)
 
-Theo [plan 2026-12-09-admin-reference-ui](../../.claude/plans/2026-12-09-admin-reference-ui.md). Ảnh mẫu của chủ dự án chỉ là hướng bố cục; màu vẫn là màu quản trị HỲ.MA, trừ nhãn trạng thái (bảng 6 màu ở trên). CSS nằm ở khối "Admin after the owner's five-group brief" cuối `editorial.css`.
+Ảnh mẫu của chủ dự án chỉ là hướng bố cục; màu vẫn là màu quản trị HỲ.MA, trừ nhãn trạng thái (bảng 6 màu ở trên). CSS nằm ở khối "Admin after the owner's five-group brief" cuối `editorial.css`.
 
 - **Hai ngưỡng, hai tên**: "Tổng tồn thấp (≤ n)" là cả thiết kế còn tối đa n chiếc (Sản phẩm, Tổng quan, Thống kê); "Size sắp hết (còn 1–n)" là một size còn 1 đến n chiếc (Kho, Biến thể, chuông). Không dùng lại tên chung "Sắp hết hàng". n lấy từ Cài đặt › Ngưỡng & mục tiêu (`useThresholds()` trong `hooks/admin.ts`, mặc định 5 và 2).
 - **Bảng sản phẩm** vừa màn 1440 px có thanh bên (đo 09/12/2026: khung 1110 px, nội dung 1110 px), tiêu đề vẫn không xuống dòng:
@@ -1164,7 +1162,7 @@ Theo sơ đồ "Cấu trúc Sidebar quản trị đầy đủ ADMIN PANEL" của
 - **Chỉ mở một nhóm một lúc.** Nhóm chứa trang đang mở tự mở khi chuyển trang. Bấm tiêu đề nhóm để mở/đóng; mở nhóm khác thì nhóm cũ đóng.
 - **Trong nhóm**, vạch dọc nối mục con với nhóm chính, còn các vạch ngang phân cách từng nhóm con. Vạch sáng đánh dấu nhóm chứa trang hiện tại và nền sáng đánh dấu trang đang xem.
 - **Tìm mục quản trị** nằm trên cùng và luôn hiện khi cuộn menu trên máy tính. Có thể nhập tiếng Việt có dấu hoặc không dấu, chọn kết quả có đường dẫn nhóm đi kèm, hoặc nhấn Enter để mở kết quả đầu. Nhấn Esc để xóa từ khóa khi đang ở ô tìm kiếm.
-- **Mục chưa có màn hình** vẫn hiện (chủ dự án chọn "Hiện đủ"): chữ xám, nhãn viền "Sắp có" 11px, không bấm được (`aria-disabled`). Danh sách và độ lớn từng mục: `.claude/plans/2026-12-05-admin-backlog.md`. Từ 05/12/2026 không còn mục nào như vậy: các mục đã có trang, riêng "Thuộc tính" (#16) được ẩn theo yêu cầu chủ dự án; kiểu hiển thị "Sắp có" vẫn giữ trong `adminUi.tsx` cho mục sau này.
+- **Mục chưa có màn hình** vẫn hiện (chủ dự án chọn "Hiện đủ"): chữ xám, nhãn viền "Sắp có" 11px, không bấm được (`aria-disabled`). Từ 05/12/2026 không còn mục nào như vậy: các mục đã có trang, riêng "Thuộc tính" (#16) được ẩn theo yêu cầu chủ dự án; kiểu hiển thị "Sắp có" vẫn giữ trong `adminUi.tsx` cho mục sau này.
 - **Link tới một phần của trang:**
   - Tab dùng `#id` của tab, ví dụ `/quan-tri/ai#cau-hinh`, `/quan-tri/thong-ke#ban-chay`. Tab tự chuyển cả khi chỉ đổi `#` trên cùng trang.
   - Khối dùng id riêng và trang cuộn tới khối đó: `#ai-cf`, `#ai-clip` trên trang AI; `#giao-hang`, `#thanh-toan`, `#bao-mat`, `#giao-dien` trên Cài đặt.
@@ -1184,7 +1182,7 @@ Mã ở `frontend/src/pages/admin/Reports.tsx`; CSS là khối "Admin backlog sc
 - Tab quản trị và sidebar đổi theo cả `#` gõ tay trên thanh địa chỉ, không chỉ khi bấm link.
 ### Đợt M của backlog quản trị (05/12/2026)
 
-Mã ở `frontend/src/pages/admin/Operations.tsx`; CSS là khối "Admin backlog round M" cuối `editorial.css`. Plan: `.claude/plans/2026-12-05-admin-backlog-m.md`.
+Mã ở `frontend/src/pages/admin/Operations.tsx`; CSS là khối "Admin backlog round M" cuối `editorial.css`.
 
 - **Lịch sử biến động kho** (`/quan-tri/bien-dong-kho`): bảng theo khoảng ngày. Số thay đổi có dấu: `+` cho nhập và hoàn kho, `−` cho bán. Mã tham chiếu là số phiếu hoặc mã đơn `HYMAxxxxx`.
 - **Tất cả đánh giá** (`/quan-tri/danh-gia-khach`): sao, nội dung, ảnh nhỏ, nhãn "Mô phỏng". Xóa phải xác nhận trong hộp thoại.
@@ -1195,7 +1193,7 @@ Mã ở `frontend/src/pages/admin/Operations.tsx`; CSS là khối "Admin backlog
 - **Thống kê › Khách hàng:** bảng top 10 đổi thành "Khách chi tiêu nhiều nhất", có thêm cột Chi tiêu. Chỉ tính đơn chưa hủy.
 ### Đợt L, phần 1: kho và đánh giá (05/12/2026)
 
-Mã ở `frontend/src/pages/admin/StockOps.tsx` và phần đánh giá của `Operations.tsx`. Phần đánh giá trên trang sản phẩm nằm ở `components/ProductReviews.tsx` và dùng màu nền, viền, chữ của Editorial cho điểm tổng hợp, thanh phân bố, bộ lọc và danh sách. Khách viết hoặc sửa nhận xét trong hộp thoại. Plan gốc: `.claude/plans/2026-12-05-admin-l1-stock-reviews.md`.
+Mã ở `frontend/src/pages/admin/StockOps.tsx` và phần đánh giá của `Operations.tsx`. Phần đánh giá trên trang sản phẩm nằm ở `components/ProductReviews.tsx` và dùng màu nền, viền, chữ của Editorial cho điểm tổng hợp, thanh phân bố, bộ lọc và danh sách. Khách viết hoặc sửa nhận xét trong hộp thoại.
 
 - **Xuất kho** (`/quan-tri/xuat-kho`) và **Kiểm kê** (`/quan-tri/kiem-ke`): mỗi trang có hai tab. Tab "Lập phiếu" là bảng sản phẩm, có tồn từng size và một nút mở form trong hộp thoại. Tab "Phiếu đã lập" xem theo khoảng ngày.
   - Form xuất kho không cho nhập quá số còn và tắt ô của size đã hết.
@@ -1234,7 +1232,7 @@ Mã ở `frontend/src/pages/admin/StockOps.tsx` và phần đánh giá của `Op
   - Khi đang bật duyệt, gửi đánh giá xong khách nhận thông báo "đang chờ cửa hàng duyệt".
 ### Đợt L, phần 2: danh mục cha/con và bộ sưu tập (05/12/2026)
 
-Mã ở `pages/admin/Products.tsx` (Danh mục), `pages/admin/Collections.tsx`, `pages/Collections.tsx`, `components/Layout.tsx` (menu). CSS là khối "Admin backlog round L, part 2" cuối `editorial.css`. Plan: `.claude/plans/2026-12-05-admin-l2-categories-collections.md`.
+Mã ở `pages/admin/Products.tsx` (Danh mục), `pages/admin/Collections.tsx`, `pages/Collections.tsx`, `components/Layout.tsx` (menu). CSS là khối "Admin backlog round L, part 2" cuối `editorial.css`.
 
 - **Menu Sản phẩm:** danh mục đang xem được in đậm và gạch dưới trên máy tính và điện thoại. Trạng thái lấy theo mã danh mục trong địa chỉ trang.
 - **Tải lại danh mục:** F5 đưa danh sách sản phẩm về đầu trang và giữ bộ lọc trong địa chỉ.
@@ -1255,7 +1253,7 @@ Mã ở `pages/admin/Products.tsx` (Danh mục), `pages/admin/Collections.tsx`, 
   - Ô lọc danh mục ở `/san-pham` xếp theo cây, danh mục con có dấu "—".
 ### Đợt L, phần 4: nội dung website và bài viết (05/12/2026)
 
-Mã ở `pages/admin/Content.tsx`, `siteContent.ts` (đọc `/api/site-content`, mặc định là chính file `app/services/content/site_content_default.json`), `components/Layout.tsx` (dải thông báo, footer), `components/CampaignHero.tsx`. CSS là khối "Admin backlog round L, part 4" cuối `editorial.css`. Plan: `.claude/plans/2026-12-05-admin-l4-site-content.md`.
+Mã ở `pages/admin/Content.tsx`, `siteContent.ts` (đọc `/api/site-content`, mặc định là chính file `app/services/content/site_content_default.json`), `components/Layout.tsx` (dải thông báo, footer), `components/CampaignHero.tsx`. CSS là khối "Admin backlog round L, part 4" cuối `editorial.css`.
 
 - **Nội dung website** (`/quan-tri/noi-dung`):
   - Ba tab: Dải thông báo, Banner trang chủ, Footer; sidebar "Trang chủ", "Banner", "Footer" mở đúng tab. Từ cùng ngày có thêm tab Menu (xem mục "Nhà cung cấp, menu, trang tĩnh" bên dưới).
@@ -1270,7 +1268,7 @@ Mã ở `pages/admin/Content.tsx`, `siteContent.ts` (đọc `/api/site-content`,
 
 ### Đợt L, phần 3: Flash Sale, chương trình giảm giá và email marketing (05/12/2026)
 
-Mã ở `pages/admin/Marketing.tsx`, `components/FlashSaleBand.tsx`, `format.ts` (`priceNow`, `wasPrice`, `saleOff`, `saleDiscounted`). CSS là khối "Admin backlog round L, part 3" cuối `editorial.css`. Plan: `.claude/plans/2026-12-05-admin-l3-sales-campaigns.md`.
+Mã ở `pages/admin/Marketing.tsx`, `components/FlashSaleBand.tsx`, `format.ts` (`priceNow`, `wasPrice`, `saleOff`, `saleDiscounted`). CSS là khối "Admin backlog round L, part 3" cuối `editorial.css`.
 
 - **Giá ở cửa hàng:** mọi chỗ hiện giá cho khách đọc `priceNow(p)` (giá sau chương trình) và gạch `wasPrice(p)` (giá gốc nếu cao hơn, nếu không thì giá của shop). Thẻ sản phẩm ghi "Flash Sale −30%" khi là Flash Sale, chỉ "−30%" khi là chương trình dài ngày. Trang chi tiết thêm một dòng dưới giá: nhãn nền chanh, tên chương trình và giờ giá kết thúc.
 - **Khung Flash Sale:** khung bo góc, căn giữa trên dải nền xám dưới banner trang chủ. Mỗi chương trình đang chạy hoặc mở trong 24 giờ có ô mức giảm đỏ, tên và đồng hồ đếm ngược riêng. Khi có nhiều chương trình, các mục xếp hai cột trên máy tính và một cột trên điện thoại, cùng dùng nút **Xem trang Sale**. Trên trang ưu đãi, khung nằm dưới tiêu đề. Đồng hồ dùng chữ số đều, đếm theo giây, quá một ngày thì ghi "n ngày hh:mm:ss".
@@ -1284,7 +1282,7 @@ Mã ở `pages/admin/Marketing.tsx`, `components/FlashSaleBand.tsx`, `format.ts`
 
 ### Đổi trả, điểm thưởng và thành viên: backlog #9, #10 (05/12/2026)
 
-Mã ở `pages/ReturnsPoints.tsx` (form, `/doi-tra`, `/diem-thuong`), `returns.ts` (nhãn bước, tông màu, dùng chung cho cửa hàng và quản trị), `pages/Account.tsx` (menu, ô Tổng quan, nút trên đơn), `pages/admin/Returns.tsx`, `pages/admin/Members.tsx`. CSS là khối "Admin backlog #9, #10" cuối `editorial.css`. Plan: `.claude/plans/2026-12-03-account-addresses-returns-points.md` phần B, C.
+Mã ở `pages/ReturnsPoints.tsx` (form, `/doi-tra`, `/diem-thuong`), `returns.ts` (nhãn bước, tông màu, dùng chung cho cửa hàng và quản trị), `pages/Account.tsx` (menu, ô Tổng quan, nút trên đơn), `pages/admin/Returns.tsx`, `pages/admin/Members.tsx`. CSS là khối "Admin backlog #9, #10" cuối `editorial.css`.
 
 - **Nút trên đơn:** đơn đã giao còn hạn có nút viền "Yêu cầu đổi trả" (biểu tượng mũi tên quay lại); đơn đang có yêu cầu thì thay bằng link "Xem yêu cầu đổi trả". Form mở trong modal: hai thẻ chọn (Trả hàng, hoàn tiền / Đổi size), mỗi sản phẩm một ô đánh dấu có ảnh nhỏ, chọn số lượng và size mới khi đổi, lý do, ghi chú, ảnh tùy chọn. Câu "mô phỏng" in đậm ngay dưới tiêu đề.
 - **Trang Đổi trả & hoàn tiền:** mỗi yêu cầu một thẻ như thẻ đơn hàng: tiêu đề, nhãn trạng thái (`order-status` có `data-tone`), dòng tiến độ các bước (bước hiện tại đậm kèm chấm chanh), sản phẩm, lý do, số tiền hoàn ghi "(mô phỏng)". Điện thoại ≤ 520 px: nhãn trạng thái lên trên tiêu đề để tiêu đề không bị bóp.
@@ -1295,7 +1293,7 @@ Mã ở `pages/ReturnsPoints.tsx` (form, `/doi-tra`, `/diem-thuong`), `returns.t
 
 ### Voucher, Đánh giá của tôi, thiết bị khác (05/12/2026)
 
-Mã ở `pages/Account.tsx` (`VoucherWalletCard`, `MyReviewsCard`, `SignOutOthers`, ô `profile-phone` trong `ProfileForm`); form đánh giá dùng lại `ReviewForm` của `pages/Detail.tsx`, nạp khi bấm. CSS là khối "Voucher wallet" cuối `editorial.css`. Plan: `.claude/plans/2026-12-03-account-small-apis.md`.
+Mã ở `pages/Account.tsx` (`VoucherWalletCard`, `MyReviewsCard`, `SignOutOthers`, ô `profile-phone` trong `ProfileForm`); form đánh giá dùng lại `ReviewForm` của `pages/Detail.tsx`, nạp khi bấm. CSS là khối "Voucher wallet" cuối `editorial.css`.
 
 - **Menu trái:** thêm "Voucher của tôi" (biểu tượng vé, `#voucher`) và "Đánh giá của tôi" (biểu tượng tin nhắn, `#danh-gia`) sau Điểm thưởng.
 - **Voucher của tôi:** thẻ `account-card` rộng tối đa 650 px như Sổ địa chỉ; ba nút lọc `status-tabs` (Dùng được, Đã dùng, Hết hạn, có số đếm). Mỗi mã một thẻ nền xám trong lưới tự chia cột (tối thiểu 240 px): dòng ưu đãi đậm có biểu tượng vé, mã trên nền chanh chữ mực, mô tả, dòng điều kiện (đơn tối thiểu · hạn dùng · lượt còn lại), nút viền "Sao chép mã" (chỉ ở nhóm Dùng được, có thông báo). Mã ở nhóm Đã dùng và Hết hạn đổi sang viền đứt không nền; mã đã dùng có liên kết tới đơn (`/don-hang#don-<id>`).
@@ -1306,7 +1304,7 @@ Mã ở `pages/Account.tsx` (`VoucherWalletCard`, `MyReviewsCard`, `SignOutOther
 
 ### Sổ địa chỉ (05/12/2026)
 
-Mã ở `pages/Account.tsx` (`AddressBook`, `AddressForm`), `pages/Cart.tsx` (`CheckoutPage`), `addresses.ts` (khóa so trùng, ghép/tách "đường, tỉnh"). CSS là khối "Address book" cuối `editorial.css`. Plan: `.claude/plans/2026-12-03-account-addresses-returns-points.md` phần A.
+Mã ở `pages/Account.tsx` (`AddressBook`, `AddressForm`), `pages/Cart.tsx` (`CheckoutPage`), `addresses.ts` (khóa so trùng, ghép/tách "đường, tỉnh"). CSS là khối "Address book" cuối `editorial.css`.
 
 - **Trong trang Tài khoản** (`#dia-chi`): tiêu đề và nút viền "Thêm địa chỉ" trên cùng một hàng (nút tắt khi đủ 10). Mỗi địa chỉ một thẻ nền xám (lưới 2 cột trong khung 650 px, 1 cột trên điện thoại): tên đậm, nhãn "Mặc định" nền chanh, số điện thoại, "đường, tỉnh", rồi các link gạch chân Sửa · Đặt làm mặc định · Xóa (Xóa hỏi lại; chữ màu thường để đạt AA ở giao diện tối). Thẻ mặc định có viền đậm.
 - **Từ đơn hàng trước:** dưới đường kẻ, tối đa 3 địa chỉ của đơn cũ chưa có trong sổ, mỗi dòng một nút "Lưu vào sổ" mở form đã điền sẵn. Điện thoại ≤ 520 px: nút xuống dưới địa chỉ.
@@ -1315,7 +1313,7 @@ Mã ở `pages/Account.tsx` (`AddressBook`, `AddressForm`), `pages/Cart.tsx` (`C
 
 ### Cài đặt › Thông báo, Tích hợp và Đối soát: backlog #27, #21 (05/12/2026)
 
-Mã ở `pages/admin/Settings.tsx` (`NoticePanel`, `IntegrationsPanel`), `pages/admin/Reconciliation.tsx`. CSS là khối "Cài đặt › Thông báo, Tích hợp" cuối `editorial.css`. Plan: `.claude/plans/2026-12-05-admin-settings-reconciliation.md`.
+Mã ở `pages/admin/Settings.tsx` (`NoticePanel`, `IntegrationsPanel`), `pages/admin/Reconciliation.tsx`. CSS là khối "Cài đặt › Thông báo, Tích hợp" cuối `editorial.css`.
 
 - **Thông báo** (`#thong-bao`): mỗi nhóm (Đơn hàng, Thiết kế yêu thích, Đánh giá, Liên hệ) là một khung viền mảnh có tên nhóm, câu nói rõ phần nào luôn gửi, rồi các ô đánh dấu; mỗi ô có nhãn và một dòng giải thích chữ nhỏ màu phụ. Nút "Lưu cài đặt thông báo" cuối form, báo bằng toast.
 - **Tích hợp** (`#tich-hop`): panel rộng hết lưới cài đặt; mỗi dịch vụ một thẻ viền (lưới tự chia cột, tối thiểu 300 px): tên, nhãn Đã/Chưa cấu hình, công dụng, các dòng thông tin (nhãn nhỏ màu phụ, giá trị mono, URL dài tự xuống dòng), tên khóa `.env` trong ô `code` viền mảnh, và câu "Khi thiếu" nếu chưa cấu hình. Không có nút thử kết nối.
@@ -1338,7 +1336,7 @@ Lấy theo hai nút trong khung tìm kiếm trên header; chỉ áp cho chuột 
 - Giữ nguyên: ô màu, ảnh, tên sản phẩm, nút đóng ×, chấm chuyển ảnh, logo, tab đang chọn.
 ### Nhà cung cấp, menu, trang tĩnh: backlog #20, #22, #24 (05/12/2026)
 
-Mã ở `pages/admin/Suppliers.tsx`, `pages/admin/Stock.tsx` (ô chọn và cột nhà cung cấp), `pages/admin/Content.tsx` (tab Menu, `PagesSection`), `components/Layout.tsx` (menu đầu trang), `pages/Journal.tsx` (`InfoPageView`). CSS là khối "Suppliers, header menu, information pages" cuối `editorial.css`. Plan: `.claude/plans/2026-12-05-admin-l6-suppliers-menu-pages.md`. Sau đợt này sidebar chỉ còn "Thuộc tính" (#16) ghi "Sắp có"; cùng ngày chủ dự án yêu cầu ẩn mục này ("ẩn mục #16"), nên sidebar không còn mục "Sắp có" nào. Màu, chất liệu, phong cách vẫn sửa trong form sản phẩm.
+Mã ở `pages/admin/Suppliers.tsx`, `pages/admin/Stock.tsx` (ô chọn và cột nhà cung cấp), `pages/admin/Content.tsx` (tab Menu, `PagesSection`), `components/Layout.tsx` (menu đầu trang), `pages/Journal.tsx` (`InfoPageView`). CSS là khối "Suppliers, header menu, information pages" cuối `editorial.css`. Sau đợt này sidebar chỉ còn "Thuộc tính" (#16) ghi "Sắp có"; cùng ngày chủ dự án yêu cầu ẩn mục này ("ẩn mục #16"), nên sidebar không còn mục "Sắp có" nào. Màu, chất liệu, phong cách vẫn sửa trong form sản phẩm.
 
 - **Nhà cung cấp** (`/quan-tri/nha-cung-cap`): tab lọc Tất cả / Đang hợp tác / Đã ngừng; bảng tên (địa chỉ dòng nhỏ), liên hệ (điện thoại · email dòng nhỏ), Phiếu nhập, Số lượng, Tiền hàng (canh phải), Nhập gần nhất, trạng thái. Nút: sửa, xem phiếu nhập (mở Sản phẩm › Phiếu nhập đã lọc theo nhà cung cấp, một năm tính tới lần nhập cuối), ngừng / hợp tác lại, xóa. Nút xóa tắt kèm lý do khi đã có phiếu.
 - **Nhập hàng**: ô "Nhà cung cấp" (chỉ nhà cung cấp đang hợp tác, mặc định theo phiếu trước) đứng cạnh ngày nhập; ghi chú xuống một hàng riêng. Lịch sử nhập ghi tên nhà cung cấp. **Phiếu nhập**: cột Nhà cung cấp; ô chọn nhà cung cấp nằm trong khung khoảng ngày, áp dụng cùng nút "Xem".

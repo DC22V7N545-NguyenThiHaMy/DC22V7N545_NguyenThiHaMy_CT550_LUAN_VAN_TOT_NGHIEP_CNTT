@@ -72,10 +72,8 @@ Migration `0031` hiện chưa được Git theo dõi. Tệp khai báo `down_revi
 - `scripts/browser_checks/two_role_followup.py` (mới)
 - `tests/test_order_concurrency.py` (mới)
 
-### Tài liệu và bằng chứng (10 tệp hiện có, cộng báo cáo này)
+### Tài liệu và bằng chứng (8 tệp hiện có, cộng báo cáo này)
 
-- `.claude/plans/2026-12-07-two-roles-acceptance-follow-up.md`
-- `.claude/plans/README.md`
 - `README.md`
 - `docs/acceptance/nghiem-thu-2-vai-tro-2026-12-07.md`
 - `docs/architecture/overview.md`

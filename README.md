@@ -177,7 +177,6 @@ Banner trang chủ và trang **Dành riêng cho bạn** được thiết kế ri
 - **Kho**: biểu đồ nhập và bán theo tháng (12 tháng, không tính phiếu tồn đầu kỳ mô phỏng), bảng "Cần chú ý" có nút Nhập hàng mở sẵn phiếu nhập. Phiếu nhập có ô **Người nhận hàng** (revision 0035).
 - **Thống kê → Doanh thu**: top 5 khách theo doanh thu (không tính tài khoản quản trị), 5 đơn gần đây, tóm tắt cửa hàng, doanh thu 6 tháng so với đường mục tiêu.
 - **Đơn hàng**: thẻ số liệu theo kỳ, nút Tuần / Tháng / Năm, cách thanh toán dưới số tiền, menu ⋮ để xác nhận hoặc hủy ngay trong danh sách. **Khách hàng**: 6 thẻ số liệu, cột Tổng chi và Mua gần nhất.
-- Kế hoạch: [.claude/plans/2026-12-09-admin-reference-ui.md](.claude/plans/2026-12-09-admin-reference-ui.md), [.claude/plans/2026-12-09-slow-sellers.md](.claude/plans/2026-12-09-slow-sellers.md), [.claude/plans/2026-12-09-receipt-received-by.md](.claude/plans/2026-12-09-receipt-received-by.md).
 
 ## CLIP thật và chuẩn bị mô hình
 

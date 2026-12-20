@@ -3236,7 +3236,7 @@ body.route-admin:has(.admin-wrapper.is-sidebar-collapsed) { --adm-header-divider
   :root:root:root:root:root:root:root:root:root:root body.route-admin .header .wordmark { font-size: 22px; }
 }
 
-/* Smallest-text floor (audit 02/12/2026): the project minimum is 11px (.claude/rules/code-style.md). These labels sat at
+/* Smallest-text floor (audit 02/12/2026): the project minimum is 11px. These labels sat at
    9–10px: the running-drop side captions, the style-corner tags and the "Dành riêng cho bạn" film-edge captions. */
 :root:root:root:root:root:root:root:root:root:root body.studio .drop-side { font-size: clamp(11px, 3cqi, 16px); }
 :root:root:root:root:root:root:root:root:root:root body.studio .style-corner-tag { font-size: 11px; }

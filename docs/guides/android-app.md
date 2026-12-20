@@ -1,7 +1,5 @@
 # App Android HỲ.MA
 
-Kế hoạch: [.claude/plans/2026-12-06-android-app.md](../../.claude/plans/2026-12-06-android-app.md).
-
 App dùng Capacitor 9 (`mobile/`) để mở giao diện web responsive của cửa hàng. Android và trình duyệt dùng chung trang, menu, danh mục, giỏ hàng và API khi mở cùng địa chỉ. App có thêm năm tab điều hướng dưới. Bản LAN truy cập qua Wi-Fi tới laptop đang chạy server. Bản Render mở địa chỉ HTTPS qua Internet và dùng bản sao danh mục công khai đã xuất khi triển khai.
 
 Tab **Danh mục** và nút ba gạch ở góc trên bên trái cùng mở menu từ cạnh trái. Chạm vào tên nhóm như **Áo** để xem toàn bộ sản phẩm của nhóm, hoặc chạm vào danh mục con để lọc theo loại. Chọn **Tất cả sản phẩm** để xem toàn bộ danh sách. Trên các màn hình có thanh dưới, **Yêu thích** và **Thông báo** nằm ở header, còn **Giỏ hàng** và **Tài khoản** nằm ở thanh dưới. Nếu chưa đăng nhập, chạm chuông sẽ mở màn hình đăng nhập. Khi màn hình chi tiết sản phẩm hoặc thanh toán ẩn thanh dưới, **Giỏ hàng** và **Tài khoản** xuất hiện trên header.

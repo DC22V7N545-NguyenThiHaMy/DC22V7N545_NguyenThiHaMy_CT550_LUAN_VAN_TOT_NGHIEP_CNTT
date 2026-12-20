@@ -7,7 +7,7 @@ import androidx.activity.OnBackPressedCallback;
 import com.getcapacitor.BridgeActivity;
 
 /**
- * HỲ.MA app: Capacitor's activity around the shop's pages (plan .claude/plans/2026-12-06-android-app.md).
+ * HỲ.MA app: Capacitor's activity around the shop's pages.
  * The phone's Back key walks back through the pages the shopper opened, as in a browser, and only leaves the app
  * from the first page; without this Capacitor closes the app on the first press.
  */

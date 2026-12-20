@@ -1,4 +1,4 @@
-"""The layering in .claude/rules/architecture.md: routes call services/repositories/ai, never the other way round."""
+"""The layering in docs/architecture/overview.md: routes call services/repositories/ai, never the other way round."""
 import re
 from pathlib import Path
 

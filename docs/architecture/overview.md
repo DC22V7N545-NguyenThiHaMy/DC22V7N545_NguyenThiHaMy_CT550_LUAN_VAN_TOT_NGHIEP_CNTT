@@ -2,7 +2,7 @@
 
 Phiên bản demo công khai dùng `render.yaml` và `scripts/run_render_demo.py`. Khi khởi động, nó tạo hoặc mở SQLite mẫu trong thư mục tạm, chạy migration rồi phục vụ `/health` cho Render. Nó dùng hostname HTTPS được Render cấp để đặt callback của Google và Facebook. Dịch vụ trên laptop tiếp tục dùng cấu hình cục bộ riêng.
 
-Rút từ mã nguồn ngày 25/10/2026; cấu trúc thư mục cập nhật 17/12/2026 (plan `2026-12-17-cau-truc-frontend-backend`). Thuật toán và cách chạy chi tiết xem `README.md`; thuật ngữ xem `.claude/reference/glossary.md`.
+Rút từ mã nguồn ngày 25/10/2026; cấu trúc thư mục cập nhật 17/12/2026. Thuật toán và cách chạy chi tiết xem `README.md`.
 
 Mã Python nằm trong `backend/`, giao diện React trong `frontend/`. Đường dẫn `app/…`, `scripts/…`, `tests/…`, `data/…`, `db_migrations/…` trong tài liệu này tính từ `backend/`; `frontend/…`, `docs/…`, `mobile/…` tính từ gốc repo. `.env` nằm ở gốc repo.
 

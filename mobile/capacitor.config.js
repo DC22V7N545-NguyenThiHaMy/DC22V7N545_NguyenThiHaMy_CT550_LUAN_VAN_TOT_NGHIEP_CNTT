@@ -1,4 +1,4 @@
-// HỲ.MA Android app (plan .claude/plans/2026-12-06-android-app.md).
+// HỲ.MA Android app.
 // The app is a shell: it opens the shop served by the FastAPI server on the laptop, over the same Wi-Fi, so the pages,
 // the session cookie and the same-origin CSRF check all stay as they are. The address is fixed when syncing:
 //   npm run sync                                                     (this laptop's Wi-Fi address, port 8010)

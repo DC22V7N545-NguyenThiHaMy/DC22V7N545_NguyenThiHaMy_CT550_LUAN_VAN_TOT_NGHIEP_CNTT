@@ -108,7 +108,6 @@ Các luồng ghi dữ liệu thật (đặt hàng, hủy, đổi mật khẩu, n
 - 17 cặp ảnh (8 trang khách ở 1440 px, 3 ở 390 px, 6 trang quản trị).
 - “Trước” là bundle JS/CSS của `534dbd7`, chạy trên cùng máy chủ và cùng dữ liệu.
 - Ảnh chụp ở chế độ giảm chuyển động, để không bắt nhầm khung giữa hiệu ứng.
-- Xem tại trang báo cáo riêng tư: https://claude.ai/artifact/M1nsh1Sobzn1np1dvpWoUk (người khác chỉ mở được sau khi được chia sẻ).
 
 ## 5. Changelog theo route (so với `534dbd7`)
 
@@ -252,14 +251,14 @@ Lỗi tìm được và đã sửa: ô chọn nhánh A/B có “Phổ biến” 
 Người dùng chọn xóa, có sao lưu trước.
 
 **Cách xác định dòng thử.** Chỉ xét ngày 07/11/2026 theo giờ Việt Nam. Hai bằng chứng độc lập:
-- **Thời điểm.** Lấy thời điểm bắt đầu/kết thúc của từng lệnh trong nhật ký các phiên Claude ngày hôm đó, rồi đối chiếu từng dòng.
+- **Thời điểm.** Lấy thời điểm bắt đầu/kết thúc của từng lệnh trong nhật ký các phiên làm việc ngày hôm đó, rồi đối chiếu từng dòng.
 - **Trình duyệt.** Mỗi lần chạy Playwright tạo một mã khách (`visitor`) mới. Trình duyệt thật của người dùng có mã cố định, đã xuất hiện từ 30/10.
 
 | Bảng | Đã xóa | Giữ lại (của người dùng) |
 |---|---|---|
 | `interactions` | 3 lượt xem của tài khoản demo linh (#6140–6142), đều trong lúc script Playwright đang chạy | — |
-| `recommendation_logs` | 1.776 log: của linh, và của admin khi script đăng nhập admin | 54 log của admin: 48 log khớp thời điểm với trình duyệt thật; 6 log lúc 03:03 không có lệnh Claude nào đang chạy, giữ lại vì chưa đủ chắc chắn |
-| `rec_events` | 974 sự kiện từ 53 mã khách chỉ xuất hiện trong lúc lệnh Claude chạy | 49 sự kiện của 2 trình duyệt thật đã có từ trước 07/11 |
+| `recommendation_logs` | 1.776 log: của linh, và của admin khi script đăng nhập admin | 54 log của admin: 48 log khớp thời điểm với trình duyệt thật; 6 log lúc 03:03 không có lệnh tự động nào đang chạy, giữ lại vì chưa đủ chắc chắn |
+| `rec_events` | 974 sự kiện từ 53 mã khách chỉ xuất hiện trong lúc lệnh tự động chạy | 49 sự kiện của 2 trình duyệt thật đã có từ trước 07/11 |
 
 **Sao lưu và đối chiếu:**
 - Sao lưu: `data/cleanup-test-traffic-2026-11-07.sql` (2.753 câu `INSERT` giữ nguyên id). Khôi phục bằng `psql -d nera -f …`. Tệp này bị `.gitignore` chặn (`data/*.sql`) nên không vào commit.
@@ -270,7 +269,7 @@ Người dùng chọn xóa, có sao lưu trước.
 
 ### 8.4. Lint
 
-Chỉ dùng luật bắt lỗi. Không thêm luật style và không chạy formatter, đúng quy ước trong `AGENTS.md`. Cả hai công cụ chạy trong CI (`.github/workflows/ci.yml`).
+Chỉ dùng luật bắt lỗi. Không thêm luật style và không chạy formatter, đúng quy ước của dự án. Cả hai công cụ chạy trong CI (`.github/workflows/ci.yml`).
 
 | | Python | React/TypeScript |
 |---|---|---|
