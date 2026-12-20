@@ -44,7 +44,7 @@ Các phép đo dùng K=10, CLIP ViT-B/32, 404 thiết kế, cấu hình cửa h�
 
 Mỗi người dùng có một sản phẩm kiểm thử nên Recall@10 bằng Hit Rate@10. NDCG@10 Hybrid sau lọc giảm 0,0015 điểm phần trăm so với #44 và tăng 0,0091 điểm phần trăm so với trước lọc trên cùng bản sao. Giá trị Hybrid vẫn là 0,175 khi làm tròn ba chữ số thập phân. Tác vụ quản trị trên bản sao tạo ModelRun #45 với 7 bản ghi đánh giá, giữ nguyên #44. Việc chọn số liệu đưa vào luận văn chờ quyết định D5.
 
-Qua năm seed, Hybrid NDCG@10 đạt 0,166 ± 0,007, so với RP3β 0,161 ± 0,008 và CF cosine 0,127 ± 0,007. Hybrid tốt hơn RP3β ở 5/5 seed theo kiểm định của script. Thử nghiệm này dùng phần lớn hành vi mô phỏng. [Trước lọc](../../artifacts/evaluation-2026-12-07-truoc-loc.json) · [Sau lọc](../../artifacts/evaluation-2026-12-07-loai-noi-bo.json) · [ModelRun #45 bản sao](../../artifacts/evaluation-2026-12-07-run-45-ban-sao.json) · [Kiểm tra năm seed](../../artifacts/robustness-2026-12-07.json)
+Qua năm seed, Hybrid NDCG@10 đạt 0,166 ± 0,007, so với RP3β 0,161 ± 0,008 và CF cosine 0,127 ± 0,007. Hybrid tốt hơn RP3β ở 5/5 seed theo kiểm định của script. Thử nghiệm này dùng phần lớn hành vi mô phỏng. [Trước lọc](https://github.com/DC22V7N545-NguyenThiHaMy/DC22V7N545_NguyenThiHaMy_CT550_LUAN_VAN_TOT_NGHIEP_CNTT/blob/568b13ac63c00530ea8cfa76869112772ed501e3/artifacts/evaluation-2026-12-07-truoc-loc.json) · [Sau lọc](https://github.com/DC22V7N545-NguyenThiHaMy/DC22V7N545_NguyenThiHaMy_CT550_LUAN_VAN_TOT_NGHIEP_CNTT/blob/568b13ac63c00530ea8cfa76869112772ed501e3/artifacts/evaluation-2026-12-07-loai-noi-bo.json) · [ModelRun #45 bản sao](https://github.com/DC22V7N545-NguyenThiHaMy/DC22V7N545_NguyenThiHaMy_CT550_LUAN_VAN_TOT_NGHIEP_CNTT/blob/568b13ac63c00530ea8cfa76869112772ed501e3/artifacts/evaluation-2026-12-07-run-45-ban-sao.json) · [Kiểm tra năm seed](https://github.com/DC22V7N545-NguyenThiHaMy/DC22V7N545_NguyenThiHaMy_CT550_LUAN_VAN_TOT_NGHIEP_CNTT/blob/568b13ac63c00530ea8cfa76869112772ed501e3/artifacts/robustness-2026-12-07.json)
 
 ## Kiểm thử và bảo toàn dữ liệu
 
@@ -94,7 +94,7 @@ Cả hai thao tác đang chờ xác nhận riêng. Ứng dụng tự gọi `upgr
 
 ## Đối chiếu CF + CLIP trước và sau `0031`
 
-Dùng cùng bản PostgreSQL khôi phục từ dump ngày 07/12, chạy đánh giá đọc ở `0030`, nâng lên `0031`, chạy lại lệnh nâng lần hai và chạy `alembic check`. Hai lượt dùng cùng 404 sản phẩm và 404 vector CLIP. Hash vector, hash tập chia, 80.494 tương tác huấn luyện và 3.052 người dùng kiểm thử khớp. Hash nội dung tám bảng cũ và kết quả run #44 giữ nguyên. Ba cột mới ở toàn bộ tương tác cũ là NULL, bảng chứng cứ VietQR còn trống. Đánh giá không ghi ModelRun. [Kết quả so sánh trước/sau](../../artifacts/evaluation-2026-12-07-revision-0031-comparison.json)
+Dùng cùng bản PostgreSQL khôi phục từ dump ngày 07/12, chạy đánh giá đọc ở `0030`, nâng lên `0031`, chạy lại lệnh nâng lần hai và chạy `alembic check`. Hai lượt dùng cùng 404 sản phẩm và 404 vector CLIP. Hash vector, hash tập chia, 80.494 tương tác huấn luyện và 3.052 người dùng kiểm thử khớp. Hash nội dung tám bảng cũ và kết quả run #44 giữ nguyên. Ba cột mới ở toàn bộ tương tác cũ là NULL, bảng chứng cứ VietQR còn trống. Đánh giá không ghi ModelRun. [Kết quả so sánh trước/sau](https://github.com/DC22V7N545-NguyenThiHaMy/DC22V7N545_NguyenThiHaMy_CT550_LUAN_VAN_TOT_NGHIEP_CNTT/blob/568b13ac63c00530ea8cfa76869112772ed501e3/artifacts/evaluation-2026-12-07-revision-0031-comparison.json)
 
 | Mô hình | Precision@10 | Recall@10 | NDCG@10 | Hit Rate@10 | Coverage |
 | --- | ---: | ---: | ---: | ---: | ---: |

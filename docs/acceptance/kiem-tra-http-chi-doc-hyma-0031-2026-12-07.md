@@ -14,8 +14,8 @@ Ngày 07/12/2026, giờ Việt Nam (UTC+7).
   PGOPTIONS=-c default_transaction_read_only=on -c statement_timeout=30000 -c lock_timeout=3000
   ```
 
-- Tại kết nối thật của Uvicorn, PostgreSQL trả `default_transaction_read_only=on` và `transaction_read_only=on`, đúng schema `public` và revision `0031`. Bộ kiểm tra còn chặn câu lệnh ngoài `SELECT` và `SHOW` ở SQLAlchemy. Không có sự kiện bị chặn. [Cấu hình kết nối của ứng dụng](../../app/database.py)
-- `--lifespan off` bỏ qua startup và các tác vụ nền. Lượt thử chỉ gửi GET bằng HTTP client không cookie, không chạy JavaScript. Phạm vi là phản hồi HTTP, HTML khởi tạo React và tài nguyên tĩnh. Khởi động thông thường, đăng nhập và thao tác ghi của hai vai trò vẫn chờ phê duyệt riêng. [Startup và các tuyến HTML](../../app/main.py)
+- Tại kết nối thật của Uvicorn, PostgreSQL trả `default_transaction_read_only=on` và `transaction_read_only=on`, đúng schema `public` và revision `0031`. Bộ kiểm tra còn chặn câu lệnh ngoài `SELECT` và `SHOW` ở SQLAlchemy. Không có sự kiện bị chặn. [Cấu hình kết nối của ứng dụng](https://github.com/DC22V7N545-NguyenThiHaMy/DC22V7N545_NguyenThiHaMy_CT550_LUAN_VAN_TOT_NGHIEP_CNTT/blob/568b13ac63c00530ea8cfa76869112772ed501e3/app/database.py)
+- `--lifespan off` bỏ qua startup và các tác vụ nền. Lượt thử chỉ gửi GET bằng HTTP client không cookie, không chạy JavaScript. Phạm vi là phản hồi HTTP, HTML khởi tạo React và tài nguyên tĩnh. Khởi động thông thường, đăng nhập và thao tác ghi của hai vai trò vẫn chờ phê duyệt riêng. [Startup và các tuyến HTML](https://github.com/DC22V7N545-NguyenThiHaMy/DC22V7N545_NguyenThiHaMy_CT550_LUAN_VAN_TOT_NGHIEP_CNTT/blob/568b13ac63c00530ea8cfa76869112772ed501e3/app/main.py)
 - Đã gửi yêu cầu dừng có kiểm soát cho đúng tiến trình Uvicorn. Tiến trình kết thúc với mã `0` lúc 14:53:04. Kiểm tra TCP xác nhận cổng `8010` không còn listener. Kiểm tra database sau đó xác nhận không còn client khác kết nối `hyma`.
 
 ## Kết quả HTTP
