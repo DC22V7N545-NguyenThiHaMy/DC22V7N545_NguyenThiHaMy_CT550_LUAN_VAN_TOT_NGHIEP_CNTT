@@ -14,7 +14,7 @@ Thư mục riêng cho sơ đồ tuần tự của toàn bộ chức năng. Tất
 
 Đối chiếu lại với code ngày 16/12/2026 (Alembic revision 0035). So với bản 08/12: sửa nội dung cho khớp code (khởi động tới 0035, màn che 2,7 giây, đăng nhập Google hoặc Facebook, đặt hàng theo món đã chọn kèm điểm thưởng, đối soát VietQR, trang trả về và thanh toán lại của payOS, so sánh tối đa 4 món, 42 loại báo cáo Excel…), thêm nhánh lỗi bằng khung `alt`/`opt`/`loop`, và thêm 9 sơ đồ cho chức năng mới: 15, 16, 34, 35, 48, 62, 63, 64, 65. Báo cáo luận văn không có sơ đồ tuần tự nên không cần thay ảnh trong Word.
 
-Ngày 18/12/2026: bước “Đã giao” (Hoàn thành) chuyển từ quản trị viên sang khách (plan `2026-12-18-customer-confirms-delivery`). Thêm sơ đồ 36 Xác nhận đã nhận hàng (kèm nhánh tự hoàn thành sau 7 ngày), sơ đồ 51 bỏ nhánh quản trị chuyển sang “Đã giao”, sơ đồ 01 và 33 ghi lượt quét tự hoàn thành.
+Ngày 18/12/2026: bước “Đã giao” (Hoàn thành) chuyển từ quản trị viên sang khách. Thêm sơ đồ 36 Xác nhận đã nhận hàng (kèm nhánh tự hoàn thành sau 7 ngày), sơ đồ 51 bỏ nhánh quản trị chuyển sang “Đã giao”, sơ đồ 01 và 33 ghi lượt quét tự hoàn thành.
 
 Cập nhật sau khi luồng trong code thay đổi:
 1. Sửa dữ liệu trong `build_sequence.py` (hoặc cách gộp trong `build_flows.py`).
