@@ -9,7 +9,7 @@ import { AdminHead, FilterTabs, IconAction, plain, ProductCell, sortCell, sortDa
 import { useSection } from '../../hooks/admin';
 import { SEGMENTS } from '../../lib/admin/segments';
 
-/* Marketing, round L part 3 (plan 2026-12-05-admin-l3-sales-campaigns):
+/* Marketing, round L part 3:
    - Flash Sale and Chương trình giảm giá (#12): a percent off chosen designs between two times (Việt Nam time). The
      server works the price out when it is read, so the price goes back by itself when the program ends.
    - Email marketing (#14): campaigns to the newsletter list or a group of shoppers. Sending is SIMULATED: no e-mail

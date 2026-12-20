@@ -64,7 +64,7 @@ type HeaderMenu = MegaId | 'account';
 type MobileMenuSource = 'header' | 'tab' | null;
 type MegaCard = [href: string, img: string, kicker: string, title: string];
 // The two cards of the "Sản phẩm" panel and the simple links after "Bộ sưu tập" are edited in Quản trị › Nội dung website ›
-// Menu since 05/12/2026 (plan 2026-12-05-admin-l6-suppliers-menu-pages); the two mega panels stay as built.
+// Menu since 05/12/2026; the two mega panels stay as built.
 // The shop's own links keep their data-nav key (the active mark, browser checks) and the AI link its style, by address.
 const NAV_KEYS: Record<string, [key: string, className?: string]> = {
   '/san-pham?sale=true': ['sale'], '/phoi-do': ['looks'], '/cam-hung': ['journal'], '/danh-rieng-cho-ban': ['foryou', 'for-you-nav'],
@@ -201,7 +201,7 @@ function Header({ scrolled, admin, android, showTabs, mobileMenu, setMobileMenu 
   // Only categories with designs on sale (count from /api/categories); one the owner just created stays hidden until it is filled.
   const shopCategories = categories.filter(c => c.count !== 0);
   const megaColumns = catalogCategoryColumns(shopCategories);
-  // The owner's collections on show (plan 2026-12-05-admin-l2-categories-collections): a column of up to four in the
+  // The owner's collections on show: a column of up to four in the
   // "Bộ sưu tập" menu, only when there is one; the menu is otherwise as the owner chose it. A failed load shows none.
   const { data: shownCollections } = useAsync(() => api<CollectionCard[]>('/collections').catch(() => [] as CollectionCard[]), []);
   const collectionLinks = (shownCollections ?? []).slice(0, 4);
@@ -608,9 +608,9 @@ function FooterNewsletter() {
 // shopping above: the HỲ.MA stores, the policies (buying, delivery, returns), the payment methods, contact and social,
 // and the newsletter. Kept from the 21/11 layout: brand line on top, rules, capital headings, © line at the bottom.
 function Footer() {
-  // Places, hotlines and email from Cài đặt › Cửa hàng (plan 2026-12-05-admin-backlog-m); the old fixed values until it loads.
+  // Places, hotlines and email from Cài đặt › Cửa hàng; the old fixed values until it loads.
   const store = useStoreInfo();
-  // The policy links are edited in Quản trị › Nội dung website › Footer (plan 2026-12-05-admin-l4-site-content).
+  // The policy links are edited in Quản trị › Nội dung website › Footer.
   const { footer_policies: policies } = useSiteContent();
   return (
     <footer className="footer footer-pro">
@@ -754,7 +754,7 @@ export function Layout({ children }: { children: ReactNode }) {
         onToggleCategories={() => setMobileMenu(current => current ? null : 'tab')} />}
       <PageVeil />
       {!admin && <CartDrawer />}
-      {/* The shop assistant (plan 2026-12-02-shop-assistant-chatbot): every shopper page except checkout, where it would sit on the pay button. */}
+      {/* The shop assistant: every shopper page except checkout, where it would sit on the pay button. */}
       {!admin && !pathname.startsWith('/thanh-toan') && <Assistant />}
       <button className={`back-top icon-btn ${scrollY > 400 ? 'back-top-visible' : ''}`.trim()} data-action="back-top" aria-label="Lên đầu trang" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}><Icon name="arrow-up" /></button>
     </>

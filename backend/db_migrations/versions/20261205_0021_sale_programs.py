@@ -4,7 +4,7 @@ Revision ID: 0021
 Revises: 0020
 Create Date: 2026-12-05
 
-Plan 2026-12-05-admin-l3-sales-campaigns (approved by the owner, 05/12/2026). Two new, empty tables: a timed discount and
+Approved by the owner, 05/12/2026. Two new, empty tables: a timed discount and
 its products. `products.price` keeps its meaning; the price after a running program is worked out when it is read.
 """
 from alembic import op

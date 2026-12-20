@@ -1,4 +1,4 @@
-"""Admin backlog round L, part 1 (plan 2026-12-05-admin-l1-stock-reviews): goods-out slips, stock counts, review
+"""Admin backlog round L, part 1: goods-out slips, stock counts, review
 moderation and review reports."""
 from sqlalchemy import create_engine, inspect, select, text
 

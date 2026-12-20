@@ -234,7 +234,7 @@ export function ProfitByDay({ start, end, rows, uncosted }: { start: string; end
   );
 }
 
-/** Six months of revenue. With `target` (Cài đặt › Ngưỡng & mục tiêu, plan 2026-12-09-admin-reference-ui) a dashed, named
+/** Six months of revenue. With `target` (Cài đặt › Ngưỡng & mục tiêu) a dashed, named
  *  reference line marks the monthly target and the table and tooltip say how much of it each month reached. */
 export function MonthlyRevenue({ data, target = null }: { data: Overview['monthly_revenue']; target?: number | null }) {
   const reached = (total: number) => (target ? ` · đạt ${percent(total / target, 0)} mục tiêu` : '');

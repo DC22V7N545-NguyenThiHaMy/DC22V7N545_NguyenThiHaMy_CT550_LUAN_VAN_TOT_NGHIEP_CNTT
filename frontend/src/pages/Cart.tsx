@@ -407,11 +407,11 @@ function CheckoutForm({ user, selection, onPlaced }: { user: User; selection: st
   const [paymentMethod, setPaymentMethod] = useState('cod');
   const [pointsInput, setPointsInput] = useState('');
   const zone = shipping?.zones.find(z => z.provinces.includes(province));
-  // Address book (plan 2026-12-03-account-addresses-returns-points, part A): the default address is filled in. If the
+  // Address book: the default address is filled in. If the
   // book cannot be read the form simply starts empty, as before.
   const { data: book } = useAsync(() => api<AddressBook>('/addresses').catch(() => undefined), []);
   const [choice, setChoice] = useState('');  // '' until the book is read, then a saved address id or 'new'
-  // A new address starts from the account's name and phone (plan 2026-12-03-account-small-apis); edits here stay with the order.
+  // A new address starts from the account's name and phone; edits here stay with the order.
   const [where, setWhere] = useState({ full_name: user.full_name, phone: user.phone ?? '', address: '' });
   function pick(a: Address) {
     setChoice(String(a.id));

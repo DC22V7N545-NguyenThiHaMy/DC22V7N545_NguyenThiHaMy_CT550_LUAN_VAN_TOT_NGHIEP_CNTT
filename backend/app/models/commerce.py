@@ -139,8 +139,8 @@ class WarrantyRequest(Base):
 
 
 class ReturnRequest(Base):
-    """A shopper's request to exchange or return pieces of a delivered order (revision 0024, plan
-    2026-12-03-account-addresses-returns-points, part B). The refund is SIMULATED: no money moves, even for payOS orders.
+    """A shopper's request to exchange or return pieces of a delivered order (revision 0024).
+    The refund is SIMULATED: no money moves, even for payOS orders.
     `status`: Chờ duyệt → Đã duyệt → Đã nhận hàng trả → Đã hoàn tiền | Đã đổi hàng; Chờ duyệt → Từ chối | Đã rút."""
     __tablename__ = 'return_requests'
     __table_args__ = (CheckConstraint("kind IN ('exchange', 'refund')"), CheckConstraint('refund_amount >= 0'))

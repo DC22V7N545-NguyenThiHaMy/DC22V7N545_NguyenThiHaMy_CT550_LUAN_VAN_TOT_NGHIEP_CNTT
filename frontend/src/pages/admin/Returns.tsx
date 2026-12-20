@@ -10,7 +10,7 @@ import { returnStatusLabel, returnSteps, returnTone } from '../../constants/retu
 import { AdminHead, FilterTabs, IconAction, sortCell, Table, useFilterTab } from '../../components/admin/adminUi';
 import { useSection } from '../../hooks/admin';
 
-/* Đổi trả & hoàn tiền (admin backlog #9, plan 2026-12-03-account-addresses-returns-points part B). Steps in order:
+/* Đổi trả & hoàn tiền (admin backlog #9). Steps in order:
    approve or refuse (with a reason) → parcel received (the pieces go back to stock) → refund (SIMULATED, no money moves,
    points of the refunded part taken back) or new size sent (taken from stock). The server checks every step. */
 

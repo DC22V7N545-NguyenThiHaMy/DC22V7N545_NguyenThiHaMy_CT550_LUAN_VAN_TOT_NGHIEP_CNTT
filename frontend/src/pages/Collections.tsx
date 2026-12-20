@@ -8,7 +8,7 @@ import { usePageReady } from '../hooks/usePageReady';
 import { Icon } from '../components/icons';
 import type { CollectionCard, CollectionDetail } from '../types';
 
-/* The owner's collections (plan 2026-12-05-admin-l2-categories-collections): /bo-suu-tap lists the ones on show,
+/* The owner's collections: /bo-suu-tap lists the ones on show,
    /bo-suu-tap/:slug shows one, its designs in the order the owner set. */
 
 function CollectionList() {

@@ -77,7 +77,7 @@ export function OrdersSection() {
   const allows = (o: Order, status: string) => canEdit && !!ORDER_TRANSITIONS[o.status]?.includes(status) && canAdvanceOrder(o, status);
   const detail = (o: AdminOrder, reconcile = false) => showModal(
     <OrderDetail key={o.id} initialOrder={o} canEdit={canEdit} onChange={reload} startReconciliation={reconcile} />, true, `Đơn hàng #${orderCode(o.id)}`);
-  // Only a cancelled order can go (plan 2026-12-01): its stock and voucher use were given back when it was cancelled.
+  // Only a cancelled order can go: its stock and voucher use were given back when it was cancelled.
   const remove = (o: Order) => showModal(
     <>
       <h2>Xóa đơn #{orderCode(o.id)}?</h2>
@@ -93,7 +93,7 @@ export function OrdersSection() {
       <AdminHead title="Đơn hàng" excel={{ start: from, end: to }} action={
         current.key === 'tat-ca' && !from && !to && canDownload(user, 'orders')
           ? <a className="button outline small" href="/api/admin/export/orders" download>Tải CSV</a> : null} />
-      {/* Four tiles over the days picked, every status (plan 2026-12-09-admin-reference-ui, G1). */}
+      {/* Four tiles over the days picked, every status. */}
       <StatTiles items={[
         { label: 'Tổng đơn', value: num(kpis.total), note: `${period} · ${money(kpis.value)} chưa hủy` },
         { label: 'Chờ xác nhận', value: num(kpis.waiting), note: 'Cần xác nhận hoặc hủy' },
@@ -107,7 +107,7 @@ export function OrdersSection() {
         </p>
       )}
       {/* The date range sits on the table's search row: one toolbar under the status tabs (unslop, 02/12/2026); the quick
-          week / month / year buttons fill it in (plan 2026-12-09-admin-reference-ui). */}
+          week / month / year buttons fill it in. */}
       <Table cards queryState={tableQuery} key={current.key} tools={
         <div className="date-range is-inline" role="group" aria-label="Lọc theo ngày tạo">
           <div className="admin-segmented quick-range" role="group" aria-label="Khoảng nhanh">
@@ -119,7 +119,7 @@ export function OrdersSection() {
           {(from || to) && <IconAction kind="clear" label="Bỏ lọc ngày" onClick={() => { setFrom(''); setTo(''); }} />}
         </div>} headers={['Mã đơn', 'Người nhận', 'Tổng tiền', 'Ngày tạo', 'Trạng thái', 'Thao tác']} searchLabel="Mã đơn, người nhận, trạng thái" search={orders.map(o => `${orderCode(o.id)} ${o.full_name} ${o.phone} ${o.status} ${o.payment_status ?? ''}`)} rows={orders.map(o => [
         sortCell(o.id, '#' + orderCode(o.id)), sortCell(o.full_name),
-        // How it is paid sits under the amount (plan 2026-12-09-admin-reference-ui, G1).
+        // How it is paid sits under the amount.
         sortCell(o.total, <span className="payment-cell order-amount"><span><b>{money(o.total)}</b><small>{paymentText(o)}</small></span>
           {canEdit && o.payment_method === 'vietqr' && o.status !== 'Đã hủy' && o.payment_status !== 'Đã thanh toán' && (
             <IconAction kind="confirm" label={`Xác nhận đã nhận tiền đơn #${orderCode(o.id)}`} data-confirm-payment={o.id} onClick={() => detail(o, true)} />

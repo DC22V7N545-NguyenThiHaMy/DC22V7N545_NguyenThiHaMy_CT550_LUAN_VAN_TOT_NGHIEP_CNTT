@@ -542,7 +542,7 @@ def test_commerce_migration_adds_columns_to_an_old_database(tmp_path):
 
 def test_voucher_expiry_from_admin(admin):
     """The admin sets the last day a code works (Việt Nam date); the server stores the start of the next local day and the
-    checkout refuses the code after it (plan 2026-12-02-admin-redesign)."""
+    checkout refuses the code after it."""
     from datetime import timedelta
     from app.core.local_time import day_start_utc, local_today
     today = local_today()

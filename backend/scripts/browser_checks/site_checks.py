@@ -43,7 +43,7 @@ def scroll_through(pg):
 # The owner's homepage plan (22/11/2026): 03 hero → 04 shop by category (strip above) → 05 shop the look → 06 new arrivals → 07 brand / editorial.
 # Since 02/12/2026 the page ends with the film story ("Lên sóng") and the journal stories; the brand / editorial block is gone.
 # Later on 02/12/2026 new arrivals and best sellers became two tabs of one block (.new-section), above the featured picture.
-# 06/12/2026 (owner, plan 2026-12-06-home-layout): category → new / best / trending tabs → shop the look → "Dành cho bạn" (Hybrid)
+# 06/12/2026 (owner): category → new / best / trending tabs → shop the look → "Dành cho bạn" (Hybrid)
 # → featured picture → style corner → film and stories → the shop's promises, last before the footer.
 HOME_ORDER = ['campaign-hero', 'drop-strip', 'category-section', 'new-section', 'look-section', 'home-foryou', 'featured-banner', 'style-corner',
               'home-film-story', 'home-stories', 'home-promises']

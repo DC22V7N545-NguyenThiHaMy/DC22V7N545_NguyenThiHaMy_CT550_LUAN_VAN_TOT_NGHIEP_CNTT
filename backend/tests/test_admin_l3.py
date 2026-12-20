@@ -1,4 +1,4 @@
-"""Admin backlog round L, part 3 (plan 2026-12-05-admin-l3-sales-campaigns): timed sale programs (#12) and simulated
+"""Admin backlog round L, part 3: timed sale programs (#12) and simulated
 e-mail campaigns (#14)."""
 from datetime import timedelta
 

@@ -1,4 +1,4 @@
-"""The admin overview charts (plan 2026-12-03-admin-dashboard-charts): six figures against the period before, daily series,
+"""The admin overview charts: six figures against the period before, daily series,
 revenue by month and by category, the best seller, the most viewed designs and the most searched keywords.
 
 A period is the last `days` days in Việt Nam time, today included (app.core.local_time); the period before is the same

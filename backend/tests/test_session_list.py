@@ -1,4 +1,4 @@
-"""Signed-in devices on the account page (plan 2026-12-05-session-list): list this account's live sessions and sign
+"""Signed-in devices on the account page: list this account's live sessions and sign
 out one of them; nothing in the list can be used to sign in."""
 from datetime import timedelta
 from fastapi.testclient import TestClient

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { api } from './api';
 
-/* The shop's places, hotlines and email (Cài đặt › Cửa hàng, plan 2026-12-05-admin-backlog-m #27), read once per visit for
+/* The shop's places, hotlines and email (Cài đặt › Cửa hàng, #27), read once per visit for
    the footer and Liên hệ. Until it arrives, or if it cannot, the values the site always showed are used (the same as
    app/services/store_settings.py STORE_DEFAULT). */
 export interface StoreInfo { stores: { city: string; address: string; phone: string }[]; email: string }

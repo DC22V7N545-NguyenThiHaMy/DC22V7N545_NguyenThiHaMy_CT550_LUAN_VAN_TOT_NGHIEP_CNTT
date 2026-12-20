@@ -82,7 +82,7 @@ def serialize_voucher(voucher):
             'max_discount': voucher.max_discount, 'expires_at': voucher.expires_at.isoformat() if voucher.expires_at else None, 'remaining': remaining}
 
 def vouchers_for(db, user):
-    """The shopper's voucher wallet (plan 2026-12-03-account-small-apis). A code switched off never shows as available or
+    """The shopper's voucher wallet. A code switched off never shows as available or
     expired, so a code the shop has not released stays hidden; it shows under `used` only to someone whose order has it.
     A cancelled order gave its use back (cancel_order), so it does not count as used."""
     moment = now()

@@ -1,4 +1,4 @@
-"""Admin backlog round L, part 2 (plan 2026-12-05-admin-l2-categories-collections): category parents (#17) and
+"""Admin backlog round L, part 2: category parents (#17) and
 collections (#18)."""
 import secrets
 

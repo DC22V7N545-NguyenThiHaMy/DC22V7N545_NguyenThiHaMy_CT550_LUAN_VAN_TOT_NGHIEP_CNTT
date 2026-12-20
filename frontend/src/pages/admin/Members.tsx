@@ -9,7 +9,7 @@ import type { Member, MemberList, PointsSummary } from '../../types';
 import { AdminHead, FilterTabs, IconAction, sortCell, sortDateCell, Table, useFilterTab } from '../../components/admin/adminUi';
 import { useSection } from '../../hooks/admin';
 
-/* Thành viên (admin backlog #10, plan 2026-12-03-account-addresses-returns-points part C): every shopper's reward points
+/* Thành viên (admin backlog #10): every shopper's reward points
    and member tier. Points come from delivered orders (1 per 10.000đ), minus refunds; the shop may add or remove points
    by hand with a reason. The tier follows the points from orders only and is just shown (owner, 05/12/2026). */
 

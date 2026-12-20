@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { daysBack, orderKpis } from '../lib/admin/adminKpis';
 import { customerKpis } from '../lib/admin/segments';
 
-// The tiles on top of Đơn hàng and Khách hàng (plan 2026-12-09-admin-reference-ui, G1).
+// The tiles on top of Đơn hàng and Khách hàng.
 describe('order tiles', () => {
   it('count every status but leave cancelled orders out of the money', () => {
     const kpis = orderKpis([

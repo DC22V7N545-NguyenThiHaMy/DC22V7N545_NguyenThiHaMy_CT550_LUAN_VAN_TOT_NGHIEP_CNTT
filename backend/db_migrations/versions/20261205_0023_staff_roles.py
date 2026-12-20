@@ -4,7 +4,7 @@ Revision ID: 0023
 Revises: 0022
 Create Date: 2026-12-05
 
-Plan 2026-12-05-admin-l5-roles (approved by the owner, 05/12/2026). A new table and a nullable column; `users.role` gains
+Approved by the owner, 05/12/2026. A new table and a nullable column; `users.role` gains
 the value `staff` (a String column, nothing to alter). The two sample roles are added at start-up, not here, so a new
 database made with create_all gets them too (services/permissions.ensure_roles).
 """

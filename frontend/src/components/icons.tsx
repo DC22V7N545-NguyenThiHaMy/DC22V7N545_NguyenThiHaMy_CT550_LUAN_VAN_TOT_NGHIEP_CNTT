@@ -3,7 +3,7 @@ import {
   Award, Brain, CornerDownRight, EllipsisVertical, ExternalLink, FolderClosed, LayoutTemplate, Megaphone, Monitor, Printer, RefreshCw, Shirt, Smartphone, Store, Users, X, type LucideIcon,
 } from 'lucide-react';
 
-/* The icon set is Lucide (plan 2026-12-02-frontend-libraries): the names the pages use stay the same and map to Lucide
+/* The icon set is Lucide: the names the pages use stay the same and map to Lucide
    components here. Lucide no longer ships brand marks, so the four social links keep their own outline drawings. Size,
    stroke and colour still come from the CSS (style.css: svg 21px, stroke 1.5, currentColor), which overrides Lucide's
    width / height / stroke-width attributes. The hang tag (Tag) is still the mark for personal picks and AI. */
@@ -18,11 +18,11 @@ const LUCIDE: Record<string, LucideIcon> = {
   flame: Flame, cube: Box, award: Award, store: Store, folder: FolderClosed, 'corner-down-right': CornerDownRight,
   // Admin sidebar groups (owner's nine groups, 05/12/2026).
   shirt: Shirt, users: Users, megaphone: Megaphone, brain: Brain, layout: LayoutTemplate, layers: Layers, play: Play, pause: Pause, wallet: Wallet, 'user-plus': UserPlus, expand: Maximize2, shrink: Minimize2, minus: Minus, download: Download,
-  // Account › signed-in devices (plan 2026-12-05-session-list).
+  // Account › signed-in devices.
   phone: Smartphone, monitor: Monitor, print: Printer,
   // Home promises strip: exchanges (owner, 09/12/2026).
   refresh: RefreshCw,
-  // A row's quick actions in the admin lists (plan 2026-12-09-admin-reference-ui).
+  // A row's quick actions in the admin lists.
   more: EllipsisVertical,
 };
 

@@ -23,7 +23,7 @@ def site_content(db):
 def save_site_content(payload: SiteContentIn, db, user):
     before = site_content_store.read(db)
     content = payload.model_dump()
-    # An older page sends no menu: the saved one stays (plan 2026-12-05-admin-l6-suppliers-menu-pages).
+    # An older page sends no menu: the saved one stays.
     if content['menu'] is None: content['menu'] = before['menu']
     after = site_content_store.save(db, content)
     parts = [label for key, label in [('ticker', 'dải thông báo'), ('slides', 'banner'), ('footer_policies', 'link chính sách ở footer'), ('menu', 'menu')] if before[key] != after[key]]

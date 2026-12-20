@@ -51,7 +51,7 @@ def edit_taxonomy(kind: str, item_id: int, payload: TaxonomyIn, db=Depends(get_d
 def delete_taxonomy(kind: str, item_id: int, db=Depends(get_db)):
     return products_service.delete_taxonomy(kind=kind, item_id=item_id, db=db)
 
-# Opened from the products page and the data page: Sản phẩm or AI (plan 2026-12-05-admin-l5-roles).
+# Opened from the products page and the data page: Sản phẩm or AI.
 @router.post('/import/preview', dependencies=allow('san-pham', 'ai'))
 async def import_preview(file: UploadFile = File(...), db=Depends(get_db)):
     """Check a product CSV row by row; nothing is written."""
@@ -87,7 +87,7 @@ def delete_collection(collection_id: int, db=Depends(get_db), user=Depends(admin
     """The collection and its list go; the designs and the cover picture stay (the picture shows in Thư viện media)."""
     return products_service.delete_collection(collection_id=collection_id, db=db, user=user)
 
-# Pictures for designs, collections, banners and articles: Sản phẩm or Nội dung website (plan 2026-12-05-admin-l5-roles).
+# Pictures for designs, collections, banners and articles: Sản phẩm or Nội dung website.
 @router.post('/uploads', dependencies=allow('san-pham', 'noi-dung'))
 async def upload_image(file: UploadFile = File(...), user=Depends(admin_user)):
     image = await read_image(file)

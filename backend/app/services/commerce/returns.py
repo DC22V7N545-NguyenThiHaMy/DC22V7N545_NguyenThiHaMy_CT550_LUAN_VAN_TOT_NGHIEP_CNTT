@@ -1,4 +1,4 @@
-"""Exchanges and returns (plan 2026-12-03-account-addresses-returns-points, part B; admin backlog #9).
+"""Exchanges and returns (admin backlog #9).
 
 A shopper asks within 30 days of delivery to exchange pieces for another size or to send them back for a refund. The shop
 approves or refuses, confirms the parcel came back (the pieces go back to stock), then refunds or sends the new size.

@@ -64,7 +64,7 @@ const FAQ: [question: string, answer: string][] = [
 ];
 
 /** Where to reach the shop (illustrative: a thesis demo; said so on the page) and the quick self-help links. */
-// Hotlines, email and places come from Cài đặt › Cửa hàng (plan 2026-12-05-admin-backlog-m, #27).
+// Hotlines, email and places come from Cài đặt › Cửa hàng (#27).
 const channels = (store: StoreInfo): [icon: string, title: string, lines: string[]][] => [
   ['headset', 'Hotline', store.stores.map(s => `${s.phone} (${s.city})`)],
   ['mail', 'Email', [store.email]],

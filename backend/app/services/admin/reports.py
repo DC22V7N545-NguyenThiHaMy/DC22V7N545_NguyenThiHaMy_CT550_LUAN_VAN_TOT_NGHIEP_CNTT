@@ -173,7 +173,7 @@ def _products(db, options):
                               (options.style, P.style), (options.color, P.color), (options.gender, P.gender)]:
             if value:
                 conditions.append(column == value)
-        # The list's "Khoảng giá" filter (plan 2026-12-09-admin-reference-ui): the listed selling price, both ends included.
+        # The list's "Khoảng giá" filter: the listed selling price, both ends included.
         if options.price_min is not None:
             conditions.append(P.price >= options.price_min)
         if options.price_max is not None:
@@ -586,7 +586,7 @@ def _statistics(db, options):
         keys = ('name', 'category', 'stock', 'sold', 'per_day', 'days_left')
         return _sheet('Thống kê tồn kho', fields, (tuple(r[k] for k in keys) for r in data['running_low']), subtitle)
     if options.panel == 'ban-chay' and options.tab == 'slow':
-        # Plan 2026-12-09-slow-sellers: designs on sale with stock left, fewest sold in the period first (none sold included).
+        # Slow sellers: designs on sale with stock left, fewest sold in the period first (none sold included).
         fields = [('Sản phẩm', 'text'), ('Danh mục', 'text'), ('Tồn còn', 'count'), ('Đã bán', 'count'), ('Bán gần nhất', 'datetime'),
                   ('Lên kệ', 'date'), ('Vốn tồn (đ)', 'money')]
         rows = ((r['name'], r['category'], r['stock'], r['quantity'], datetime.fromisoformat(r['last_sold']) + OFFSET if r['last_sold'] else None,

@@ -1,4 +1,4 @@
-/* Customer groups (plan 2026-12-05-admin-backlog-m, item #11). The server holds the same rules in app/services/segments.py
+/* Customer groups (item #11). The server holds the same rules in app/services/segments.py
    to address in-app notices; both are tested on tests/fixtures/segment_cases.json, so the counts here are the counts a
    notice reaches. */
 export const VIP_SPEND = 5_000_000;   // money of the orders not cancelled
@@ -15,7 +15,7 @@ export const NEW_CUSTOMER_DAYS = 30;
 
 interface Shopper { kept_orders?: number; spent?: number; last_order_at?: string | null; created_at: string }
 
-/** The tiles on top of the customers page (plan 2026-12-09-admin-reference-ui, G1); the caller leaves the admin out.
+/** The tiles on top of the customers page; the caller leaves the admin out.
  *  Average spend and the repeat rate are over the shoppers with at least one order not cancelled; "at risk" is the
  *  lau-khong-quay-lai group (last order not cancelled more than DORMANT_DAYS ago). */
 export function customerKpis(shoppers: Shopper[], at: number = Date.now()) {

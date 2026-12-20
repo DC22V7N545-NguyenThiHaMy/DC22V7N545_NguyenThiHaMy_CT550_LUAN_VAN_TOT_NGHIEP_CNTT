@@ -1,5 +1,4 @@
-"""Account page: phone in the profile, the voucher wallet, "my reviews" and signing out other devices
-(plan 2026-12-03-account-small-apis)."""
+"""Account page: phone in the profile, the voucher wallet, "my reviews" and signing out other devices."""
 from datetime import timedelta
 
 from fastapi.testclient import TestClient

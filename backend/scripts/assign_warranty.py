@@ -9,7 +9,7 @@ The rule the owner chose (second table, 09/12/2026): bags 6 months (180 days), s
 and the other accessories 30 days, counted from the successful delivery (app/services/commerce/warranty.py). Belts sit in the
 'Phụ kiện' category, so they are told apart by name. The CSV lists every product with its current term, so it is
 also the record to undo with: put 'bao_hanh_hien_tai' back into 'bao_hanh_de_xuat' and apply. Only products whose term
-changes are touched, in one transaction. Orders already placed keep their own term, as the warranty plan says, until
+changes are touched, in one transaction. Orders already placed keep their own term, as agreed, until
 --orders is run: the owner asked on 09/12/2026 to give the lines sold before the terms existed their product's term
 ("gán luôn cho đơn cũ"). It only fills lines with no term, never changes one that has a term.
 """

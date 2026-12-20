@@ -20,7 +20,7 @@ def delete_media(path: str = Query(max_length=300), db=Depends(get_db), user=Dep
     """#25: delete one uploaded picture nothing uses; the server checks again."""
     return content_service.delete_media(path=path, db=db, user=user)
 
-# Site content and articles (plan 2026-12-05-admin-l4-site-content, #22 and #23); the audit area is `content`.
+# Site content and articles (#22 and #23); the audit area is `content`.
 @router.get('/site-content', dependencies=allow('noi-dung'))
 def site_content(db=Depends(get_db)):
     return content_service.site_content(db=db)
@@ -62,7 +62,7 @@ def rename_article_category(payload: ArticleCategoryIn, db=Depends(get_db), user
     """Rename a journal topic on every article that has it (topics are the articles' own `category` text)."""
     return content_service.rename_article_category(payload=payload, db=db, user=user)
 
-# ---- Information pages (#24, same plan); the audit area is `content`. ----
+# ---- Information pages (#24); the audit area is `content`. ----
 @router.get('/pages', dependencies=allow('noi-dung'))
 def static_pages(db=Depends(get_db)):
     return admin_list(db)

@@ -4,7 +4,7 @@ Revision ID: 0025
 Revises: 0024
 Create Date: 2026-12-05
 
-Plan 2026-12-03-account-addresses-returns-points, part C (approved by the owner, 05/12/2026). A new table only. The points
+Approved by the owner, 05/12/2026. A new table only. The points
 of orders delivered before this version are added once at start-up (services/points.ensure_backfill), not here, so a
 database made with create_all gets them too.
 """

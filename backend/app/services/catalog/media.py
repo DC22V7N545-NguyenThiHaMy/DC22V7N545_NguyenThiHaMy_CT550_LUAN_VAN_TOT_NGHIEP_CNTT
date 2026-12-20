@@ -1,4 +1,4 @@
-"""The uploaded pictures (plan 2026-12-05-admin-backlog-m, #25): every image under app/static/uploads, where each is used,
+"""The uploaded pictures (#25): every image under app/static/uploads, where each is used,
 and removing one that nothing uses. Pictures shipped with the shop (app/static/images) are never listed or touched."""
 from datetime import datetime, timezone
 from pathlib import Path
@@ -37,12 +37,12 @@ def usage(db):
         add(path, f'Ảnh lịch sử đơn #{order_id}')
     for rid, path in db.execute(select(Review.id, Review.image_path).where(Review.image_path.is_not(None)).order_by(Review.id)):
         add(path, f'Đánh giá #{rid}')
-    # Photos sent with an exchange or return request (plan 2026-12-03-account-addresses-returns-points, part B).
+    # Photos sent with an exchange or return request.
     for rid, path in db.execute(select(ReturnRequest.id, ReturnRequest.image_path).where(ReturnRequest.image_path.is_not(None)).order_by(ReturnRequest.id)):
         add(path, f'Đổi trả #{rid}')
     for name, path in db.execute(select(Collection.name, Collection.cover_image).where(Collection.cover_image.is_not(None)).order_by(Collection.id)):
         add(path, f'Bộ sưu tập · {name}')
-    # The campaign banner and the articles' covers (plan 2026-12-05-admin-l4-site-content).
+    # The campaign banner and the articles' covers.
     for number, path in enumerate(banner_images(db), start=1):
         add(path, f'Banner trang chủ · ảnh {number}')
     for title, path in db.execute(select(Article.title, Article.image).order_by(Article.id)):

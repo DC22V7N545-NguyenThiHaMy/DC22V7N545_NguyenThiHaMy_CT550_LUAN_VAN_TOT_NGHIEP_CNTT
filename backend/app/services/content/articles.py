@@ -1,4 +1,4 @@
-"""Cảm hứng (journal) articles in the database (plan 2026-12-05-admin-l4-site-content, #23). The shop reads the published
+"""Cảm hứng (journal) articles in the database (#23). The shop reads the published
 ones through /api/journal with the fields it always had; the admin writes, edits, publishes and takes them down.
 Plain text only: React escapes it, nothing is rendered as HTML."""
 import json

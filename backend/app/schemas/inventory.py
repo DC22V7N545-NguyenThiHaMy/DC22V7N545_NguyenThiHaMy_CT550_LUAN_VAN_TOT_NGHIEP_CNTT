@@ -24,9 +24,9 @@ class ReceiptIn(BaseModel):
     sale_price: int = Field(gt=0, le=100000000)
     note: str = Field(default='', max_length=300)
     items: list[ReceiptItemIn] = Field(min_length=1, max_length=20)
-    # One of the shop's suppliers in use (plan 2026-12-05-admin-l6-suppliers-menu-pages); left out: none recorded.
+    # One of the shop's suppliers in use; left out: none recorded.
     supplier_id: int | None = None
-    # Who took delivery of the goods (plan 2026-12-09-receipt-received-by): a name typed on the slip, not an account.
+    # Who took delivery of the goods: a name typed on the slip, not an account.
     received_by: str = Field(default='', max_length=100)
 
     @field_validator('received_by')
@@ -35,7 +35,7 @@ class ReceiptIn(BaseModel):
         return ' '.join(name.split())
 
 
-# ---- Admin backlog, round L part 1 (plan 2026-12-05-admin-l1-stock-reviews) ----
+# ---- Admin backlog, round L part 1 ----
 class IssueIn(BaseModel):
     """A goods-out slip for one product; who wrote it comes from the session."""
     reason: Literal['loi', 'mau', 'qua-tang', 'khac']
@@ -60,7 +60,7 @@ class StocktakeIn(BaseModel):
     items: list[CountItemIn] = Field(min_length=1, max_length=20)
 
 
-# ---- Suppliers (#20) and information pages (#24), plan 2026-12-05-admin-l6-suppliers-menu-pages ----
+# ---- Suppliers (#20) and information pages (#24) ----
 class SupplierIn(BaseModel):
     name: str = Field(min_length=2, max_length=120)
     contact_name: str = Field(default='', max_length=100)

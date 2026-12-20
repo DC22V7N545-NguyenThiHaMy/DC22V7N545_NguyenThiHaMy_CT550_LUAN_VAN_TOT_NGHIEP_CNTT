@@ -4,7 +4,7 @@ Revision ID: 0015
 Revises: 0014
 Create Date: 2026-12-03
 
-Plan 2026-12-03-admin-dashboard-charts (approved by the owner, 03/12/2026). Additive: one new, empty table for the admin's
+Approved by the owner, 03/12/2026. Additive: one new, empty table for the admin's
 "Từ khóa tìm kiếm nhiều". Anonymous: no user id, only a 16-character hash used to skip repeats. Nothing else is written.
 """
 from alembic import op

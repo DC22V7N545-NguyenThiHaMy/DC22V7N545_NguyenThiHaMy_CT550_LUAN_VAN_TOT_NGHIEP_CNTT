@@ -7,7 +7,7 @@ import { Icon } from '../../components/icons';
 import { AdminHead, FilterTabs, IconAction, sortCell, sortDateCell, Table, useFilterTab } from '../../components/admin/adminUi';
 import { useSection } from '../../hooks/admin';
 
-/* Nhà cung cấp (#20, plan 2026-12-05-admin-l6-suppliers-menu-pages): the shop's suppliers and what each has delivered,
+/* Nhà cung cấp (#20): the shop's suppliers and what each has delivered,
    counted from the goods-in slips that name it. One that has delivered cannot be deleted, only stopped, so its slips keep
    pointing at it; a stopped one is not offered on a new slip. */
 

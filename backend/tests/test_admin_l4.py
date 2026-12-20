@@ -1,4 +1,4 @@
-"""Admin backlog round L, part 4 (plan 2026-12-05-admin-l4-site-content): the shop's editable words and pictures (#22)
+"""Admin backlog round L, part 4: the shop's editable words and pictures (#22)
 and the journal articles (#23)."""
 import json
 import secrets

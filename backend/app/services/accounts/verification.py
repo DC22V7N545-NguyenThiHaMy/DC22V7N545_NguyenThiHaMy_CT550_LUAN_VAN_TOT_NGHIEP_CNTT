@@ -14,7 +14,7 @@ log = logging.getLogger(__name__)
 MAX_ATTEMPTS = 5
 MESSAGES = {
     'verify': ('Mã xác nhận tài khoản HỲ.MA', 'Mã xác nhận email của bạn là: {code}\n\nMã có hiệu lực trong {minutes} phút. Nếu bạn không đăng ký tài khoản HỲ.MA, hãy bỏ qua email này.'),
-    # Changing the sign-in email (plan 2026-12-05-change-email): sent to the NEW address; purpose is "new-email:<user id>".
+    # Changing the sign-in email: sent to the NEW address; purpose is "new-email:<user id>".
     'new-email': ('Xác nhận email mới cho tài khoản HỲ.MA', 'Mã xác nhận email mới của bạn là: {code}\n\nMã có hiệu lực trong {minutes} phút. Nhập mã này trong trang Tài khoản để dùng email này đăng nhập HỲ.MA. Nếu bạn không yêu cầu đổi email, hãy bỏ qua email này; không có gì thay đổi.'),
     'reset': ('Đặt lại mật khẩu HỲ.MA', 'Mã đặt lại mật khẩu của bạn là: {code}\n\nMã có hiệu lực trong {minutes} phút. Nếu bạn không yêu cầu đặt lại mật khẩu, hãy bỏ qua email này; mật khẩu hiện tại vẫn được giữ nguyên.'),
 }

@@ -34,7 +34,7 @@ it('opens the review overview and the full list from the menu search, keeping th
   const page = sidebar.getByRole('link', { name: 'Đánh giá sản phẩm' });
   expect(await screen.findByText('Chưa có đánh giá nào.')).toBeInTheDocument();
   expect(page).toHaveAttribute('aria-current', 'page');
-  // The review filters are not sidebar links any more (plan 2026-12-09-admin-sidebar-trim); the menu search still opens them.
+  // The review filters are not sidebar links any more; the menu search still opens them.
   expect(sidebar.queryByRole('link', { name: 'Tổng quan đánh giá' })).not.toBeInTheDocument();
   const search = sidebar.getByRole('searchbox', { name: 'Tìm mục quản trị' });
 

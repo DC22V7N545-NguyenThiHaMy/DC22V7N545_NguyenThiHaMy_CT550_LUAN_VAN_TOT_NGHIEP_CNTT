@@ -34,7 +34,7 @@ def serialize_product(product, db=None):
     data['design_code'] = product.design_code
     data['warranty_days'] = getattr(product, 'warranty_days', None)
     # `price` stays the shop's own price; `current_price` is what a shopper pays now, after a running sale program
-    # (services/commerce/pricing.py, plan 2026-12-05-admin-l3-sales-campaigns).
+    # (services/commerce/pricing.py).
     current, program = price_of(product, db)
     data.update(current_price=current, sale_program=program_badge(program))
     if db is not None:
@@ -66,7 +66,7 @@ def shopping_filters(statement, price, *, min_price=None, max_price=None, size='
     return statement
 
 def category_ids_with_children(db, category_id):
-    """The category and its children (two levels only, plan 2026-12-05-admin-l2-categories-collections): filtering by a
+    """The category and its children (two levels only): filtering by a
     parent ("Áo") takes the designs of every child ("Áo thun", "Áo sơ mi") too. No recursive CTE: one IN on both databases."""
     return [category_id, *db.scalars(select(Category.id).where(Category.parent_id == category_id).order_by(Category.id))]
 

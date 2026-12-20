@@ -29,7 +29,7 @@ def set_avatar(db, user, path):
     if old and old.startswith('/static/uploads/avatars/'):
         (ROOT / 'app' / old.lstrip('/')).unlink(missing_ok=True)
 
-# ---- Address book (plan 2026-12-03-account-addresses-returns-points, part A) ----
+# ---- Address book ----
 def address_book(db, user):
     return {'limit': LIMIT, 'addresses': [serialize(a) for a in mine(db, user)]}
 

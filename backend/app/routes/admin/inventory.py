@@ -24,7 +24,7 @@ def receive_stock(product_id: int, payload: ReceiptIn, db=Depends(get_db), user=
 
 @router.get('/inventory/flow', dependencies=allow('san-pham'))
 def inventory_flow(months: int = Query(12, ge=1, le=24), db=Depends(get_db)):
-    """Units received and sold by Việt Nam month, the last `months` months (plan 2026-12-09-admin-reference-ui, FR7)."""
+    """Units received and sold by Việt Nam month, the last `months` months."""
     return inventory.monthly_flow(db, months)
 
 @router.get('/receipts', dependencies=allow('san-pham'))

@@ -23,11 +23,11 @@ class StockReceipt(Base):
     note: Mapped[str] = mapped_column(Text, default='')
     simulated: Mapped[bool] = mapped_column(Boolean, default=False)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=now)
-    # Who delivered it (revision 0027, plan 2026-12-05-admin-l6-suppliers-menu-pages); the name is kept as written, so the
+    # Who delivered it (revision 0027); the name is kept as written, so the
     # slip still names the supplier after it is renamed or deleted. Empty on the slips written before.
     supplier_id: Mapped[int | None] = mapped_column(ForeignKey('suppliers.id', ondelete='SET NULL'), nullable=True, index=True)
     supplier_name: Mapped[str] = mapped_column(String(120), default='', server_default='')
-    # Who took delivery and checked the goods (revision 0035, plan 2026-12-09-receipt-received-by), typed on the slip because
+    # Who took delivery and checked the goods (revision 0035), typed on the slip because
     # it may not be the account that entered it. Empty on the slips written before and when not given.
     received_by_name: Mapped[str] = mapped_column(String(100), default='', server_default='')
     product: Mapped[Product] = relationship()
@@ -45,7 +45,7 @@ class StockReceiptItem(Base):
 
 
 class StockIssue(Base):
-    """A goods-out slip (revision 0016, plan 2026-12-05-admin-l1-stock-reviews): faulty pieces, samples, gifts. Its lines
+    """A goods-out slip (revision 0016): faulty pieces, samples, gifts. Its lines
     take from the sizes' stock."""
     __tablename__ = 'stock_issues'
     id: Mapped[int] = mapped_column(primary_key=True)
@@ -98,7 +98,7 @@ class StocktakeItem(Base):
 
 
 class Supplier(Base):
-    """A supplier the shop buys from (revision 0027, plan 2026-12-05-admin-l6-suppliers-menu-pages). One that has
+    """A supplier the shop buys from (revision 0027). One that has
     delivered is never deleted, only marked as no longer used (`active`), so its slips keep pointing at it."""
     __tablename__ = 'suppliers'
     id: Mapped[int] = mapped_column(primary_key=True)

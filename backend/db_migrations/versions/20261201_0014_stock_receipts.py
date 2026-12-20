@@ -4,7 +4,7 @@ Revision ID: 0014
 Revises: 0013
 Create Date: 2026-12-01
 
-Plan 2026-12-01-stock-receipts-and-sales-stats (approved by the owner, 01/12/2026). Additive. When the slip table is empty,
+Approved by the owner, 01/12/2026. Additive. When the slip table is empty,
 every product with stock gets one simulated "Tồn đầu kỳ" slip: dated the product's created_at, entered by the first admin,
 cost price estimated at 50% of the selling price (nearest thousand), one line per shown size with stock. Stock, prices and
 every table the recommenders read stay as they were. Mirrors app/services/inventory.create_opening_receipts.

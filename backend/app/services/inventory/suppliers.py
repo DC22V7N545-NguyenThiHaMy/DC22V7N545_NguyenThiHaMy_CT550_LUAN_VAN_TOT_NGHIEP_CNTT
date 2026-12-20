@@ -1,4 +1,4 @@
-"""Suppliers (#20, plan 2026-12-05-admin-l6-suppliers-menu-pages): the shop's list, what each one has delivered, and the
+"""Suppliers (#20): the shop's list, what each one has delivered, and the
 checks before a goods-in slip names one. A supplier that has delivered is kept (marked as no longer used), never deleted,
 so its slips keep pointing at it; the slips also keep the name as written."""
 from fastapi import HTTPException

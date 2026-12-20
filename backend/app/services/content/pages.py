@@ -1,4 +1,4 @@
-"""Information pages /thong-tin/<slug> (#24, plan 2026-12-05-admin-l6-suppliers-menu-pages): the one place that says what
+"""Information pages /thong-tin/<slug> (#24): the one place that says what
 a page shows, for the shop (/api/info) and the shop assistant alike.
 
 - The pages the shop ships with are services/content/help_content.py. Four of them the admin may rewrite: a row in

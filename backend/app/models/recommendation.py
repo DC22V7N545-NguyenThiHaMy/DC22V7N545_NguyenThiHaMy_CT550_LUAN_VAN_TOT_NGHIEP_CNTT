@@ -100,7 +100,7 @@ class ModelEvaluation(Base):
 
 
 class SearchLog(Base):
-    """One search a shopper made on the products page (revision 0015, plan 2026-12-03-admin-dashboard-charts), for the admin's
+    """One search a shopper made on the products page (revision 0015), for the admin's
     "Từ khóa tìm kiếm nhiều". Anonymous on purpose: no user id, only a short hash of the browser or account id, used to skip
     the same search repeated within 30 minutes."""
     __tablename__ = 'search_logs'

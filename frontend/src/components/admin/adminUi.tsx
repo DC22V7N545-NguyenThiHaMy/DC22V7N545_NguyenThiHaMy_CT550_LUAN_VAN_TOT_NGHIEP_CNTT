@@ -17,8 +17,8 @@ import type { ModelRun, User } from '../../types';
  *  view (eye), put back on sale / undo (arrow back), confirm (check) and clear filters (funnel crossed out); a red trash can
  *  for delete (owner, 02/12/2026, in place of the filled red ×). The label is the button's accessible name and its tooltip; a disabled button's tooltip
  *  says why (`reason`). */
-// receive (tray with an arrow): write a goods-in slip (plan 2026-12-01-stock-receipts-and-sales-stats).
-// up, down, remove: order the designs of a collection (plan 2026-12-05-admin-l2-categories-collections).
+// receive (tray with an arrow): write a goods-in slip.
+// up, down, remove: order the designs of a collection.
 const ACTION_ICONS = { edit: 'edit', view: 'eye', restore: 'restore', undo: 'restore', confirm: 'check', clear: 'filter-off', archive: 'archive', receive: 'receive', up: 'arrow-up', down: 'arrow-down', remove: 'close', delete: 'trash' } as const;
 export function IconAction({ kind, label, reason, ...props }: { kind: keyof typeof ACTION_ICONS; label: string; reason?: string } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children' | 'title'>) {
   // edit, view and restore share the outlined look (is-edit); only delete is filled.
@@ -31,7 +31,7 @@ export function IconAction({ kind, label, reason, ...props }: { kind: keyof type
 
 export interface RowMenuItem { label: string; onClick: () => void; danger?: boolean; disabled?: boolean; reason?: string }
 
-/** "⋮": a row's quick actions in a small menu (plan 2026-12-09-admin-reference-ui, G1). It closes after a choice, on
+/** "⋮": a row's quick actions in a small menu. It closes after a choice, on
  *  Escape and on a click outside. Items left out (`false`) are not shown; with none left the menu is not drawn. */
 const MENU_WIDTH = 184;
 type MenuPlace = { left: number; top?: number; bottom?: number };
@@ -74,7 +74,7 @@ export function RowMenu({ label, items }: { label: string; items: (RowMenuItem |
   );
 }
 
-/* The admin sidebar (plan 2026-12-09-admin-sidebar-trim; owner, 09/12/2026: "rút gọn theo đề xuất, Kho tách thành nhóm
+/* The admin sidebar (owner, 09/12/2026: "rút gọn theo đề xuất, Kho tách thành nhóm
    riêng"): ten groups, one link per page, no sub-headings. The filters and tabs inside a page (`?loc=`, `#id`) are not
    listed: they ride on their page's link as `tabs`, so the menu search still finds them ("vận chuyển" → Cài đặt) and
    opening one lights up the page's link. A group opens and closes; the group holding the page on screen opens by itself.
@@ -151,7 +151,7 @@ const ADMIN_NAV: NavGroup[] = [
     { label: 'Thử nghiệm A/B', href: `${Q}/online` },
     { label: 'Chất lượng dữ liệu', href: `${Q}/dataset` }) },
   { key: 'noi-dung', label: 'Nội dung website', icon: 'layout', subs: links(
-    // Trang chủ: its running strip (plan 2026-12-05-admin-l4-site-content); Menu: its own links and the "Sản phẩm" cards (plan 2026-12-05-admin-l6-suppliers-menu-pages).
+    // Trang chủ: its running strip; Menu: its own links and the "Sản phẩm" cards.
     { label: 'Giao diện website', href: `${Q}/noi-dung`, tabs: [
       { label: 'Dải thông báo trang chủ', href: `${Q}/noi-dung#dai-thong-bao` }, { label: 'Banner', href: `${Q}/noi-dung#banner` },
       { label: 'Menu', href: `${Q}/noi-dung#menu` }, { label: 'Chân trang', href: `${Q}/noi-dung#footer` }] },
@@ -267,11 +267,10 @@ function activeHref(pathname: string, search: string, hash: string) {
 const PAGE_SIZE = 20;
 const WRAP = new Set(['Mô tả', 'Điều kiện', 'Ghi chú']);
 // 'Loại', 'Giá trị' (02/12/2026): the voucher table's type and value wrap in a narrow column, so "Thao tác" stays on a 1440px screen.
-// 'Danh mục cha', 'Nhóm' (plan 2026-12-05-admin-l2-categories-collections): the category tree's six columns fit at 1440px.
+// 'Danh mục cha', 'Nhóm': the category tree's six columns fit at 1440px.
 const TIGHT = new Set(['Biến thể', 'Danh mục', 'Danh mục cha', 'Nhóm', 'Mùa', 'Nhập gần nhất', 'Size', 'Loại', 'Giá trị', 'Người nhập', 'Người nhận hàng', 'Mua gần nhất', 'Bán gần nhất', 'Lên kệ']);
 // Columns holding numbers: right-aligned so digits line up.
 const NUMERIC = new Set(['Số sản phẩm', 'Phiếu nhập', 'Giá bán', 'Giá', 'Tồn kho', 'Tổng tiền', 'Điểm tương tác', 'Đã bán', 'Doanh thu', 'Đơn tối thiểu', 'Đã dùng', 'Trọng số', 'K', 'Precision', 'Recall', 'NDCG', 'Hit Rate', 'Coverage', 'Thời gian', 'Người xem', 'Hiển thị', 'Nhấp', 'CTR', 'Chuyển đổi', 'Số lượng', 'Giá nhập', 'Giá vốn', 'Lãi gộp', 'Tồn còn', 'Bán/ngày', 'Còn đủ bán', 'Đơn', 'Tiền hàng', 'Độ mới (bit)', 'Độ đa dạng', 'Độ phủ catalog', 'NDCG (validation)', 'Hit Rate (validation)', 'Số trình duyệt', 'Số tài khoản', 'Giỏ hoặc mua', 'Mua', 'Không quan tâm', 'Tổng tồn', 'Chênh lệch',
-  // Plans 2026-12-09-slow-sellers and 2026-12-09-admin-reference-ui.
   'Vốn tồn', 'Tổng chi', 'Lượt xem', 'Ngưỡng']);
 /** Search ignores case and Vietnamese accents. */
 export const plain = (text: string) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase();

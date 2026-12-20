@@ -1,4 +1,4 @@
-"""The shop's own details kept in `settings` (plan 2026-12-05-admin-backlog-m, #27): its places and hotlines, its email,
+"""The shop's own details kept in `settings` (#27): its places and hotlines, its email,
 and the page title and description in the first HTML. Until the admin saves them, the values the site always showed apply."""
 import json
 import logging
@@ -40,7 +40,7 @@ def seo_for_page():
         log.exception('Không đọc được cài đặt SEO; dùng giá trị mặc định.')
         return dict(SEO_DEFAULT)
 
-# Automatic notices the shop may switch off (plan 2026-12-05-admin-settings-reconciliation, #27 "Thông báo"). All on by
+# Automatic notices the shop may switch off (#27 "Thông báo"). All on by
 # default, which is how the site always behaved. Order notices and contact messages always reach the app: shoppers and
 # staff need them; only their e-mail copy can be switched off.
 NOTICE_DEFAULT = {'order_email': True, 'price_drop': True, 'back_in_stock': True, 'favorite_email': True, 'review_result': True, 'contact_email': True}
@@ -51,7 +51,7 @@ EMAIL_SWITCH = {'order': 'order_email', 'price_drop': 'favorite_email', 'back_in
 def notice_settings(db):
     return read(db, NOTICE_KEY, NOTICE_DEFAULT)
 
-# Cài đặt › Ngưỡng và mục tiêu (plan 2026-12-09-admin-reference-ui, G2): one settings row holding when a design counts as
+# Cài đặt › Ngưỡng và mục tiêu: one settings row holding when a design counts as
 # low in total stock (Sản phẩm, Tổng quan), when one size counts as running out (Kho, chuông báo), and the monthly revenue
 # target drawn on Thống kê › Doanh thu (0: no target, so no target line). The defaults are the limits the site always used.
 THRESHOLD_KEY = 'admin_thresholds'

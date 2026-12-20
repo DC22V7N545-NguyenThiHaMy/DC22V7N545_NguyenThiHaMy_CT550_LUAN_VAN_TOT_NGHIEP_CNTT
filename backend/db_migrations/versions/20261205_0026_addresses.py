@@ -4,7 +4,7 @@ Revision ID: 0026
 Revises: 0025
 Create Date: 2026-12-05
 
-Plan 2026-12-03-account-addresses-returns-points, part A (approved by the owner, 05/12/2026). A new table only; orders
+Approved by the owner, 05/12/2026. A new table only; orders
 keep their own copy of the address, so nothing existing changes. The partial unique index (one default per account)
 is understood by both PostgreSQL and SQLite.
 """

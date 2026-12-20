@@ -106,7 +106,7 @@ export function RevenueAnalytics({ stats }: { stats: SalesStats }) {
   </>;
 }
 
-/** Thống kê › Doanh thu (plan 2026-12-09-admin-reference-ui, G2): the five customers who spent most and the five latest
+/** Thống kê › Doanh thu: the five customers who spent most and the five latest
  *  orders, the shop in three figures, and six months of revenue against the monthly target set in Cài đặt. */
 function RevenueBoard({ days, board }: { days: number; board: Analytics }) {
   if (!board.top_customers || !board.recent_orders || !board.store_summary || !board.monthly_revenue)

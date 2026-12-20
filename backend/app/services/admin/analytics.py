@@ -84,7 +84,7 @@ TARGET_MONTHS = 6
 
 
 def revenue_board(db, since):
-    """Thống kê › Doanh thu (plan 2026-12-09-admin-reference-ui, G2): the five customers who spent most since `since`, the five
+    """Thống kê › Doanh thu: the five customers who spent most since `since`, the five
     latest orders, the shop in three figures, and the last six months (Việt Nam time) against the owner's monthly target.
     Admin accounts are left out of the customer figures, as on Khách hàng; cancelled orders never count."""
     kept = Order.status != 'Đã hủy'
@@ -95,7 +95,7 @@ def revenue_board(db, since):
                      .order_by(spent.desc(), User.id).limit(5)).all()
     recent = db.execute(select(Order.id, Order.full_name, Order.total_amount, Order.status, Order.payment_method, Order.created_at)
                         .order_by(Order.id.desc()).limit(5)).all()
-    # Returning customers: of the customers with an order kept, the share with two or more (FR5, the Khách hàng tile's rule).
+    # Returning customers: of the customers with an order kept, the share with two or more (the Khách hàng tile's rule).
     per_customer = select(func.count(Order.id).label('orders')).join(User, User.id == Order.user_id).where(kept, customer).group_by(Order.user_id).subquery()
     buyers, returning = db.execute(select(func.count(), func.coalesce(func.sum(case((per_customer.c.orders >= 2, 1), else_=0)), 0)).select_from(per_customer)).one()
     rating, reviews = db.execute(select(func.avg(Review.rating), func.count(Review.id))
@@ -236,8 +236,8 @@ def product_sales_query(since, until):
 
 
 def recent_activity(db, days=30):
-    """{product id: (units sold, shopper views)} over the last `days` days, for the admin product list (plan
-    2026-12-09-admin-reference-ui, FR3): units on orders not cancelled; views are 'view' interactions of shoppers, the
+    """{product id: (units sold, shopper views)} over the last `days` days, for the admin product list:
+    units on orders not cancelled; views are 'view' interactions of shoppers, the
     admin's own left out. Products with neither are absent."""
     since, until = now() - timedelta(days=days), now() + timedelta(minutes=1)
     activity = defaultdict(lambda: [0, 0])
@@ -279,8 +279,8 @@ def product_summary(db, start, end, low):
 
 
 def sales_stats(db, start, end, low=5, limit=20):
-    """The seller's own report (plan 2026-12-01-stock-receipts-and-sales-stats) for the days start..end (Việt Nam dates,
-    plan 2026-12-02-report-days-in-vietnam-time): totals, revenue and gross profit by day, best sellers by units, and what is running out at the seller's threshold.
+    """The seller's own report for the days start..end (Việt Nam dates):
+    totals, revenue and gross profit by day, best sellers by units, and what is running out at the seller's threshold.
     Cost is estimated from the goods-in slips' weighted average cost price; products without one are left out of it."""
     since, until = day_start_utc(start), day_start_utc(end + timedelta(days=1))
     days = (end - start).days + 1
@@ -297,7 +297,7 @@ def sales_stats(db, start, end, low=5, limit=20):
     sold = {pid: (int(q), int(r)) for pid, q, r in db.execute(product_sales_query(since, until))}
     costs = average_costs(db, list(sold))
     stock = stock_by_product(db)
-    # Slow sellers (plan 2026-12-09-slow-sellers): designs on sale with stock left, fewest units sold in the window first,
+    # Slow sellers: designs on sale with stock left, fewest units sold in the window first,
     # those that sold none included; then the longest on the shelf, then the most money tied up in stock, then the name.
     on_shelf = [pid for pid, left in stock.items() if left > 0]
     shelf_costs = average_costs(db, on_shelf)

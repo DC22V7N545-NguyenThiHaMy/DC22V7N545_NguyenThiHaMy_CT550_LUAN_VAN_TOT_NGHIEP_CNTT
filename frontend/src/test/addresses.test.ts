@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { addressKey, addressLine, splitOrderAddress } from '../constants/addresses';
 
-describe('address book helpers (plan 2026-12-03-account-addresses-returns-points, part A)', () => {
+describe('address book helpers', () => {
   it('treats spaces and case as the same address, like the server', () => {
     const a = { full_name: 'Myy  Nguyễn', phone: '0901234567', province: 'Hà Nội', address: '12 Tràng Tiền ' };
     expect(addressKey(a)).toBe(addressKey({ ...a, full_name: 'myy nguyễn', address: '12  TRÀNG TIỀN' }));

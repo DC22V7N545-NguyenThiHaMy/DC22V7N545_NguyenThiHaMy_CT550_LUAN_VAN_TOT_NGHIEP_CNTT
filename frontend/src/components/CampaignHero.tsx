@@ -12,8 +12,8 @@ import { Img } from './Img';
  * is worn, two buttons, and "Trong ảnh", links to the kinds of clothing in the picture. The turns stop while the pointer or
  * focus is on the banner and never start with reduced motion; dots, a count and two arrows choose a photo.
  */
-// The photos and their words are edited in Quản trị › Nội dung website › Banner since 05/12/2026 (plan
-// 2026-12-05-admin-l4-site-content); the defaults are the three campaign photos above, word for word. The way each of the
+// The photos and their words are edited in Quản trị › Nội dung website › Banner since 05/12/2026;
+// the defaults are the three campaign photos above, word for word. The way each of the
 // owner's photos is framed (CSS) goes with the photo, not with its place in the list, so a new photo gets the plain frame.
 const FRAMES: Record<string, string> = {
   '/static/images/hero-banner-triptych.jpg': 'is-rooms',  // the owner's three room portraits side by side (3246×1448)

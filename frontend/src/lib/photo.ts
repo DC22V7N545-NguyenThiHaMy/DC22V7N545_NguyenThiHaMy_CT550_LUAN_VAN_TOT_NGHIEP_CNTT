@@ -1,7 +1,7 @@
 import type { Product } from '../types';
 
 /** Photos the CLIP search accepts, checked in the browser before anything is sent (the image search page and the
- *  assistant, plan 2026-12-10-assistant-photo-search). The server checks again: type, size and 25 megapixel. */
+ *  assistant). The server checks again: type, size and 25 megapixel. */
 export const PHOTO_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 export const PHOTO_MAX_MB = 5;
 

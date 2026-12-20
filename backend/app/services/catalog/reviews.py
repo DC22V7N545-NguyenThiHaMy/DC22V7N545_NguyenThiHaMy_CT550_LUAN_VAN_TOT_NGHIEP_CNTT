@@ -1,4 +1,4 @@
-"""Review moderation (plan 2026-12-05-admin-l1-stock-reviews, #8): which reviews the shop shows, the admin's approve /
+"""Review moderation (#8): which reviews the shop shows, the admin's approve /
 reject, and shoppers' reports. Reviews feed no recommender (app/ai reads none), so none of this moves the thesis figures."""
 import json
 
@@ -66,7 +66,7 @@ def product_reviews(db, product_id, user, *, rating=None, has_photo=False, offse
 
 
 def mine(db, user):
-    """A shopper's reviews page (plan 2026-12-03-account-small-apis). `pending`: designs from their delivered orders that
+    """A shopper's reviews page. `pending`: designs from their delivered orders that
     they have not reviewed yet, once each, newest delivery first; only designs still on sale, since a review of a hidden
     one is refused. `written`: their own reviews, newest first. Simulated reviews are left out of both: writing a real
     review replaces one (add_review), so its design still waits for a review."""

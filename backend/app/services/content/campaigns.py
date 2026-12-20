@@ -1,5 +1,5 @@
-"""E-mail campaigns (plan 2026-12-05-admin-l3-sales-campaigns, #14). SIMULATED: "sending" only marks the campaign sent and
-keeps how many people it would have reached; nothing here calls `mailer.send_mail` (AGENTS §9: no real marketing mail).
+"""E-mail campaigns (#14). SIMULATED: "sending" only marks the campaign sent and
+keeps how many people it would have reached; nothing here calls `mailer.send_mail` (no real marketing mail).
 
 Who receives it: the newsletter list (`newsletter_subscribers`) or a group of shopper accounts (services/admin/segments.py, the
 same rules as the in-app notices). How it did: orders not cancelled that used the campaign's voucher since it was sent.

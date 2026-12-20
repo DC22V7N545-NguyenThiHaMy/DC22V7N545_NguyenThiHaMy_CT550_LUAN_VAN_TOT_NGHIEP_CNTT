@@ -1,4 +1,4 @@
-"""Only the customer completes an order (owner, 18/12/2026; plan 2026-12-18-customer-confirms-delivery): they press
+"""Only the customer completes an order (owner, 18/12/2026): they press
 "Đã nhận được hàng", or the order completes by itself AUTO_COMPLETE_DAYS after it shipped. The admin ships it or records a
 failed delivery, never "Đã giao"."""
 from datetime import datetime, timedelta

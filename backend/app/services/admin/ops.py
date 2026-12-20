@@ -1,4 +1,4 @@
-"""Admin deletions and account management (plan 2026-12-01-admin-delete-and-users).
+"""Admin deletions and account management.
 
 Every check that protects the thesis data runs here, on the server: only cancelled orders are deleted, a product is purged
 only while nothing refers to it (orders, interactions, reviews, recommendation logs), and simulated shoppers or accounts with
@@ -88,18 +88,18 @@ def purge_product(db, product):
         if path.name == f'product-{product.id}.npz' and (ROOT / 'data').resolve() in path.parents and path.is_file():
             path.unlink()
         db.delete(embedding)
-    # Its goods-in slips go with it (plan 2026-12-01-stock-receipts-and-sales-stats).
+    # Its goods-in slips go with it.
     receipt_ids = select(StockReceipt.id).where(StockReceipt.product_id == product.id)
     db.execute(delete(StockReceiptItem).where(StockReceiptItem.receipt_id.in_(receipt_ids)))
     db.execute(delete(StockReceipt).where(StockReceipt.product_id == product.id))
-    # So do its goods-out slips and stock counts (plan 2026-12-05-admin-l1-stock-reviews).
+    # So do its goods-out slips and stock counts.
     db.execute(delete(StockIssueItem).where(StockIssueItem.issue_id.in_(select(StockIssue.id).where(StockIssue.product_id == product.id))))
     db.execute(delete(StockIssue).where(StockIssue.product_id == product.id))
     db.execute(delete(StocktakeItem).where(StocktakeItem.stocktake_id.in_(select(Stocktake.id).where(Stocktake.product_id == product.id))))
     db.execute(delete(Stocktake).where(Stocktake.product_id == product.id))
-    # It leaves the collections it was in (plan 2026-12-05-admin-l2-categories-collections).
+    # It leaves the collections it was in.
     db.execute(delete(CollectionProduct).where(CollectionProduct.product_id == product.id))
-    # And the sale programs (plan 2026-12-05-admin-l3-sales-campaigns).
+    # And the sale programs.
     db.execute(delete(SaleProgramProduct).where(SaleProgramProduct.product_id == product.id))
     db.execute(delete(ProductVariant).where(ProductVariant.product_id == product.id))
     db.execute(delete(ProductImage).where(ProductImage.product_id == product.id))
@@ -119,7 +119,7 @@ ONE_ADMIN = 'Cửa hàng chỉ có một quản trị viên là chủ cửa hàn
 
 
 def check_no_new_admin(account, new_role):
-    """One shop, one admin (D3, plan 2026-12-09-admin-reference-ui): no account is created as an admin or raised to one.
+    """One shop, one admin: no account is created as an admin or raised to one.
     `account` is None for a new account; the admin editing their own account keeps the role."""
     if new_role == 'admin' and (account is None or account.role != 'admin'):
         raise HTTPException(409, ONE_ADMIN)
@@ -167,7 +167,7 @@ def remove_review_photo(image):
         (ROOT / 'app' / image.lstrip('/')).unlink(missing_ok=True)
 
 def order_totals(db):
-    """user id -> (orders not cancelled, their money, the last of them placed). Customer groups (plan 2026-12-05-admin-backlog-m)."""
+    """user id -> (orders not cancelled, their money, the last of them placed). Customer groups."""
     live = Order.status != 'Đã hủy'
     rows = db.execute(select(Order.user_id, func.coalesce(func.sum(case((live, 1), else_=0)), 0), func.coalesce(func.sum(case((live, Order.total_amount), else_=0)), 0),
                              func.max(case((live, Order.created_at), else_=None))).group_by(Order.user_id))

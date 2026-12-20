@@ -1,4 +1,4 @@
-"""Changing the sign-in email from the account page (plan 2026-12-05-change-email): password first, then a code sent to
+"""Changing the sign-in email from the account page: password first, then a code sent to
 the new address; the change signs out every other session and tells the old address."""
 import uuid
 from fastapi.testclient import TestClient

@@ -4,8 +4,8 @@ Revision ID: 0016
 Revises: 0015
 Create Date: 2026-12-05
 
-Plan 2026-12-05-admin-l1-stock-reviews (approved by the owner, 05/12/2026). Additive: four new, empty tables. Nothing else
-is written. (The draft account plan 2026-12-03 named its revisions 0016-0018; they move after these when it is approved.)
+Approved by the owner, 05/12/2026. Additive: four new, empty tables. Nothing else
+is written.
 """
 from alembic import op
 import sqlalchemy as sa

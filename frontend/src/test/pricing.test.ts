@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { countdown } from '../components/FlashSaleBand';
 import { priceNow, saleDiscounted, saleOff, wasPrice } from '../lib/format';
 
-describe('prices with a sale program (plan 2026-12-05-admin-l3-sales-campaigns)', () => {
+describe('prices with a sale program', () => {
   it('rounds down to a thousand like the server (services/pricing.discounted)', () => {
     expect(saleDiscounted(1_234_567, 30)).toBe(864_000);
     expect(saleDiscounted(450_000, 10)).toBe(405_000);

@@ -4,7 +4,7 @@ Revision ID: 0018
 Revises: 0017
 Create Date: 2026-12-05
 
-Plan 2026-12-05-admin-l2-categories-collections (approved by the owner, 05/12/2026). Additive: every existing category
+Approved by the owner, 05/12/2026. Additive: every existing category
 stays at the top level (NULL), so the shop and its filters behave as before until the owner sets a parent. Raw SQL so the
 foreign key goes in with the column on SQLite as on PostgreSQL.
 """

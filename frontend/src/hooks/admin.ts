@@ -47,7 +47,7 @@ export function useRunPolling(onSettled: () => void) {
 /** The defaults the server also uses until the owner changes them (app/services/store_settings.py THRESHOLD_DEFAULT). */
 export const DEFAULT_THRESHOLDS: Thresholds = { low_stock_product: 5, low_stock_size: 2, revenue_target_monthly: 0 };
 
-/** Cài đặt › Ngưỡng và mục tiêu (plan 2026-12-09-admin-reference-ui, G2): the stock limits the lists count with. */
+/** Cài đặt › Ngưỡng và mục tiêu: the stock limits the lists count with. */
 export function useThresholds(): Thresholds {
   const { data } = useAsync(() => api<Thresholds>('/admin/thresholds'), []);
   return data ?? DEFAULT_THRESHOLDS;

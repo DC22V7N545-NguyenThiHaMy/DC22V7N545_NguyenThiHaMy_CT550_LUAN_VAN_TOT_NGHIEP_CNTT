@@ -1,5 +1,5 @@
-"""The words and pictures of the shop the owner can edit (plan 2026-12-05-admin-l4-site-content, #22): the running strip,
-the campaign banner, the footer's policy links and, since plan 2026-12-05-admin-l6-suppliers-menu-pages, the header
+"""The words and pictures of the shop the owner can edit (#22): the running strip,
+the campaign banner, the footer's policy links and, since 05/12/2026, the header
 menu's own links and the two picture cards of its "Sản phẩm" menu. Kept in `settings` under one key; the layout of the
 home page and of the menus (Trang chủ, Sản phẩm, Bộ sưu tập, the category columns, the phone menu) is the owner's design
 and is not edited here. The defaults are app/services/content/site_content_default.json, the same

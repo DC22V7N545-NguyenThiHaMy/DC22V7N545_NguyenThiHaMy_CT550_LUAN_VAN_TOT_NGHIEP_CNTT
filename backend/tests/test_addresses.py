@@ -1,4 +1,4 @@
-"""Address book: plan 2026-12-03-account-addresses-returns-points, part A."""
+"""Address book."""
 from sqlalchemy import create_engine, delete, inspect, select, text
 
 from app.core.database import Base, SessionLocal

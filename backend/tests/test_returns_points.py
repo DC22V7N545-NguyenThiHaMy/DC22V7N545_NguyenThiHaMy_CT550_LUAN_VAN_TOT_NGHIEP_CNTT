@@ -1,4 +1,4 @@
-"""Exchanges and returns (#9) and reward points (#10): plan 2026-12-03-account-addresses-returns-points, parts B and C."""
+"""Exchanges and returns (#9) and reward points (#10)."""
 import io
 import json
 from datetime import timedelta

@@ -4,7 +4,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { api, ApiError } from '../api/api';
 import { Assistant } from '../components/Assistant';
 
-// A photo sent in the assistant goes to the CLIP image search (plan 2026-12-10-assistant-photo-search).
+// A photo sent in the assistant goes to the CLIP image search.
 const toast = vi.fn();
 const requireLogin = vi.fn(() => true);
 let user: { id: number } | null = { id: 7 };

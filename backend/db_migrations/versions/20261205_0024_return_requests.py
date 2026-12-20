@@ -4,7 +4,7 @@ Revision ID: 0024
 Revises: 0023
 Create Date: 2026-12-05
 
-Plan 2026-12-03-account-addresses-returns-points, part B (approved by the owner, 05/12/2026). Two new tables, nothing
+Approved by the owner, 05/12/2026. Two new tables, nothing
 old is touched. The refund is simulated (no money moves).
 """
 from alembic import op

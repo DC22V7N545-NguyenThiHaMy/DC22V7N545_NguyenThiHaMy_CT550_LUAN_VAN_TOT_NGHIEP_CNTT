@@ -1,4 +1,4 @@
-"""Report days in Việt Nam time (plan 2026-12-02-report-days-in-vietnam-time).
+"""Report days in Việt Nam time.
 
 Times stay stored as naive UTC (`app.models.now()`); only the admin's reports cut days at midnight in Việt Nam
 (UTC+7, no daylight saving), so an order placed at 06:30 on the 2nd counts on the 2nd, not on the 1st.

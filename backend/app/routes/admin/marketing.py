@@ -76,5 +76,5 @@ def campaign_audience(campaign_id: int, db=Depends(get_db)):
 
 @router.post('/campaigns/{campaign_id}/send', dependencies=allow('marketing'))
 def send_campaign(campaign_id: int, db=Depends(get_db), user=Depends(admin_user)):
-    """SIMULATED send: marks the campaign sent with its number of recipients. No e-mail is sent (AGENTS §9)."""
+    """SIMULATED send: marks the campaign sent with its number of recipients. No e-mail is sent."""
     return marketing_service.send_campaign(campaign_id=campaign_id, db=db, user=user)

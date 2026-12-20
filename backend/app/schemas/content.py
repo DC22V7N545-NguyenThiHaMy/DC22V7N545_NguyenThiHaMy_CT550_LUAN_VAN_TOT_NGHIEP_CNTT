@@ -22,7 +22,7 @@ class NewsletterIn(BaseModel):
     website: str = Field(default='', max_length=200)
 
 
-# ---- Admin backlog, round M (plan 2026-12-05-admin-backlog-m) ----
+# ---- Admin backlog, round M ----
 class NoticeIn(BaseModel):
     """An in-app notice to a group of shoppers (#13). No email is sent."""
     title: str = Field(max_length=200)
@@ -77,7 +77,7 @@ class SeoIn(BaseModel):
         return value
 
 
-# Site content and articles (plan 2026-12-05-admin-l4-site-content). Links stay inside the shop: a path from the root,
+# Site content and articles. Links stay inside the shop: a path from the root,
 # never "//host" (another site) or "javascript:"; no control characters, quotes or angle brackets. Text is plain text:
 # React escapes it, nothing is rendered as HTML.
 InternalHref = Annotated[str, Field(min_length=1, max_length=300, pattern=r'^/([^/\x00-\x1f\\<>"][^\x00-\x1f\\<>"]*)?$')]
@@ -113,7 +113,7 @@ class HeroSlideIn(BaseModel):
 
 
 class MenuLink(ContentLink):
-    """A link of the header menu (plan 2026-12-05-admin-l6-suppliers-menu-pages): short, so the bar keeps one line."""
+    """A link of the header menu: short, so the bar keeps one line."""
     label: str = Field(min_length=1, max_length=24)
 
 
@@ -175,7 +175,7 @@ class ArticleCategoryIn(BaseModel):
     new_name: str = Field(min_length=2, max_length=80)
 
 
-# ---- Admin backlog, round L part 3 (plan 2026-12-05-admin-l3-sales-campaigns) ----
+# ---- Admin backlog, round L part 3 ----
 VN_TIME = timezone(timedelta(hours=7))
 
 SEGMENT_KEYS = Literal['newsletter', 'all', 'chua-mua', 'moi', 'than-thiet', 'vip', 'lau-khong-quay-lai']
@@ -239,7 +239,7 @@ class CampaignIn(BaseModel):
 
 
 class NoticeSettingsIn(BaseModel):
-    """Cài đặt › Thông báo (plan 2026-12-05-admin-settings-reconciliation, #27): the automatic notices the shop keeps on."""
+    """Cài đặt › Thông báo (#27): the automatic notices the shop keeps on."""
     order_email: StrictBool
     price_drop: StrictBool
     back_in_stock: StrictBool
@@ -249,7 +249,7 @@ class NoticeSettingsIn(BaseModel):
 
 
 class ThresholdsIn(BaseModel):
-    """Cài đặt › Ngưỡng và mục tiêu (plan 2026-12-09-admin-reference-ui, G2). A size is "sắp hết" with 1 to
+    """Cài đặt › Ngưỡng và mục tiêu. A size is "sắp hết" with 1 to
     `low_stock_size` left; a design is "tổng tồn thấp" with at most `low_stock_product` left; 0 means no revenue target."""
     low_stock_product: int = Field(ge=0, le=1000)
     low_stock_size: int = Field(ge=1, le=100)

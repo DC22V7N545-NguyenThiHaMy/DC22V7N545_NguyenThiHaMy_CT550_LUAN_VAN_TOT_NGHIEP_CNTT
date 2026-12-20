@@ -60,7 +60,7 @@ function StockByCategory({ products }: { products: Product[] }) {
 type FlowMonth = { month: string; received: number; sold: number };
 const monthName = (ym: string) => `Tháng ${Number(ym.slice(5))}/${ym.slice(0, 4)}`;
 
-/** "Nhập và bán theo tháng" (plan 2026-12-09-admin-reference-ui, FR7): units on goods-in slips against units sold, the last
+/** "Nhập và bán theo tháng": units on goods-in slips against units sold, the last
  *  12 Việt Nam months. Grey for what came in, ink for what went out; the legend reads the hovered month, else the total. */
 function StockFlow() {
   const { data, error, reload } = useAsync(() => api<FlowMonth[]>('/admin/inventory/flow?months=12'), []);
@@ -95,7 +95,7 @@ function StockFlow() {
   </ChartView>;
 }
 
-/** "Cần chú ý" (plan 2026-12-09-admin-reference-ui, G2): each design with a size sold out or at the size limit, its SKU,
+/** "Cần chú ý": each design with a size sold out or at the size limit, its SKU,
  *  what is left, the limit and a button that opens its goods-in slip. */
 function NeedsAttention({ products, sizeLow, restock }: { products: Product[]; sizeLow: number; restock: (product: Product) => void }) {
   const rows = products.map(product => ({ product, short: product.variants.filter(v => v.stock <= sizeLow) }))

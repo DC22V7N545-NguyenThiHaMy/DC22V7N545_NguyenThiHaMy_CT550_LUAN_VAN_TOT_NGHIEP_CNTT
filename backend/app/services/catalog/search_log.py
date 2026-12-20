@@ -1,4 +1,4 @@
-"""Searches made on the products page, kept for the admin's "Từ khóa tìm kiếm nhiều" (plan 2026-12-03-admin-dashboard-charts).
+"""Searches made on the products page, kept for the admin's "Từ khóa tìm kiếm nhiều".
 
 Anonymous on purpose: a row holds the words, the mode (keyword or AI), how many designs were found and a 16-character hash
 of the browser or account id. The hash only lets the same search, repeated by the same browser within 30 minutes, count

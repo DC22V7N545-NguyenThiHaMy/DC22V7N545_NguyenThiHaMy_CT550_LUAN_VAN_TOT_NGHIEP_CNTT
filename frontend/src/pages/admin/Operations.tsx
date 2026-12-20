@@ -13,7 +13,7 @@ import { useSection } from '../../hooks/admin';
 import { SEGMENT_KEYS, SEGMENTS, segmentsOf, type SegmentKey } from '../../lib/admin/segments';
 import { DateRange } from './Stock';
 
-/* The admin backlog's round M (plan 2026-12-05-admin-backlog-m): stock movements (#6), every review (#7), customer groups
+/* The admin backlog's round M: stock movements (#6), every review (#7), customer groups
    (#11), in-app notices (#13), the uploads library (#25) and the shop's details and SEO (#27, on Cài đặt). */
 
 const Metrics = ({ items }: { items: [label: string, value: ReactNode, hint: string][] }) => (
@@ -64,7 +64,7 @@ export function StockMovementsSection() {
   );
 }
 
-/* ---- #7 Tất cả đánh giá · #8 Chờ duyệt, Báo cáo vi phạm (plan 2026-12-05-admin-l1-stock-reviews) ---- */
+/* ---- #7 Tất cả đánh giá · #8 Chờ duyệt, Báo cáo vi phạm ---- */
 type ReviewStatus = 'published' | 'pending' | 'rejected';
 interface AdminReview { id: number; product_id: number; product_name: string; thumbnail: string; user: string; email: string; rating: number; comment: string; image: string | null; simulated: boolean; created_at: string; status: ReviewStatus; reports: number }
 interface ReviewReport { id: number; review_id: number; reason: string; reason_label: string; note: string; by: string; created_at: string }

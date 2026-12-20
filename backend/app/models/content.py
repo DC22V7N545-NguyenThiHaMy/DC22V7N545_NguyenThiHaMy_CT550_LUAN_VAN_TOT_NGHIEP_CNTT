@@ -35,7 +35,7 @@ class Article(Base):
 
 
 class SaleProgram(Base):
-    """A timed discount (revision 0021, plan 2026-12-05-admin-l3-sales-campaigns): `percent` off the shop price of its
+    """A timed discount (revision 0021): `percent` off the shop price of its
     products between `starts_at` and `ends_at` (naive UTC). `kind` is `flash` (hours) or `program` (days); both price alike."""
     __tablename__ = 'sale_programs'
     __table_args__ = (CheckConstraint('percent BETWEEN 1 AND 90'), CheckConstraint('ends_at > starts_at'))
@@ -61,7 +61,7 @@ class SaleProgramProduct(Base):
 
 class EmailCampaign(Base):
     """An e-mail campaign (revision 0022). Sending is SIMULATED: it only marks the campaign sent and keeps the number of
-    recipients; no e-mail ever leaves the shop (AGENTS §9, plan 2026-12-05-admin-l3-sales-campaigns)."""
+    recipients; no e-mail ever leaves the shop."""
     __tablename__ = 'email_campaigns'
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(String(120))

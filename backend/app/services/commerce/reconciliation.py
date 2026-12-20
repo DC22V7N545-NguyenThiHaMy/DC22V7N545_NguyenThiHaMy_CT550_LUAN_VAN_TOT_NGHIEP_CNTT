@@ -1,4 +1,4 @@
-"""Bán hàng › Thanh toán › Đối soát (plan 2026-12-05-admin-settings-reconciliation, #21).
+"""Bán hàng › Thanh toán › Đối soát (#21).
 
 For the orders placed in a window, what each way of paying should bring in against what the shop has recorded: cash
 collected on delivery (COD, SIMULATED: no courier hands money over), transfers and payOS payments with their payment

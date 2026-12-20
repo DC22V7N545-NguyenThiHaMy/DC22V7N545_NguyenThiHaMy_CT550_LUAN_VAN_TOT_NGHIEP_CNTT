@@ -13,7 +13,7 @@ import { CsvImport } from './Dataset';
 import { useSection, useThresholds } from '../../hooks/admin';
 import { ReceiptForm, ReceiptsList } from './Stock';
 
-/** A design taken off sale, with what still refers to it (GET /admin/products?archived=1, plan 2026-12-01). */
+/** A design taken off sale, with what still refers to it (GET /admin/products?archived=1). */
 type ArchivedProduct = Product & { usage: { orders: number; interactions: number; reviews: number; recommendation_logs: number } };
 const USAGE_LABELS: Record<keyof ArchivedProduct['usage'], string> = { orders: 'đơn hàng', interactions: 'tương tác', reviews: 'đánh giá', recommendation_logs: 'lượt gợi ý' };
 const usageText = (usage: ArchivedProduct['usage']) => (Object.keys(USAGE_LABELS) as (keyof ArchivedProduct['usage'])[])
@@ -421,13 +421,13 @@ const hasSizeOut = (p: Product) => p.stock > 0 && p.variants.some(v => !v.stock)
 /** Units left across all sizes; at or under the "tổng tồn thấp" limit (Cài đặt › Ngưỡng) it reads as a warning. */
 const stockCell = (stock: number, low: number) => (stock > low ? num(stock) : <span className={`stock-pill${stock ? '' : ' is-out'}`}>{stock ? `Còn ${stock}` : 'Hết hàng'}</span>);
 /** Stock with the sizes on a second line (a sold-out size struck through): one column instead of two, so the name keeps
- *  room on a 1440px screen once the two 30-day columns came in (plan 2026-12-09-admin-reference-ui). */
+ *  room on a 1440px screen once the two 30-day columns came in. */
 const stockSizesCell = (stock: number, variants: Product['variants'], low: number) => sortCell(stock,
   <span className="stock-sizes">{stockCell(stock, low)}{variants.length > 0 && <small>{sizesCell(variants)}</small>}</span>);
 /** SKU · category · season under the name, breaking only between the parts: the SKU never splits at its hyphen. */
 const metaLine = (parts: (string | null | undefined)[]) => parts.filter(Boolean).map((part, i) =>
   <Fragment key={i}>{i > 0 && ' · '}<span className="meta-part">{part}</span></Fragment>);
-/** GET /admin/products also gives the CLIP state, the latest slip and the last 30 days (plan 2026-12-09-admin-reference-ui, FR3). */
+/** GET /admin/products also gives the CLIP state, the latest slip and the last 30 days. */
 type ListedProduct = ArchivedProduct & { clip_text?: string; embedding?: 'ok' | 'stale' | 'missing'; last_receipt?: { received_at: string; by: string } | null; sold_30d?: number; views_30d?: number };
 type PriceRange = { min: string; max: string };
 const NO_PRICE: PriceRange = { min: '', max: '' };
@@ -436,8 +436,8 @@ const bound = (value: string) => (value.trim() === '' || !Number.isFinite(Number
 const thirtyDays = (value?: number) => sortCell(value ?? null, value == null ? '—' : num(value));
 type Picked = ReadonlySet<number>;
 
-/** Take designs off sale or put them back, one after another with the endpoints the single buttons use (plan
- *  2026-12-09-admin-reference-ui, FR6): one confirmation before, one toast after saying how many went through. */
+/** Take designs off sale or put them back, one after another with the endpoints the single buttons use:
+ *  one confirmation before, one toast after saying how many went through. */
 function useBulkSale(onChanged: () => void) {
   const { confirmAction, toast } = useApp();
   const [busy, setBusy] = useState(false);
@@ -490,7 +490,7 @@ function BulkBar({ shown, picked, onPick, busy, children }: { shown: { id: numbe
   );
 }
 
-/** "Đang bán" / "Ngừng bán" right in the row (plan 2026-12-09-admin-reference-ui): choosing the other one asks first. */
+/** "Đang bán" / "Ngừng bán" right in the row: choosing the other one asks first. */
 function SaleSelect({ item, onSale, busy, onChange }: { item: { id: number; name: string }; onSale: boolean; busy: boolean; onChange: () => void }) {
   return (
     // The order list's status cell: green dot for on sale, slate for taken off sale (the owner's six status colours).
@@ -558,7 +558,7 @@ export function ProductsSection() {
           </button>
           <button className="button primary small" data-action="admin-add-product" onClick={() => edit(null)}><Icon name="plus" /> Thêm sản phẩm</button>
         </div>} />
-      {/* Two limits with two names (Q1, 09/12/2026): "Tổng tồn thấp" counts all sizes of a design here; Kho counts each size. */}
+      {/* Two limits with two names (09/12/2026): "Tổng tồn thấp" counts all sizes of a design here; Kho counts each size. */}
       <FilterTabs label="Lọc sản phẩm" current={tab} tabs={[{ key: 'tat-ca', label: 'Tất cả', count: all.length }, { key: 'sap-het', label: `Tổng tồn thấp (≤ ${lowLimit})`, count: low.length, urgent: true },
         { key: 'het-size', label: 'Có size hết hàng', count: sizeOut.length, urgent: true },
         { key: 'clip', label: 'Cần cập nhật CLIP', count: stale.length, urgent: true }, { key: 'ngung-ban', label: 'Đã ngừng bán', count: archived?.length ?? 0 }, { key: 'phieu-nhap', label: 'Phiếu nhập' }]} />
@@ -597,7 +597,7 @@ export function ProductsSection() {
       <div className="product-table">
       <Table cards key={tab + JSON.stringify(filters) + JSON.stringify(price) + query} empty={filtered ? 'Không có sản phẩm nào khớp bộ lọc. Bấm nút xóa bộ lọc (phễu gạch chéo) cạnh số sản phẩm để xem lại tất cả.' : undefined}
         headers={['Sản phẩm', 'Trạng thái', 'Giá bán', 'Tồn kho', 'Đã bán', 'Lượt xem', 'Nhập gần nhất', 'CLIP', 'Thao tác']} rows={products.map(p => [
-        // The SKU on the product's second line (plan 2026-12-09-admin-reference-ui, FR2), then category and season.
+        // The SKU on the product's second line, then category and season.
         sortCell(p.name, <div className="product-pick"><PickBox item={p} picked={picked} onPick={setPicked} />
           <ProductCell thumbnail={p.thumbnail} name={p.name} meta={metaLine([productSku(p.id), p.category, p.season])} /></div>),
         <SaleSelect item={p} onSale busy={sale.busy} onChange={() => void sale.run([p], true)} />,
@@ -619,7 +619,7 @@ function TaxonomyForm({ kind, item, list, onSaved }: { kind: string; item: Named
   const { closeModal, refreshTaxonomy, toast } = useApp();
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
-  // Two levels (plan 2026-12-05-admin-l2-categories-collections): a parent is a top-level category, and a category that
+  // Two levels: a parent is a top-level category, and a category that
   // has children stays at the top.
   const children = item ? list.filter(c => c.parent_id === item.id) : [];
   const parents = list.filter(c => !c.parent_id && c.id !== item?.id);

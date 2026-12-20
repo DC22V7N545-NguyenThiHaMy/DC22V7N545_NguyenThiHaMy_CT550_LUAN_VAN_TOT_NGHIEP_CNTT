@@ -1,4 +1,4 @@
-"""Admin backlog round M (plan 2026-12-05-admin-backlog-m): stock movements, reviews, customer groups, in-app notices,
+"""Admin backlog round M: stock movements, reviews, customer groups, in-app notices,
 the uploads library and the shop's own settings (store details, SEO)."""
 import io
 import json

@@ -4,7 +4,7 @@ Revision ID: 0019
 Revises: 0018
 Create Date: 2026-12-05
 
-Plan 2026-12-05-admin-l2-categories-collections (approved by the owner, 05/12/2026). Two new, empty tables; nothing is
+Approved by the owner, 05/12/2026. Two new, empty tables; nothing is
 seeded into the shop's database.
 """
 from alembic import op

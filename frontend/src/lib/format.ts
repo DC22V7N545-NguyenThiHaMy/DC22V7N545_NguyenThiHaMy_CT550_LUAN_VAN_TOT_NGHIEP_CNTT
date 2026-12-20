@@ -13,7 +13,7 @@ export function voucherOffer(v: WalletVoucher) {
 // The API returns naive UTC timestamps; add the Z so they are not read as local time.
 export const formatDate = (value: string) => new Date(value.endsWith('Z') ? value : value + 'Z').toLocaleDateString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' });
 export const formatTime = (value: string) => new Date(value.endsWith('Z') ? value : value + 'Z').toLocaleTimeString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', minute: '2-digit' });
-/** The Việt Nam calendar day (yyyy-mm-dd) of a stored UTC time, as the reports count days (plan 2026-12-02-report-days-in-vietnam-time). */
+/** The Việt Nam calendar day (yyyy-mm-dd) of a stored UTC time, as the reports count days. */
 export const localDay = (value: string) => new Date(value.endsWith('Z') ? value : value + 'Z').toLocaleDateString('sv-SE', { timeZone: 'Asia/Ho_Chi_Minh' });
 
 export const num = (n: number | null | undefined) => new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 1 }).format(n || 0);
@@ -44,7 +44,7 @@ export const COLOR_CHOICES = Object.keys(colorHex).filter(name => name !== 'Xanh
 // Women's fashion only (owner, 25/11/2026): clothes are 'Nữ', shoes, bags and accessories 'Phụ kiện'. Men's and unisex
 // pieces were switched off, so the "who is it for" choice became "what kind of piece", shown with these labels.
 type Priced = { price: number; original_price?: number | null; current_price?: number };
-/** What a shopper pays now: after a running sale program (plan 2026-12-05-admin-l3-sales-campaigns), else the shop price. */
+/** What a shopper pays now: after a running sale program, else the shop price. */
 export const priceNow = (p: Priced) => p.current_price ?? p.price;
 /** The struck-through price: the original price when it is above the shop price, else the shop price during a sale program; null when nothing is off. */
 export const wasPrice = (p: Priced) => {
@@ -96,7 +96,7 @@ export function catalogCategoryColumns<T extends { name: string }>(categories: T
   })).filter(col => col.items.length);
 }
 /**
- * Categories in tree order (plan 2026-12-05-admin-l2-categories-collections): each top-level one, then its children,
+ * Categories in tree order: each top-level one, then its children,
  * keeping the list's order. Two levels only; a child whose parent is not in the list is shown at the top level.
  */
 export function categoryTree<T extends { id: number; parent_id?: number | null }>(list: T[]): { item: T; depth: 0 | 1 }[] {

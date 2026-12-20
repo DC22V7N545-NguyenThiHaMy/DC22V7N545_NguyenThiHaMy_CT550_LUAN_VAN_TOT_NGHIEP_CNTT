@@ -1,4 +1,4 @@
-"""Suppliers (#20), the header menu (#22) and information pages (#24): plan 2026-12-05-admin-l6-suppliers-menu-pages."""
+"""Suppliers (#20), the header menu (#22) and information pages (#24)."""
 from sqlalchemy import create_engine, inspect, text
 
 from app.core.database import Base

@@ -100,7 +100,7 @@ function StyleCorner() {
 
 /**
  * A sideways row of product cards with "Mua ngay" / "Thêm vào giỏ" and two arrows (New Arrivals, Best Sellers). Embla
- * Carousel moves it (plan 2026-12-02-frontend-libraries): drag or swipe, a page of cards per arrow, the arrows switched off
+ * Carousel moves it: drag or swipe, a page of cards per arrow, the arrows switched off
  * at either end. With reduced motion the arrows jump instead of gliding. A click on a card after a drag is not a click.
  * 09/12/2026 (owner: "kéo ngang ko đc"): a drag shorter than half a page used to spring back to the same page, so the rail
  * now moves freely with the drag (dragFree) and stops where it is let go; a sideways touchpad swipe turns one page.
@@ -173,7 +173,7 @@ export default function Home() {
   // The hero rail already shows its ten designs; the new-arrivals rail skips them (it used to repeat two).
   const latest = latest_eight(data.latest.items);
 
-  // Order (owner, 06/12/2026, plan 2026-12-06-home-layout), under the announcement bar and header from Layout.tsx:
+  // Order (owner, 06/12/2026), under the announcement bar and header from Layout.tsx:
   // campaign hero → sale band → shop by category (running strip above it) → new arrivals / best sellers / trending (one
   // block, three tabs) → shop the look → for you (Hybrid) → featured items picture → style corner → short film and the
   // journal stories → the shop's promises → footer (with the newsletter, Layout.tsx).
@@ -181,7 +181,7 @@ export default function Home() {
     <>
       {/* 03 Hero (owner's spec 2.2): a full-screen fashion campaign, NEW SEASON DROP and SHOP NOW (CampaignHero.tsx). */}
       <CampaignHero onSettled={settleHero} />
-      {/* A running or coming sale program, one slim line (plan 2026-12-05-admin-l3-sales-campaigns); hidden otherwise. */}
+      {/* A running or coming sale program, one slim line; hidden otherwise. */}
       <FlashSaleBand />
       <DropStrip />
       <section className="container section category-section">
@@ -324,7 +324,7 @@ function HomeStories() {
 
 const HOME_TRACKING: Tracking = { slot: 'home', method: 'hybrid' };
 
-/** "Dành cho bạn" on the home page (owner, 06/12/2026, plan 2026-12-06-home-layout): eight Hybrid picks (CF + CLIP) in the
+/** "Dành cho bạn" on the home page (owner, 06/12/2026): eight Hybrid picks (CF + CLIP) in the
  *  same rail as the new arrivals, each card with its reason and source tag, the rest on /danh-rieng-cho-ban. Without enough
  *  history the server falls back to the popular list (or the guest's quiz answers), and the note says so: it is never
  *  called personal then. A catalog fallback after a failed request carries no online recommendation tracking. */

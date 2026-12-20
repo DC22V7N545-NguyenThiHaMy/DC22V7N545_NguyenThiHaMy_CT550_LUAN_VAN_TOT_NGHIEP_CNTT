@@ -48,8 +48,8 @@ class RecEventBatch(BaseModel):
 
 
 class SearchLogIn(BaseModel):
-    """A search the shopper made on the products page, sent once the words have stayed the same for a moment (plan
-    2026-12-03-admin-dashboard-charts). `results`: how many designs the search found."""
+    """A search the shopper made on the products page, sent once the words have stayed the same for a moment.
+    `results`: how many designs the search found."""
     q: str = Field(min_length=2, max_length=80)
     mode: Literal['keyword', 'ai']
     results: int = Field(ge=0, le=100000)
@@ -64,7 +64,7 @@ class SearchLogIn(BaseModel):
 
 
 class AssistantIn(BaseModel):
-    """One message to the shop assistant (plan 2026-12-02-shop-assistant-chatbot). `viewed`: the designs this browser
+    """One message to the shop assistant. `viewed`: the designs this browser
     viewed lately (hyma_recent), only used to suggest something to a guest; a signed-in shopper is read from the session."""
     message: str = Field(min_length=1, max_length=500)
     viewed: list[Annotated[int, Field(ge=1)]] = Field(default_factory=list, max_length=10)

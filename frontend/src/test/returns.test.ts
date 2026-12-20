@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { RETURN_REASONS, returnStatusLabel, returnSteps, returnTone } from '../constants/returns';
 
-describe('exchanges and returns (plan 2026-12-03-account-addresses-returns-points)', () => {
+describe('exchanges and returns', () => {
   it('shows the steps of each kind, and a closed request ends where it stopped', () => {
     expect(returnSteps({ kind: 'refund', status: 'Đã duyệt' })).toEqual(['Chờ duyệt', 'Đã duyệt', 'Đã nhận hàng trả', 'Đã hoàn tiền']);
     expect(returnSteps({ kind: 'exchange', status: 'Chờ duyệt' }).at(-1)).toBe('Đã đổi hàng');

@@ -1,4 +1,4 @@
-"""Goods-in slips (plan 2026-12-01-stock-receipts-and-sales-stats): what came in, when, from whom, at what cost and selling price.
+"""Goods-in slips: what came in, when, from whom, at what cost and selling price.
 
 A slip adds its quantities to the sizes' stock in the caller's transaction. The product form can still set stock directly
 (stock-take corrections), so the slips are the history of what came in, not a double-entry stock ledger.
@@ -131,7 +131,7 @@ def stock_by_product(db):
 
 
 def monthly_flow(db, months=12):
-    """Kho › "Nhập và bán theo tháng" (plan 2026-12-09-admin-reference-ui, FR7): units received on goods-in slips and units
+    """Kho › "Nhập và bán theo tháng": units received on goods-in slips and units
     sold on orders not cancelled, by Việt Nam month, the last `months` months with this one last. The simulated opening
     slips ("Tồn đầu kỳ") are stock the shop already had, not goods bought in, so they are left out."""
     today = local_today()
@@ -154,7 +154,7 @@ MOVEMENT_LIMIT = 2000
 
 
 def stock_movements(db, since, until, limit=MOVEMENT_LIMIT):
-    """What moved each size's stock between two stored (naive UTC) times, newest first (plan 2026-12-05-admin-backlog-m, #6).
+    """What moved each size's stock between two stored (naive UTC) times, newest first (#6).
 
     Sources: goods-in slips (+), goods-out slips (−), stock counts (±, sizes that did not match), orders placed (−, cancelled ones included, since stock left when they were placed) and
     orders cancelled (+, the stock given back, at the time of their "Đã hủy" event). Since 05/12/2026 a direct edit of
@@ -184,7 +184,7 @@ def stock_movements(db, since, until, limit=MOVEMENT_LIMIT):
     for order_id, at, note, quantity, size, product_id in returned:
         rows.append({'at': at, 'kind': 'return', 'change': quantity, 'size': size, 'product_id': product_id,
                      'ref': code(order_id), 'by': '—', 'note': note, 'simulated': False})
-    # Goods-out slips (−) and stock counts (±, only the sizes that did not match), plan 2026-12-05-admin-l1-stock-reviews.
+    # Goods-out slips (−) and stock counts (±, only the sizes that did not match).
     issues = db.execute(select(StockIssue, StockIssueItem).join(StockIssueItem, StockIssueItem.issue_id == StockIssue.id)
                         .where(StockIssue.issued_at >= since, StockIssue.issued_at < until)
                         .order_by(StockIssue.issued_at.desc(), StockIssueItem.id).limit(probe))
@@ -207,7 +207,7 @@ def stock_movements(db, since, until, limit=MOVEMENT_LIMIT):
     return rows[:limit], limit is not None and len(rows) > limit
 
 
-# ---- Goods out and stock counts (plan 2026-12-05-admin-l1-stock-reviews, #19) ----
+# ---- Goods out and stock counts (#19) ----
 ISSUE_REASONS = {'loi': 'Hàng lỗi', 'mau': 'Hàng mẫu, chụp ảnh', 'qua-tang': 'Quà tặng', 'khac': 'Khác'}
 SLIP_LIMIT = 500
 

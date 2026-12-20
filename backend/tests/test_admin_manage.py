@@ -1,4 +1,4 @@
-"""Admin deletions and account management (plan 2026-12-01-admin-delete-and-users): what may go, and what stays protected."""
+"""Admin deletions and account management: what may go, and what stays protected."""
 from fastapi.testclient import TestClient
 from sqlalchemy import func, select
 
@@ -33,7 +33,7 @@ def test_archive_restore_and_purge_a_product(admin):
     archived = {p['id']: p for p in admin.get('/api/admin/products', params={'archived': 1}).json()}
     assert pid in archived and not any(archived[pid]['usage'].values())
     assert admin.post(f'/api/admin/products/{pid}/restore').status_code == 200
-    # Opening the page as an admin no longer records a shopper interaction (D6).
+    # Opening the page as an admin no longer records a shopper interaction.
     assert admin.get(f'/api/products/{pid}').status_code == 200
     with SessionLocal() as db:
         assert db.scalar(select(func.count(Interaction.id)).where(Interaction.product_id == pid)) == 0
@@ -90,7 +90,7 @@ def test_create_edit_and_delete_an_account(admin):
     assert staff.get('/api/auth/me').json()['email'] == 'nhanvien@hyma.vn'
     assert staff.post('/api/admin/users', json={'full_name': 'X', 'email': 'x@hyma.vn', 'password': 'MatKhau@123'}).status_code == 403
 
-    # One shop, one admin (D3, plan 2026-12-09-admin-reference-ui): no account is raised to admin or created as one.
+    # One shop, one admin: no account is raised to admin or created as one.
     raised = admin.put(f'/api/admin/users/{account["id"]}', json={'full_name': 'Nhân viên kho', 'email': 'nhanvien@hyma.vn', 'username': '',
                                                                   'phone': '', 'role': 'admin', 'password': 'MatKhauMoi@1'})
     assert raised.status_code == 409 and 'một quản trị viên' in raised.json()['detail']

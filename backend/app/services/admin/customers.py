@@ -18,7 +18,7 @@ from app.services.recommendation.interactions import WEIGHTS
 
 def serialize_admin_user(u, orders=0, kept_orders=0, spent=0, last_order_at=None, contact=('', '')):
     # orders counts every order (deleting an account needs it); kept_orders, spent and last_order_at only the ones not
-    # cancelled (customer groups, plan 2026-12-05-admin-backlog-m).
+    # cancelled (customer groups).
     block = account_block(u)
     return {'id': u.id, 'name': u.full_name, 'email': u.email, 'username': u.username, 'phone': u.phone, 'email_verified': u.email_verified,
             'google_linked': bool(u.google_sub), 'facebook_linked': bool(u.facebook_id), 'role': account_role(u),
@@ -31,7 +31,7 @@ def serialize_admin_user(u, orders=0, kept_orders=0, spent=0, last_order_at=None
             'province': contact[0], 'address': contact[1]}
 
 def users(db):
-    # The order count tells the page whether an account can be deleted (plan 2026-12-01).
+    # The order count tells the page whether an account can be deleted.
     counts = dict(db.execute(select(Order.user_id, func.count(Order.id)).group_by(Order.user_id)).all())
     totals = admin_ops.order_totals(db)
     contacts = admin_ops.contact_addresses(db)

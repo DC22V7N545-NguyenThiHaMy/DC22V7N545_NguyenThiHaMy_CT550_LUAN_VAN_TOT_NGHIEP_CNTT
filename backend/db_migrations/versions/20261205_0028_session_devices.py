@@ -4,7 +4,7 @@ Revision ID: 0028
 Revises: 0027
 Create Date: 2026-12-05
 
-Plan 2026-12-05-session-list (the owner: "làm mục 2 đi, nhưng ko làm #16", 05/12/2026). Nullable, so the sessions
+Asked for by the owner: "làm mục 2 đi, nhưng ko làm #16", 05/12/2026. Nullable, so the sessions
 already signed in keep working and show as an unknown device. No IP address is kept.
 """
 from alembic import op

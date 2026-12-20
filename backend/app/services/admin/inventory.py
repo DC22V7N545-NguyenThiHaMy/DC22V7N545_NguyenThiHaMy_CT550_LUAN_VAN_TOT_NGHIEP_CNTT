@@ -33,7 +33,7 @@ def receive_stock(product_id: int, payload: ReceiptIn, db, user):
     db.commit()
     return {**inventory.serialize_receipt(receipt), 'notified': notified, 'stock': sum(v.stock for v in product.variants if not v.hidden), 'price': product.price}
 
-# ---- Admin backlog, round L part 1 (plan 2026-12-05-admin-l1-stock-reviews) ----
+# ---- Admin backlog, round L part 1 ----
 def product_on_sale(db, product_id):
     product = db.get(Product, product_id)
     if not product or not product.active: raise HTTPException(404, 'Không tìm thấy sản phẩm đang bán.')
@@ -65,7 +65,7 @@ def stocktakes(start: date | None, end: date | None, db):
     rows = inventory.slips_between(db, Stocktake, Stocktake.counted_at, inventory.serialize_stocktake, day_start_utc(start), day_start_utc(end + timedelta(days=1)))
     return {'start': start.isoformat(), 'end': end.isoformat(), 'stocktakes': rows}
 
-# ---- Suppliers (#20, plan 2026-12-05-admin-l6-suppliers-menu-pages); the audit area is `supplier`. ----
+# ---- Suppliers (#20); the audit area is `supplier`. ----
 def supplier_or_404(db, supplier_id):
     supplier = db.get(Supplier, supplier_id)
     if not supplier: raise HTTPException(404, 'Không tìm thấy nhà cung cấp.')

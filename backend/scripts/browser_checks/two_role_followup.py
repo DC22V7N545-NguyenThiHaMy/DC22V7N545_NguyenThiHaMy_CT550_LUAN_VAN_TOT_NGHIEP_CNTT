@@ -17,7 +17,7 @@ def oauth(page, provider, path):
 
 
 def open_row_menu(page, oid, item):
-    """Choose `item` in an order row's ⋮ menu (it holds "Xem chi tiết" since plan 2026-12-09-admin-reference-ui).
+    """Choose `item` in an order row's ⋮ menu (it holds "Xem chi tiết" since 09/12/2026).
     The menu is fixed to the screen and shuts when the page scrolls, so the row is brought into view and the page left to
     settle (fonts, late layout) first. On a slow machine (CI, 390 px, 17-18/12/2026) a late scroll could still shut it
     between the two clicks, so a shut menu is opened again; what the check verifies is unchanged."""

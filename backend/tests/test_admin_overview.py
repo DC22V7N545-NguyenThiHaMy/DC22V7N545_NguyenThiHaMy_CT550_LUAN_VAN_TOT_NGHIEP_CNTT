@@ -1,4 +1,4 @@
-"""Search log and admin overview charts (plan 2026-12-03-admin-dashboard-charts)."""
+"""Search log and admin overview charts."""
 from datetime import timedelta
 from sqlalchemy import create_engine, delete, inspect, select, text
 from app.core.database import Base, SessionLocal, engine

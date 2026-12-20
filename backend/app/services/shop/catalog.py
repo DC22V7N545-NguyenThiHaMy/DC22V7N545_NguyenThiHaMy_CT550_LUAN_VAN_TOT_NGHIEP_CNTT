@@ -26,7 +26,7 @@ def categories(db: Session):
     # `count`: designs on sale, so the shop menu can hide an empty category (the admin still lists every one).
     counts = dict(db.execute(select(Product.category_id, func.count()).where(Product.active.is_(True)).group_by(Product.category_id)).all())
     rows = list(db.scalars(select(Category).order_by(Category.id)))
-    # A parent's count takes its children's designs too, as filtering by it does (plan 2026-12-05-admin-l2-categories-collections).
+    # A parent's count takes its children's designs too, as filtering by it does.
     total = {x.id: counts.get(x.id, 0) for x in rows}
     for x in rows:
         if x.parent_id in total: total[x.parent_id] += counts.get(x.id, 0)
@@ -126,7 +126,7 @@ def add_review(product_id: int, payload: ReviewIn, user, db: Session):
     review.rating = payload.rating
     review.comment = payload.comment
     review.simulated = False
-    # Held for the admin while review moderation is on (plan 2026-12-05-admin-l1-stock-reviews); shown at once otherwise.
+    # Held for the admin while review moderation is on; shown at once otherwise.
     review.status = status_for_new_review(db, user)
     db.commit()
     return {'ok': True, 'status': review.status}

@@ -1,4 +1,4 @@
-"""The admin pages laid out after the owner's five-group brief (plan 2026-12-09-admin-reference-ui): the stock limits and
+"""The admin pages laid out after the owner's five-group brief: the stock limits and
 revenue target in Cài đặt, the products list's 30-day figures, Kho's received/sold months and Thống kê › Doanh thu."""
 from datetime import timedelta
 

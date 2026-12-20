@@ -18,7 +18,7 @@ def dashboard(db=Depends(get_db)):
 @router.get('/overview', dependencies=allow('tong-quan'))
 def overview(days: int = Query(30), start: date | None = None, end: date | None = None, db=Depends(get_db)):
     """The overview charts: six figures against the period before, daily series, months, categories, best seller, most
-    viewed designs and most searched keywords (plan 2026-12-03-admin-dashboard-charts). `days`: 7, 30 or 90; or a range
+    viewed designs and most searched keywords. `days`: 7, 30 or 90; or a range
     `start`–`end` (both included, Việt Nam dates) up to a year long, ending today at the latest (09/12/2026)."""
     if start or end:
         if not (start and end): raise HTTPException(422, 'Vui lòng chọn cả ngày bắt đầu và ngày kết thúc.')

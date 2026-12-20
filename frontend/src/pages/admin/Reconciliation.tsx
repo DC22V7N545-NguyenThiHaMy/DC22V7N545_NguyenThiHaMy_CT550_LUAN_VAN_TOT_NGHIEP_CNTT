@@ -7,7 +7,7 @@ import { AdminHead, FilterTabs, holds, PaymentTabs, sortCell, sortDateCell, Tabl
 import { useSection } from '../../hooks/admin';
 import { DateRange } from './Stock';
 
-/* Bán hàng › Thanh toán › Đối soát (plan 2026-12-05-admin-settings-reconciliation, #21): for the orders placed in the
+/* Bán hàng › Thanh toán › Đối soát (#21): for the orders placed in the
    chosen days, what each way of paying should bring in against what is recorded, and the orders that need a look.
    Only data in the database: payOS and banks are never called, and no money moves (COD collection is simulated). */
 

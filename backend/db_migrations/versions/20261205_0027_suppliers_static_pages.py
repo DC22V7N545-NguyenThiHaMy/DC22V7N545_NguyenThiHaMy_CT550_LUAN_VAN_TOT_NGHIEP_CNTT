@@ -4,7 +4,7 @@ Revision ID: 0027
 Revises: 0026
 Create Date: 2026-12-05
 
-Plan 2026-12-05-admin-l6-suppliers-menu-pages (the owner: "làm tiếp Ba mục #20, #22, #24 đi", 05/12/2026). Two new
+Asked for by the owner: "làm tiếp Ba mục #20, #22, #24 đi", 05/12/2026. Two new
 tables and two columns on the goods-in slips; the slips written before keep an empty supplier. The menu (#22) needs
 nothing here: it is kept in `settings` with the rest of the site content.
 """

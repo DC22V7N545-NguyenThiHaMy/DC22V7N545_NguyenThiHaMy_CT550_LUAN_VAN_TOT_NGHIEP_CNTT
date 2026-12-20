@@ -1,4 +1,4 @@
-"""#27 Cài đặt › Thông báo, Tích hợp and #21 Đối soát: plan 2026-12-05-admin-settings-reconciliation."""
+"""#27 Cài đặt › Thông báo, Tích hợp and #21 Đối soát."""
 import json
 from datetime import datetime
 

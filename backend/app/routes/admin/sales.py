@@ -40,7 +40,7 @@ def admin_search(q: str = Query('', max_length=100), db=Depends(get_db)):
 def update_order(order_id: int, payload: OrderStatus, db=Depends(get_db)):
     return sales_service.update_order(order_id=order_id, payload=payload, db=db)
 
-# ---- Exchanges and returns (#9), members and reward points (#10): plan 2026-12-03-account-addresses-returns-points ----
+# ---- Exchanges and returns (#9), members and reward points (#10) ----
 @router.get('/returns', dependencies=allow('ban-hang'))
 def return_requests(db=Depends(get_db)):
     return sales_service.return_requests(db=db)
@@ -52,7 +52,7 @@ def update_return(request_id: int, payload: ReturnUpdate, db=Depends(get_db), us
 
 @router.delete('/orders/{order_id}', dependencies=allow('ban-hang'))
 def delete_order(order_id: int, db=Depends(get_db), user=Depends(admin_user)):
-    """Delete a cancelled order (plan 2026-12-01): an order still in progress or delivered must stay."""
+    """Delete a cancelled order: an order still in progress or delivered must stay."""
     return sales_service.delete_order(order_id=order_id, db=db, user=user)
 
 @router.patch('/orders/{order_id}/payment', dependencies=allow('ban-hang'))

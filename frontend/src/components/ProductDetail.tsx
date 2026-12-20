@@ -192,7 +192,7 @@ export function ProductDetailView({ p, modal = false, preferredSize }: { p: Prod
             {money(priceNow(p))}{saleOff(p) ? <span className="old-price">{money(wasPrice(p))}</span> : null}
             {saleOff(p) ? <span className="detail-saving">−{saleOff(p)}%</span> : null}
           </div>
-          {/* A running sale program (plan 2026-12-05-admin-l3-sales-campaigns): its name and when the price goes back. */}
+          {/* A running sale program: its name and when the price goes back. */}
           {p.sale_program && (
             <p className="detail-sale-program" data-sale-program>
               <b>{p.sale_program.kind === 'flash' ? 'Flash Sale' : 'Đang giảm giá'}</b> {p.sale_program.name} · giá này đến {formatTime(p.sale_program.ends_at)} {formatDate(p.sale_program.ends_at)}

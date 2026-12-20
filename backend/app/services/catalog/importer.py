@@ -14,7 +14,7 @@ from app.services.catalog.seasons import guess_season
 from app.services.inventory.stock import first_receipt
 
 MAX_ROWS = 1000
-# `parent`: the name of the category's parent (plan 2026-12-05-admin-l2-categories-collections), optional.
+# `parent`: the name of the category's parent, optional.
 COLUMNS = ['name', 'description', 'price', 'gender', 'color', 'material', 'style', 'season', 'thumbnail', 'category', 'parent', 'brand', 'clip_text', 'stock', 'sizes', 'original_price', 'design_code']
 REQUIRED = ['name', 'description', 'price', 'thumbnail', 'category', 'brand']
 

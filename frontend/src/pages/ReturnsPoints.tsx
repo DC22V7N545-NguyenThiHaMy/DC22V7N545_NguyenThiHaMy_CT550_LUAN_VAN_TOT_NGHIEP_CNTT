@@ -12,7 +12,7 @@ import type { Order, PointsSummary, ReturnRequest } from '../types';
 import { AccountSidebar } from './Account';
 import { AuthPanel } from './Auth';
 
-/* Exchanges and returns, reward points (plan 2026-12-03-account-addresses-returns-points, parts B and C).
+/* Exchanges and returns, reward points.
    The return shipping and the refund are simulated: no parcel is collected and no money moves, and the pages say so.
    The points page shows both earnings and checkout redemptions. */
 

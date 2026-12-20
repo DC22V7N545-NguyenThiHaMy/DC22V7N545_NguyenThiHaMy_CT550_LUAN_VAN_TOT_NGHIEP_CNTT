@@ -1234,7 +1234,7 @@ html body .veil-mark .logo-bold { margin-right: 0 !important; }
 @media (max-width: 700px) { :root:root:root:root body.route-admin .admin-table.is-cards td:has(> .icon-action) { flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
   :root:root:root:root body.route-admin .admin-table.is-cards td:has(> .icon-action)::before { margin-right: auto; } }
 
-/* ==== unslop polish (owner, 01/12/2026; plan 2026-12-01-unslop-polish; unslop by Damir Sokolovsky, @heydamir, CC BY 4.0) ====
+/* ==== unslop polish (owner, 01/12/2026; unslop by Damir Sokolovsky, @heydamir, CC BY 4.0) ===================================
    Kept on purpose: black/white/grey, JetBrains Mono everywhere, the italic accent words, the wordmark, the running strips,
    the lime announcement bar, capitals on the menu and on buttons. What changes: one heading system (weight 500, sentence
    case, as written), small labels in sentence case without wide tracking, buttons a step lighter, no stray teal, square
@@ -1546,7 +1546,7 @@ html body .veil-mark .logo-bold { margin-right: 0 !important; }
 @media (hover: hover) and (pointer: fine) {
   :root:root:root:root:root body .assistant-close:hover { background: color-mix(in oklab, currentColor 10%, transparent); transform: rotate(90deg); }
 }
-/* ==== Shop assistant (plan 2026-12-02-shop-assistant-chatbot) =========================================================
+/* ==== Shop assistant ==================================================================================================
    A pill in the bottom-right corner (round icon only on phones) opens a 380px chat panel above it; on phones the panel
    takes the whole screen. Ink and paper from the theme, so it follows light and dark; the back-to-top button moves up. */
 :root:root:root body.studio .assistant-launcher { position: fixed; right: 24px; bottom: 24px; z-index: 70; display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 20px;
@@ -1799,7 +1799,7 @@ html body .outfit-kicker { font-family: var(--mono) !important; }
   :root:root:root:root:root body.studio .outfit-summary { position: static; }
 }
 
-/* ==== Info pages and 404 (owner, 02/12/2026; plan 2026-12-02-signature-features-and-pages, phase 1) =====================
+/* ==== Info pages and 404 (owner, 02/12/2026) ============================================================================
    Steps with icons (buying), a timeline and accordions (delivery), a dress form beside the measuring steps (sizes), the
    contents at the left (privacy) and a garment hang tag (404). Ink and paper follow the theme; the lime is the owner's. */
 :root:root:root:root body.studio .info-structured:has(.guide-steps, .policy-timeline, .size-howto, .policy-with-toc) { max-width: 1120px; }
@@ -1883,7 +1883,7 @@ html body .outfit-kicker { font-family: var(--mono) !important; }
 :root:root:root:root:root body.studio :is(.size-figure, .lost-tag) :is(text, circle:not(.lost-tag-hole), rect) { stroke: none; }
 :root:root:root:root body.studio .guide-pay li { align-content: start; align-items: start; }
 
-/* ==== Header search: recent searches, matching categories, see-all (owner, 02/12/2026; plan signature features, phase 2) */
+/* ==== Header search: recent searches, matching categories, see-all (owner, 02/12/2026) */
 :root:root:root:root body.studio .search-history-clear { padding: 0; border: 0; background: none; font-size: 14px; font-weight: 500; color: var(--hyma-muted, #767676);
   text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 :root:root:root:root body.studio .search-history-clear:hover { color: var(--hyma-text, #111111); }
@@ -1905,7 +1905,7 @@ html body .outfit-kicker { font-family: var(--mono) !important; }
 :root:root:root:root:root body.studio .suggestion-list .suggestion-all svg { width: 16px; height: 16px; }
 :root:root:root:root:root body.studio .suggestion-list .suggestion-all:hover { text-decoration: underline; text-underline-offset: 4px; }
 
-/* ==== Assistant product cards to act on (owner, 02/12/2026; plan signature features, phase 2): a row of cards that scrolls
+/* ==== Assistant product cards to act on (owner, 02/12/2026): a row of cards that scrolls
    sideways, photo 3:4, name, price, the reason it was picked, then "Chọn size" (quick view) and a heart. */
 :root:root:root:root body.studio .assistant-msg .assistant-products { display: flex; gap: 8px; margin: 8px -16px 0 0; padding: 0 16px 8px 0; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; }
 :root:root:root:root body.studio .assistant-card { flex: 0 0 152px; display: flex; flex-direction: column; gap: 4px; padding: 8px; border: 1px solid var(--hyma-border, #e3e3e3); border-radius: 12px;
@@ -1937,7 +1937,7 @@ html body .outfit-kicker { font-family: var(--mono) !important; }
 /* "Chọn size" stays on one line in the 152px assistant card. */
 :root:root:root:root:root body.studio .assistant-card-buy { gap: 4px; padding: 0 4px; white-space: nowrap; }
 
-/* ==== "Dành riêng cho bạn" grouped by style (owner, 02/12/2026; plan signature features, phase 2) ===================== */
+/* ==== "Dành riêng cho bạn" grouped by style (owner, 02/12/2026) ======================================================= */
 :root:root:root:root body.studio .foryou-view { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 24px; }
 :root:root:root:root body.studio .foryou-view button { min-height: 40px; padding: 0 16px; border: 1px solid var(--hyma-text, #111111); background: transparent; color: var(--hyma-text, #111111);
   font-size: 14px; font-weight: 500; cursor: pointer; transition: background-color .15s ease-out, color .15s ease-out; }
@@ -1949,7 +1949,7 @@ html body .outfit-kicker { font-family: var(--mono) !important; }
 :root:root:root:root body.studio .foryou-group-head > span { font-family: var(--mono) !important; font-size: 13px; color: var(--hyma-muted, #767676); }
 :root:root:root:root body.studio .foryou-group-head .underlined { margin-left: auto; font-size: 14px; }
 
-/* ==== Journal masonry (owner, 02/12/2026; plan signature features, phase 3) ==================================== */
+/* ==== Journal masonry (owner, 02/12/2026) ====================================================================== */
 /* Journal masonry: three columns of stories and moments, each tile whole in its column. */
 :root:root:root:root body.studio .journal-masonry { columns: 3 300px; column-gap: 24px; margin-top: 24px; }
 :root:root:root:root body.studio .journal-tile { display: block; break-inside: avoid; margin: 0 0 32px; }
@@ -1973,7 +1973,7 @@ html body .outfit-kicker { font-family: var(--mono) !important; }
 @media (prefers-reduced-motion: reduce) { :root:root:root:root body.studio .journal-tile :is(img, picture img) { transition: none; } }
 
 /* ==== Admin redesign, phase A (owner, 02/12/2026: "quá nhiều bảng đen trắng… tổ chức lại bằng các tab, biểu đồ và khu vực
-   có thể mở rộng"; plan 2026-12-02-admin-redesign) =======================================================================
+   có thể mở rộng") =======================================================================================================
    Admin tables lose the black head: a light head in ink with a rule under it; the row lines, zebra rows and the hovered row
    of 25/11 stay. The shop's tables keep their ink head. Then tabs, folds, KPI cards and a segmented switch. */
 :root:root:root:root body.route-admin .admin-table-wrap { border-color: var(--adm-soft); }
@@ -2032,7 +2032,7 @@ html body .outfit-kicker { font-family: var(--mono) !important; }
 :root:root:root:root:root body.route-admin .metric-explorer-head h2 { margin: 0; }
 @media (prefers-reduced-motion: reduce) { :root:root:root:root body.route-admin .admin-fold > summary svg { transition: none; } }
 
-/* ==== Admin redesign, phase B: recent activity, quick ranges (owner, 02/12/2026; plan 2026-12-02-admin-redesign) ======= */
+/* ==== Admin redesign, phase B: recent activity, quick ranges (owner, 02/12/2026) ======================================= */
 :root:root:root:root body.route-admin .activity-feed ol { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
 :root:root:root:root body.route-admin .activity-feed li { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--adm-soft); }
 :root:root:root:root body.route-admin .activity-feed li:last-child { border-bottom: 0; }
@@ -2046,7 +2046,7 @@ html body .outfit-kicker { font-family: var(--mono) !important; }
 :root:root:root:root body.route-admin .quick-range { margin: 16px 0 12px; }
 :root:root:root:root body.route-admin .ab-variants { margin-bottom: 20px; }
 
-/* ==== Admin redesign, phase C (owner, 02/12/2026; plan 2026-12-02-admin-redesign) ======================================
+/* ==== Admin redesign, phase C (owner, 02/12/2026) ======================================================================
    A drawer from the right for an order's detail and the product form; voucher campaign cards; the category tree beside
    its table; brand cards with initials; users with an initials avatar; settings counts. */
 :root:root:root:root body.route-admin .modal-overlay:has(> .modal > .admin-drawer) { justify-content: flex-end; align-items: stretch; padding: 0; }
@@ -2946,7 +2946,7 @@ body.route-admin:has(.admin-wrapper.is-sidebar-collapsed) { --adm-header-divider
 :root:root:root:root:root:root:root:root:root:root:root:root:root body.route-admin .order-status-cell select:focus-visible { box-shadow: none; outline: 0; }
 :root:root:root:root:root:root:root:root:root body.route-admin .order-status-cell:focus-within { outline: 2px solid var(--adm-ink); outline-offset: 2px; }
 
-/* Recharts in the admin (plan 2026-12-02-frontend-libraries). The site-wide svg rule (style.css: 21px, stroke currentColor)
+/* Recharts in the admin. The site-wide svg rule (style.css: 21px, stroke currentColor)
    would shrink the chart surface and outline its text, so the surface gets its own size and no inherited stroke. */
 :root:root:root:root:root:root:root:root:root body.route-admin .column-chart-plot.is-recharts { display: block; height: 200px; gap: 0; border: 0; }
 :root:root:root:root:root:root:root:root:root body.route-admin .is-recharts .recharts-surface { width: 100%; height: 100%; fill: none; stroke: none; overflow: visible; }
@@ -2961,7 +2961,7 @@ body.route-admin:has(.admin-wrapper.is-sidebar-collapsed) { --adm-header-divider
 :root:root:root:root:root:root:root:root:root body.route-admin .column-chart-tip b { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce) { :root:root:root:root:root:root:root:root:root body.route-admin .is-recharts .column-chart-rect { transition: none; } }
 
-/* Home product rails on Embla Carousel (plan 2026-12-02-frontend-libraries): the rail is now the clipping viewport and the
+/* Home product rails on Embla Carousel: the rail is now the clipping viewport and the
    track inside it moves. Same widths as the scrolling grid before (experience.css): four cards, three under 1000px, two
    under 600px; the padding from modern.css still leaves room for the hover lift and the first colour ring. */
 :root body .product-rail.is-embla { display: block; overflow: hidden; scroll-snap-type: none; scroll-behavior: auto; touch-action: pan-y pinch-zoom; }
@@ -4333,7 +4333,7 @@ body.studio .notification-list li small { display: block; }
   :root:root:root:root:root:root:root:root:root:root:root body.route-admin .admin-sidebar.is-menu-open nav.admin-nav-tree { transition: none; }
 }
 
-/* ==== Admin backlog screens (05/12/2026, plan 2026-12-05-admin-backlog items 1–5): Nhật ký hoạt động, Giao dịch, Biến thể
+/* ==== Admin backlog screens (05/12/2026): Nhật ký hoạt động, Giao dịch, Biến thể
    sản phẩm, and the Đơn hàng / Khách hàng reports under Thống kê. Same cards, bars and tables as the rest of the admin. */
 :root:root:root:root:root:root:root:root:root:root:root body.route-admin .stats-block .report-metrics { margin: 16px 0 8px; }
 :root:root:root:root:root:root:root:root:root:root:root body.route-admin .stats-block h3 { margin: 24px 0 12px; font-size: 15px; font-weight: 600; line-height: 22px; color: var(--adm-ink); }
@@ -4342,7 +4342,7 @@ body.studio .notification-list li small { display: block; }
 :root:root:root:root:root:root:root:root:root:root:root body.route-admin .cell-sub { display: block; font-size: 12px; line-height: 16px; color: var(--adm-hint); }
 :root:root:root:root:root:root:root:root:root:root:root body.route-admin .audit-summary { display: block; max-width: 56ch; overflow-wrap: anywhere; }
 @media (max-width: 900px) { :root:root:root:root:root:root:root:root:root:root:root body.route-admin .report-split { grid-template-columns: minmax(0, 1fr); } }
-/* ==== Admin backlog round M (05/12/2026, plan 2026-12-05-admin-backlog-m): stock movements, reviews, customer groups,
+/* ==== Admin backlog round M (05/12/2026): stock movements, reviews, customer groups,
    notices, the uploads library and the shop's details. Same cards, pills and tables as the rest of the admin. */
 :root:root:root:root:root:root:root:root:root:root:root body.route-admin .stock-change { font-variant-numeric: tabular-nums; font-weight: 600; }
 :root:root:root:root:root:root:root:root:root:root:root body.route-admin .stock-change.is-in { color: var(--adm-ink); }
@@ -4377,7 +4377,7 @@ body.studio .notification-list li small { display: block; }
 @media (max-width: 900px) { :root:root:root:root:root:root:root:root:root:root:root body.route-admin .notice-compose { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 600px) { :root:root:root:root:root:root:root:root:root:root:root body.route-admin .media-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
 
-/* ==== Admin backlog round L, part 1 (05/12/2026, plan 2026-12-05-admin-l1-stock-reviews): goods out, stock counts,
+/* ==== Admin backlog round L, part 1 (05/12/2026): goods out, stock counts,
    review moderation and reports. Reuses the admin's cards, pills and tables; two small additions on the product page. */
 :root:root:root:root:root:root:root:root:root:root:root body.route-admin .review-cell { flex-wrap: wrap; white-space: normal; } /* admin tables are nowrap: a long comment pushed the status and actions off the table */
 :root:root:root:root:root:root:root:root:root:root:root body.route-admin .review-reports { flex-basis: 100%; display: grid; gap: 2px; margin: 4px 0 0; padding: 8px 0 0; border-top: 1px dashed var(--adm-soft); list-style: none; font-size: 12px; line-height: 18px; color: var(--adm-body); }
@@ -4507,7 +4507,7 @@ body.studio .product-reviews {
   .product-review-meta time { margin-inline-start: 0; }
 }
 
-/* ==== Admin backlog round L, part 2 (05/12/2026, plan 2026-12-05-admin-l2-categories-collections): the category tree
+/* ==== Admin backlog round L, part 2 (05/12/2026): the category tree
    and collections. Admin: parents in bold, children set in under them; the collection form orders designs with up and
    down buttons. Shop: /bo-suu-tap is a grid of covers, a collection opens with its cover beside its story. */
 :root:root:root:root:root:root:root:root:root:root:root body.route-admin .taxonomy-name.is-parent { font-weight: 600; color: var(--adm-ink); }
@@ -4657,7 +4657,7 @@ body.route-admin .analytics-custom + button { margin-bottom: 12px; }
   .about-hero-photo { max-height: clamp(480px, 38vw, 600px); }
 }
 
-/* ==== Admin backlog round L, part 4 (05/12/2026, plan 2026-12-05-admin-l4-site-content): Nội dung website and Bài
+/* ==== Admin backlog round L, part 4 (05/12/2026): Nội dung website and Bài
    viết. Ordered lists of links and slides with up / down / remove; a banner preview drawn with admin styles (the shop's
    banner CSS only applies on shop pages); the article preview reuses the shop's article classes. */
 :root:root:root:root:root:root:root:root:root:root:root body.route-admin .content-actions { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -4740,7 +4740,7 @@ body.route-admin .analytics-custom + button { margin-bottom: 12px; }
 /* A file input hidden behind its "Tải ảnh" label: the admin's full-width inputs must not widen it (phone overflow). */
 :root:root:root:root:root:root:root:root:root:root:root body.route-admin input[type="file"].visually-hidden { position: absolute; width: 1px; height: 1px; min-height: 0; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; }
 
-/* Sale programs and simulated email campaigns (plan 2026-12-05-admin-l3-sales-campaigns). */
+/* Sale programs and simulated email campaigns. */
 /* The sale band under the home hero (10/12/2026, owner: "chưa đẹp", then "không nổi bật"): a strip in the brand red,
    the one bright colour the shop keeps, so it reads as the sale at a glance. Each program: a white "−%" pill in red
    (#da381c on white, 4.6:1, bold and large), its kind and name in white (white on #da381c, 4.6:1, all bold), and the
@@ -4849,7 +4849,7 @@ body.route-admin .analytics-custom + button { margin-bottom: 12px; }
 :root:root:root:root:root:root:root:root:root:root:root body.route-admin .role-audit summary { cursor: pointer; width: fit-content; color: var(--adm-hint); font-size: 12px; }
 :root:root:root:root:root:root:root:root:root:root:root body.route-admin .role-audit dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 10px; margin: 8px 0 0; font-size: 13px; }
 :root:root:root:root:root:root:root:root:root:root:root body.route-admin .role-audit dd { margin: 0; overflow-wrap: anywhere; }
-/* ==== Admin backlog #9, #10 (05/12/2026, plan 2026-12-03-account-addresses-returns-points parts B and C): exchanges and
+/* ==== Admin backlog #9, #10 (05/12/2026): exchanges and
    returns, reward points and member tiers. Shop pages reuse the account cards; the tier badge is the only new colour use
    (lime and ink of the brand palette, same in both themes). */
 :root:root:root:root:root:root:root:root:root:root:root .account-overview { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -4936,7 +4936,7 @@ body.route-admin .analytics-custom + button { margin-bottom: 12px; }
   :root:root:root:root:root:root:root:root:root:root:root .return-card .order-card-head { flex-direction: column-reverse; align-items: flex-start; gap: 8px; }
 }
 
-/* ==== Address book (05/12/2026, plan 2026-12-03-account-addresses-returns-points part A): saved addresses on the account
+/* ==== Address book (05/12/2026): saved addresses on the account
    page, the picker and "save this address" at checkout. ==== */
 :root:root:root:root:root:root:root:root:root:root:root .address-book-head { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
 :root:root:root:root:root:root:root:root:root:root:root .address-book-head h2 { margin: 0; }
@@ -4963,7 +4963,7 @@ body.route-admin .analytics-custom + button { margin-bottom: 12px; }
   :root:root:root:root:root:root:root:root:root:root:root .address-suggestions li { flex-direction: column; align-items: flex-start; }
 }
 
-/* Cài đặt › Thông báo, Tích hợp (plan 2026-12-05-admin-settings-reconciliation, #27). */
+/* Cài đặt › Thông báo, Tích hợp (#27). */
 :root:root:root:root:root:root:root:root:root:root:root body.route-admin .settings-panels .settings-wide { grid-column: 1 / -1; }
 :root:root:root:root:root:root:root:root:root:root:root body.route-admin .notice-settings { display: grid; gap: 12px; }
 :root:root:root:root:root:root:root:root:root:root:root body.route-admin .notice-settings fieldset { display: grid; gap: 8px; margin: 0; padding: 12px 16px 16px; border: 1px solid var(--adm-line); border-radius: var(--adm-r-sm); min-width: 0; }
@@ -5057,7 +5057,7 @@ body.studio .quantity-control button[aria-disabled="true"] { opacity: .45; curso
 /* Phones: with the bag drawer open, the message sits at the top so it does not cover the checkout button (05/12/2026). */
 @media (max-width: 600px) { body.drawer-open .toast-root { top: 12px; bottom: auto; } }
 
-/* ==== Voucher wallet, "Đánh giá của tôi", sign out other devices (05/12/2026, plan 2026-12-03-account-small-apis). Same
+/* ==== Voucher wallet, "Đánh giá của tôi", sign out other devices (05/12/2026). Same
    cards, chips and colours as the address book above. ==== */
 :root:root:root:root:root:root:root:root:root:root:root body.studio .account-layout :is(.voucher-wallet, .my-reviews) { max-width: 650px; }
 :root:root:root:root:root:root:root:root:root:root:root .voucher-wallet .status-tabs { margin: 14px 0 0; }
@@ -5096,7 +5096,7 @@ body.studio .quantity-control button[aria-disabled="true"] { opacity: .45; curso
   :root:root:root:root:root:root:root:root:root:root:root .review-todo > li > .button { grid-column: 2; justify-self: start; }
 }
 
-/* Suppliers, header menu, information pages (plan 2026-12-05-admin-l6-suppliers-menu-pages). */
+/* Suppliers, header menu, information pages. */
 /* An information page rewritten in Quản trị › Trang tĩnh: its opening paragraph and headed sections, plain. */
 :root:root:root:root:root:root:root:root:root:root:root body.studio .info-plain { max-width: 760px; }
 :root:root:root:root:root:root:root:root:root:root:root body.studio .info-plain p { white-space: pre-line; line-height: 1.7; }
@@ -5140,7 +5140,7 @@ body.studio .quantity-control button[aria-disabled="true"] { opacity: .45; curso
 :root:root:root:root body.studio .change-email-form { max-width: 460px; }
 :root:root:root:root body.studio .change-email-form > .form-hint { margin: 0 0 16px; }
 
-/* Account › signed-in devices (plan 2026-12-05-session-list): one row per device, the sign-out button at the end. */
+/* Account › signed-in devices: one row per device, the sign-out button at the end. */
 :root:root:root:root body.studio .device-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; max-width: 640px; }
 :root:root:root:root body.studio .device-list > li { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 14px; align-items: center;
   padding: 14px 0; border-bottom: 1px solid var(--hyma-border); }
@@ -5165,7 +5165,7 @@ body.studio .quantity-control button[aria-disabled="true"] { opacity: .45; curso
 :root:root:root:root:root:root:root:root:root:root:root body.studio :is(.home-film-title, .home-stories .home-stories-name) { display: block; font: 800 clamp(32px, 3.5vw, 56px)/1.14 sans-serif;
   font-family: 'Be Vietnam Pro', system-ui, sans-serif !important; letter-spacing: -.03em; text-transform: uppercase; text-wrap: balance; }
 
-/* Home layout of 06/12/2026 (owner, plan 2026-12-06-home-layout). "Dành cho bạn" reuses the old best-sellers section frame
+/* Home layout of 06/12/2026 (owner). "Dành cho bạn" reuses the old best-sellers section frame
    (.best-section: the shop-cat head, the wide container, the list note); its sign-in word uses the shared
    link hover. The promises above the footer use the same hover surface. */
 :root:root:root:root:root:root:root:root:root:root:root body.studio .home-foryou .home-foryou-login { padding: 0 .1em; color: var(--hyma-text, #111111); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; transition: background .2s, color .2s; }
@@ -5739,7 +5739,7 @@ body:has(.confirmation-dialog[open]) { overflow: hidden; }
   font-size: 12px; font-weight: 700; text-align: center;
 }
 
-/* ==== Admin after the owner's five-group brief (plan 2026-12-09-admin-reference-ui) =====================================
+/* ==== Admin after the owner's five-group brief ==========================================================================
    The ⋮ row menu, the order amount with its way of paying, customer groups under the name, the checkboxes' bar and the
    inline sale status of Sản phẩm, its price filter, Kho's received/sold chart and "Cần chú ý", Thống kê's revenue blocks
    and the monthly target line. Admin colours only (ink, greys, the status table); dark values come from --adm-* / --st-*. */
@@ -5821,7 +5821,7 @@ body:has(.confirmation-dialog[open]) { overflow: hidden; }
 :root:root:root:root:root:root:root:root:root:root:root:root body.route-admin .is-recharts :is(line.target-line, .target-line line) { stroke: var(--adm-hint); stroke-width: 1.5; }
 :root:root:root:root:root:root:root:root:root:root:root:root body.route-admin .is-recharts .target-label { fill: var(--adm-hint); font-size: 12px; font-weight: 600; }
 
-/* ==== UI polish, wave 1 (plan 2026-12-10-ui-polish-all-pages, owner 10/12/2026: "chỉnh đẹp lên", colours unchanged) =======
+/* ==== UI polish, wave 1 (owner 10/12/2026: "chỉnh đẹp lên", colours unchanged) ============================================
    L1: a figure on an admin card stays on one line (no "1.471.075.00 / 0đ", no "đ" falling to the next line); its size follows
    the card's width instead. L2: the stock page's card icon sits above its label. L3: a page's own buttons passed into the
    head's actions (products, content, evaluation, methodology) join the export button in one wrapping row. */
@@ -5832,7 +5832,7 @@ body:has(.confirmation-dialog[open]) { overflow: hidden; }
 :root:root:root:root:root:root:root:root:root:root body.route-admin .inventory-metrics .metric-card > svg { display: block; }
 :root:root:root:root:root:root:root:root:root:root body.route-admin .admin-head-actions :is(.admin-head-actions, .content-actions) { display: contents; }
 
-/* ==== UI polish, wave 2: shop pages (same plan) ================================================================
+/* ==== UI polish, wave 2: shop pages ============================================================================
    D1: the product page's style ("Năng động") is information, not a choice, so it no longer looks like a chosen grey button:
    a light pill on the paper ground. D2: collection covers sit on the paper ground and multiply into it like product photos,
    so a cut-out on white (the beanie) matches the studio shots beside it (light theme only, as for .product-photo). */
@@ -5843,7 +5843,7 @@ body:has(.confirmation-dialog[open]) { overflow: hidden; }
 :root:root:root:root:root:root:root:root:root:root[data-theme="dark"] body.studio .collection-card-photo img { mix-blend-mode: normal; }
 @media (prefers-color-scheme: dark) { :root:root:root:root:root:root:root:root:root:root:not([data-theme="light"]) body.studio .collection-card-photo img { mix-blend-mode: normal; } }
 
-/* ==== UI polish, wave 3: admin (same plan, owner 10/12/2026 "làm tiếp đợt 3") ===========================================
+/* ==== UI polish, wave 3: admin (owner 10/12/2026 "làm tiếp đợt 3") ======================================================
    T1: every admin cell was nowrap (admin.css), so names, emails and product lists pushed six tables past their box at 1440px
    (warranty, returns, admin accounts, customers, suppliers, the report's recent orders) and cut the last columns. Text now
    wraps; numbers, prices, dates, status pills and action cells stay on one line. T2: on a computer the filter tabs wrap onto a
@@ -5871,7 +5871,7 @@ body:has(.confirmation-dialog[open]) { overflow: hidden; }
   :root:root:root:root:root:root:root:root:root:root:root:root body.route-admin .admin-table:has(thead th:nth-child(10)) thead th:last-child { z-index: 2; background: var(--adm-head, var(--adm-ink)); box-shadow: none; }
 }
 
-/* ==== Assistant: send a photo (plan 2026-12-10-assistant-photo-search, owner 10/12/2026) ====================================
+/* ==== Assistant: send a photo (owner 10/12/2026) ============================================================================
    A camera button at the start of the field, quiet like the header's icon buttons (no fill, a light round tint on hover),
    so the black send button stays the one strong mark. The field gives up its left padding to it. The shopper's photo sits
    above their bubble, rounded like it; the search's hints (a photo too small to read well) sit in small grey type. */

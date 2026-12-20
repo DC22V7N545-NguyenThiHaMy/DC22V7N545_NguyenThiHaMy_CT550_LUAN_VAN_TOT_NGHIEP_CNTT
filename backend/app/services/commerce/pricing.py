@@ -1,4 +1,4 @@
-"""The price a shopper pays now (plan 2026-12-05-admin-l3-sales-campaigns, #12).
+"""The price a shopper pays now (#12).
 
 `products.price` stays the shop's own price. A sale program that is on and running takes `percent` off it, rounded down
 to 1.000đ; when two running programs hold the same design the bigger cut wins (they never add up). The cart, the voucher
@@ -47,7 +47,7 @@ def price_of(product, db=None):
     return (discounted(product.price, program.percent), program) if program else (product.price, None)
 
 def effective_prices(db, products, at=None):
-    """{product id: price now} for many products, one query (FR1)."""
+    """{product id: price now} for many products, one query."""
     programs = running(db, at)
     return {p.id: discounted(p.price, programs[p.id].percent) if p.id in programs else p.price for p in products}
 

@@ -1,4 +1,4 @@
-"""Shop assistant, stage 1 (plan 2026-12-02-shop-assistant-chatbot): rules over the shop's own data, no outside service.
+"""Shop assistant, stage 1: rules over the shop's own data, no outside service.
 
 One message in, one answer out. The message is folded (accents and capitals do not matter, app/services/catalog/search.py) and
 read for an intent: an order question, a policy question (delivery and returns, payment, sizes, privacy), image search,

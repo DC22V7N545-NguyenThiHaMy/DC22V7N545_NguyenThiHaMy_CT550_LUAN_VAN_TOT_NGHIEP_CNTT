@@ -36,7 +36,7 @@ class Checkout(BaseModel):
     voucher_code: str = Field(default='', max_length=30)
     points_to_use: int = Field(default=0, ge=0, strict=True)
     payment_method: Literal['cod', 'vietqr', 'payos'] = 'cod'
-    # Also keep this address in the shopper's address book (plan 2026-12-03-account-addresses-returns-points, part A).
+    # Also keep this address in the shopper's address book.
     save_address: bool = False
 
     @field_validator('province')
@@ -83,7 +83,7 @@ class VoucherIn(BaseModel):
     max_discount: int | None = Field(default=None, gt=0)
     usage_limit: int | None = Field(default=None, gt=0)
     active: bool = True
-    # The last day the code works, as a Việt Nam date; empty = no end (plan 2026-12-02-admin-redesign).
+    # The last day the code works, as a Việt Nam date; empty = no end.
     expires_on: date | None = None
 
     @model_validator(mode='after')
@@ -97,7 +97,7 @@ class OrderStatus(BaseModel):
     status: OrderState
 
 
-# ---- Returns and reward points (plan 2026-12-03-account-addresses-returns-points, parts B and C) ----
+# ---- Returns and reward points ----
 class ReturnLineIn(BaseModel):
     order_item_id: int = Field(ge=1)
     quantity: int = Field(ge=1, le=99)

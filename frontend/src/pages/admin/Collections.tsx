@@ -11,7 +11,7 @@ import { AdminHead, FilterTabs, IconAction, plain, ProductCell, sortCell, Table,
 import { useSection } from '../../hooks/admin';
 import { MAX_PHOTO_BYTES, PHOTO_TYPES, uploadPhoto } from './Products';
 
-/* Bộ sưu tập (plan 2026-12-05-admin-l2-categories-collections, #18): the owner's collections, each with a cover, a
+/* Bộ sưu tập (#18): the owner's collections, each with a cover, a
    description and designs in the owner's order (up and down buttons; no drag-and-drop library). The shop shows one
    while it is on and has a design on sale. */
 

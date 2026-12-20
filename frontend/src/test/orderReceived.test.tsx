@@ -6,7 +6,7 @@ import { OrdersPage } from '../pages/Account';
 import { OrderDetail } from '../pages/admin/OrderDetail';
 import type { AdminOrder, Order } from '../types';
 
-// "Đã nhận được hàng" is the customer's (owner, 18/12/2026; plan 2026-12-18-customer-confirms-delivery): the button is in
+// "Đã nhận được hàng" is the customer's (owner, 18/12/2026): the button is in
 // their orders, the admin has no "Hoàn thành đơn".
 vi.mock('../api/api', async importOriginal => ({ ...await importOriginal<typeof import('../api/api')>(), api: vi.fn() }));
 const app = vi.hoisted(() => ({ toast: vi.fn(), confirmAction: vi.fn(), showModal: vi.fn(), closeModal: vi.fn() }));

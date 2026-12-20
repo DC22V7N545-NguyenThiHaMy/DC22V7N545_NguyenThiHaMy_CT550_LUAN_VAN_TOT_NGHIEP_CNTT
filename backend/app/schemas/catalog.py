@@ -41,13 +41,13 @@ class ProductIn(BaseModel):
     # Left out (older form, CSV import, scripts): a new product has none, an edited one keeps the ones it had.
     images: list[ImagePath] | None = Field(default=None, max_length=MAX_EXTRA_IMAGES)
     stock: int = Field(default=20, ge=0, le=10000)
-    # Each size's own stock (plan 2026-12-02-admin-redesign); a size left out takes `stock`. Left out: every size takes `stock`.
+    # Each size's own stock; a size left out takes `stock`. Left out: every size takes `stock`.
     stocks: dict[str, Annotated[int, Field(ge=0, le=10000)]] | None = Field(default=None, max_length=10)
     # Products sharing a design code are the colours of one design (revision 0013). Left out or blank: none.
     design_code: str | None = Field(default=None, max_length=40)
     warranty_days: int | None = Field(default=None, ge=0, le=3650)
     sizes: list[str] = Field(default=['S', 'M', 'L'], min_length=1, max_length=10)
-    # Only on create: the cost price written on the new product's first goods-in slip (plan 2026-12-01-stock-receipts-and-sales-stats).
+    # Only on create: the cost price written on the new product's first goods-in slip.
     cost_price: int | None = Field(default=None, ge=0, le=100000000)
 
     @field_validator('design_code')
@@ -87,7 +87,7 @@ class ProductIn(BaseModel):
 class TaxonomyIn(BaseModel):
     name: str = Field(min_length=2, max_length=100)
     description: str = Field(default='', max_length=1000)
-    # Categories only (plan 2026-12-05-admin-l2-categories-collections): the parent, or none for a top-level category.
+    # Categories only: the parent, or none for a top-level category.
     parent_id: int | None = Field(default=None, ge=1)
 
 
@@ -101,7 +101,7 @@ class ReviewModerationIn(BaseModel):
 
 
 class CollectionIn(BaseModel):
-    """A collection (plan 2026-12-05-admin-l2-categories-collections). The slug is made from the name when it is created."""
+    """A collection. The slug is made from the name when it is created."""
     name: str = Field(min_length=2, max_length=120)
     description: str = Field(default='', max_length=2000)
     cover_image: ImagePath | None = None

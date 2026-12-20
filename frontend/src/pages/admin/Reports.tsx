@@ -10,7 +10,7 @@ import { AdminHead, BarChart, ColumnChart, FilterTabs, IconAction, PaymentTabs, 
 import { AUDIT_AREAS } from './Dashboard';
 import { useSection, useThresholds } from '../../hooks/admin';
 
-/* The five small screens of the admin backlog (plan 2026-12-05-admin-backlog, items 1–5), built only on data the admin
+/* The five small screens of the admin backlog, built only on data the admin
    API already returns: the audit log, the order list, the user list and the product list. No endpoint or table is new.
    Đơn hàng and Khách hàng are tabs of Thống kê and follow its chosen days; the other three are pages of their own. */
 
@@ -224,7 +224,7 @@ export function VariantsSection() {
   const { go } = useApp();
   const tab = useFilterTab('tat-ca');
   // A size with 1 to this many left is "Size sắp hết" (Cài đặt › Ngưỡng, 2 by default); the product list's "Tổng tồn thấp"
-  // counts all sizes together (two names for two limits, Q1 of plan 2026-12-09-admin-reference-ui).
+  // counts all sizes together (two names for two limits).
   const { low_stock_size: sizeLow } = useThresholds();
   const { data: products, error, reload } = useSection('bien-the', () => api<Product[]>('/admin/products'));
   if (error) return <ErrorState error={error} onRetry={reload} />;

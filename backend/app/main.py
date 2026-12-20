@@ -30,9 +30,9 @@ async def lifespan(app):
     with SessionLocal() as db:
         db.execute(update(ModelRun).where(ModelRun.status == 'running').values(status='failed', message='Tác vụ bị gián đoạn khi máy chủ khởi động lại.', finished_at=now()))
         db.commit()
-        # The first three Cảm hứng articles, once, when the table is empty (plan 2026-12-05-admin-l4-site-content).
+        # The first three Cảm hứng articles, once, when the table is empty.
         ensure_articles(db)
-        # Points for the orders delivered before reward points existed, once (plan 2026-12-03-account-addresses-returns-points).
+        # Points for the orders delivered before reward points existed, once.
         ensure_backfill(db)
     if settings.clip_warmup:
         threading.Thread(target=warm_up_recommenders, daemon=True).start()

@@ -54,12 +54,12 @@ def change_password(payload: ChangePassword, response: Response, request: Reques
 
 @router.post('/logout-others')
 def logout_others(request: Request, user=Depends(current_user), db: Session = Depends(get_db)):
-    """Sign the account out on every other device, keeping this one (plan 2026-12-03-account-small-apis)."""
+    """Sign the account out on every other device, keeping this one."""
     return auth_flows.logout_others(request=request, user=user, db=db)
 
 @router.get('/sessions')
 def sessions(request: Request, user=Depends(current_user), db: Session = Depends(get_db)):
-    """This account's live sign-ins, this device first, then the most recently used (plan 2026-12-05-session-list)."""
+    """This account's live sign-ins, this device first, then the most recently used."""
     this_session = hashlib.sha256(request.cookies['hyma_session'].encode()).hexdigest()
     rows = [{'id': session_key(s.token_hash), 'device': device_label(s.user_agent), 'created_at': s.created_at.isoformat() if s.created_at else None,
              'last_seen_at': s.last_seen_at.isoformat() if s.last_seen_at else None, 'current': s.token_hash == this_session} for s in live_sessions(db, user)]
@@ -74,7 +74,7 @@ def end_session(key: str, request: Request, user=Depends(current_user), db: Sess
 
 @router.post('/change-email/start')
 def change_email_start(payload: ChangeEmailStart, request: Request, user=Depends(current_user), db: Session = Depends(get_db)):
-    """Step 1 of changing the sign-in email (plan 2026-12-05-change-email): the password proves the owner, a code goes to
+    """Step 1 of changing the sign-in email: the password proves the owner, a code goes to
     the new address. Whether that address already has an account is told only at step 2, to whoever reads its inbox."""
     throttle(request)
     if not user.password_hash:

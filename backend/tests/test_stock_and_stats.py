@@ -1,4 +1,4 @@
-"""Goods-in slips and the seller's statistics (plan 2026-12-01-stock-receipts-and-sales-stats)."""
+"""Goods-in slips and the seller's statistics."""
 from datetime import datetime, timedelta
 
 from sqlalchemy import func, select
@@ -52,7 +52,7 @@ def test_a_slip_adds_stock_and_records_who_and_when(admin):
     assert slip.status_code == 201, slip.text
     body = slip.json()
     assert body['by'] == 'Quản trị HỲ.MA' and body['received_at'][:10] == day.isoformat() and body['quantity'] == 5 and body['stock'] == 9
-    # Who took delivery is typed on the slip (plan 2026-12-09-receipt-received-by); who entered it still comes from the session.
+    # Who took delivery is typed on the slip; who entered it still comes from the session.
     assert body['received_by'] == 'Trần Thị Kho'
     too_long = {'sale_price': 400000, 'items': [{'size': 'M', 'quantity': 1}], 'received_by': 'x' * 101}
     assert admin.post(f'/api/admin/products/{pid}/receipts', json=too_long).status_code == 422
@@ -128,7 +128,7 @@ def test_stats_for_a_chosen_window(admin):
 
 
 def test_report_days_follow_vietnam_time(admin):
-    """An order at 00:30 in Việt Nam (17:30 UTC the day before) counts on its Việt Nam day (plan 2026-12-02)."""
+    """An order at 00:30 in Việt Nam (17:30 UTC the day before) counts on its Việt Nam day."""
     created = admin.post('/api/admin/products', json={**PRODUCT, 'name': 'Áo đặt lúc nửa đêm', 'stock': 3, 'sizes': ['M']}).json()
     assert admin.post('/api/admin/users', json={'full_name': 'Khách nửa đêm', 'email': 'nuadem@hyma.vn', 'password': 'MatKhau@123'}).status_code == 201
     shopper = login('nuadem@hyma.vn', 'MatKhau@123')
@@ -191,7 +191,7 @@ def test_profit_by_day_adds_up_and_shows_a_loss(admin):
 
 
 def test_slow_sellers_include_designs_that_sold_nothing(admin):
-    """Plan 2026-12-09-slow-sellers: designs on sale with stock left, fewest sold first, those that sold none included and
+    """Slow sellers: designs on sale with stock left, fewest sold first, those that sold none included and
     counted; sold out and stopped designs are left out; a cancelled order sells nothing."""
     def make(name, **extra):
         return admin.post('/api/admin/products', json={**PRODUCT, 'name': name, 'sizes': ['M'], 'cost_price': 200000, **extra}).json()
@@ -250,7 +250,7 @@ def test_dashboard_warns_about_a_sold_out_size(admin):
 
 
 def test_each_size_keeps_its_own_stock(admin):
-    """`stocks` sets each size on its own (plan 2026-12-02-admin-redesign): editing the price no longer levels every size to
+    """`stocks` sets each size on its own: editing the price no longer levels every size to
     one number, and a new product's first slip records each size's own quantity."""
     created = admin.post('/api/admin/products', json={**PRODUCT, 'name': 'Áo tồn riêng từng size', 'sizes': ['s', 'M', 'free size'],
                                                       'stocks': {'S': 5, 'm': 3, 'Freesize': 0}}).json()

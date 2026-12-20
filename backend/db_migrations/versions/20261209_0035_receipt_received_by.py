@@ -1,4 +1,4 @@
-"""Name who took delivery of a goods-in slip (plan 2026-12-09-receipt-received-by).
+"""Name who took delivery of a goods-in slip.
 
 The person who entered the slip (created_by_name) comes from the session; who physically received and checked the goods
 may be someone else, so it is typed on the slip. Empty on the slips written before.

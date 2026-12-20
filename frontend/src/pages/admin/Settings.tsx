@@ -9,7 +9,7 @@ import { AdminHead } from '../../components/admin/adminUi';
 import { useSection } from '../../hooks/admin';
 import { StoreSettingsPanels } from './Operations';
 
-/* Cài đặt › Thông báo (plan 2026-12-05-admin-settings-reconciliation, #27): the automatic notices, all on by default. */
+/* Cài đặt › Thông báo (#27): the automatic notices, all on by default. */
 const NOTICE_GROUPS: { title: string; note: string; items: [key: keyof NoticeSettings, label: string, hint: string][] }[] = [
   { title: 'Đơn hàng', note: 'Thông báo đơn hàng trong ứng dụng luôn được gửi (đặt hàng, đổi trạng thái, thanh toán, đổi trả).', items: [
     ['order_email', 'Gửi kèm email', 'Bản email của thông báo đơn hàng, cho tài khoản thật khi đã cấu hình SMTP.']] },
@@ -55,8 +55,8 @@ function NoticePanel() {
   );
 }
 
-/** Cài đặt › Ngưỡng và mục tiêu (plan 2026-12-09-admin-reference-ui, G2): the two stock limits the lists count with, each
- *  with its own name (Q1), and the monthly revenue target drawn on Thống kê › Doanh thu. */
+/** Cài đặt › Ngưỡng và mục tiêu: the two stock limits the lists count with, each
+ *  with its own name, and the monthly revenue target drawn on Thống kê › Doanh thu. */
 function ThresholdPanel() {
   const { toast } = useApp();
   const { data, error, reload, mutate } = useAsync(() => api<Thresholds>('/admin/thresholds'), []);
@@ -130,7 +130,7 @@ export function SettingsSection() {
       {/* Groups by what the owner checks first (owner, 02/12/2026: "Phân nhóm cấu hình rõ ràng"): selling and delivery,
           payments and sign-in services, security, AI, appearance. */}
       <div className="admin-panels settings-panels">
-        {/* Editable (plan 2026-12-05-admin-backlog-m, #27): the shop's details and the SEO title; the rest stays read-only. */}
+        {/* Editable (#27): the shop's details and the SEO title; the rest stays read-only. */}
         <StoreSettingsPanels />
         <NoticePanel />
         <ThresholdPanel />

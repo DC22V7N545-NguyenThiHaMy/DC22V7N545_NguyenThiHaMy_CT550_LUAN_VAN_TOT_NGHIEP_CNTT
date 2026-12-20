@@ -3,7 +3,7 @@
   python scripts/simulate_searches.py            # read only: prints what would be written, changes nothing
   python scripts/simulate_searches.py --apply    # replaces the simulated rows of search_logs (real searches are kept)
 
-Plan 2026-12-03-admin-dashboard-charts, Q1 = (b), approved by the owner on 03/12/2026. Every row has simulated = True and
+Approved by the owner on 03/12/2026. Every row has simulated = True and
 the admin shows them as "mô phỏng", like the simulated orders and interactions.
 
 How a search is made up: a simulated shopper searches a few minutes before some of the designs they viewed, using words a

@@ -1,4 +1,4 @@
-"""Shop assistant, stage 1 (plan 2026-12-02-shop-assistant-chatbot): rules over the shop's own data, nothing stored."""
+"""Shop assistant, stage 1: rules over the shop's own data, nothing stored."""
 import pytest
 from sqlalchemy import func, select
 from app.core.database import SessionLocal

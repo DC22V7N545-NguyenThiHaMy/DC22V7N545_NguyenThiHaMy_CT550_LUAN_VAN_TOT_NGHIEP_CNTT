@@ -110,7 +110,7 @@ if (typeof window !== 'undefined') {
 }
 
 /**
- * Logs a search made on the products page for the admin's "Từ khóa tìm kiếm nhiều" (plan 2026-12-03-admin-dashboard-charts):
+ * Logs a search made on the products page for the admin's "Từ khóa tìm kiếm nhiều":
  * only once the words have stayed the same for SETTLE_MS and their first page of results is on screen, so letters typed on
  * the way ("v", "va") are never counted; each search once per page load (the server also skips a repeat within 30 minutes).
  * `results` is null while the results of these words are still loading. A failed send is dropped quietly.

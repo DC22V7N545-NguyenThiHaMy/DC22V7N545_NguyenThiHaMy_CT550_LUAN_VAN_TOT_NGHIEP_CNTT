@@ -1,4 +1,4 @@
-"""Collections (lookbooks) the owner puts together (plan 2026-12-05-admin-l2-categories-collections): a name, a cover,
+"""Collections (lookbooks) the owner puts together: a name, a cover,
 a description and designs in the owner's order. The shop shows a collection only while it is on and has a design on sale."""
 from fastapi import HTTPException
 from sqlalchemy import func, select

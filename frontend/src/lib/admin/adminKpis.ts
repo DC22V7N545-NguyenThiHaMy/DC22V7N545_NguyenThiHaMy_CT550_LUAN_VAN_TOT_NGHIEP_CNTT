@@ -1,4 +1,4 @@
-/* Figures for the tiles on top of the admin lists (plan 2026-12-09-admin-reference-ui, G1), kept apart from the pages
+/* Figures for the tiles on top of the admin lists, kept apart from the pages
    so they can be tested on their own. */
 
 interface OrderLike { status: string; total: number }

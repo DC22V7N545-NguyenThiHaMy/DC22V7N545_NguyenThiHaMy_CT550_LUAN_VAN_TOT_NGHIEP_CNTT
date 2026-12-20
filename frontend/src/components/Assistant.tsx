@@ -12,7 +12,7 @@ import { Img } from './Img';
 import { useQuickView } from './ProductDetail';
 
 /**
- * The shop assistant (plan 2026-12-02-shop-assistant-chatbot, stage 1): a round button in the corner opens a chat that
+ * The shop assistant (stage 1): a round button in the corner opens a chat that
  * answers from the shop's own data. This tab keeps the transcript and an ID for the temporary server-side filters.
  *
  * Redesigned 03/12/2026 after the chat widgets shoppers already know (Intercom-style messengers, Amazon's shopping
@@ -23,7 +23,7 @@ import { useQuickView } from './ProductDetail';
 type Message = {
   from: 'me' | 'bot'; text: string; products?: Product[]; links?: AssistantReply['links']; actions?: AssistantReply['actions'];
   at?: number; source?: AssistantReply['source'] | 'claude'; private?: boolean; numbered?: boolean;
-  // A photo the shopper sent (plan 2026-12-10-assistant-photo-search): a blob: URL kept in memory only, never in the
+  // A photo the shopper sent: a blob: URL kept in memory only, never in the
   // saved transcript; `notes` are the image search's hints, such as a photo too small to read well.
   photo?: string; notes?: string[];
 };
@@ -92,7 +92,7 @@ function AssistantPanel({ owner }: { owner: number | null }) {
   const [text, setText] = useState('');
   const [busy, setBusy] = useState(false);
   const [hint, setHint] = useState(false);
-  // The bubble steps away while the footer is on screen: it sat on the newsletter's "Đăng ký" (plan 2026-12-10-ui-polish, L5).
+  // The bubble steps away while the footer is on screen: it sat on the newsletter's "Đăng ký".
   const [atFooter, setAtFooter] = useState(false);
   const [hidden, setHidden] = useState(() => { try { return localStorage.getItem(HIDDEN) === '1'; } catch { return false; } });
   // The welcome screen's photos, fetched the first time the panel opens: the most viewed dress, jeans (worn with a top) and

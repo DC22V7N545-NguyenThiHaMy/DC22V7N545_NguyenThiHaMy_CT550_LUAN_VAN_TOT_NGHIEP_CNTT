@@ -4,7 +4,7 @@ Revision ID: 0020
 Revises: 0019
 Create Date: 2026-12-05
 
-Plan 2026-12-05-admin-l4-site-content (approved by the owner, 05/12/2026). One new table; the three articles that were
+Approved by the owner, 05/12/2026. One new table; the three articles that were
 written in app/routes/storefront.py are added once, word for word, by services/articles.ensure_articles at start-up.
 """
 from alembic import op

@@ -10,7 +10,7 @@ import type { Product } from '../../types';
 import { ProductCell, ReportButton, reportUrl, sortCell, sortDateCell, Table } from '../../components/admin/adminUi';
 import type { Supplier } from './Suppliers';
 
-/* Goods-in slips (plan 2026-12-01-stock-receipts-and-sales-stats): what came in, when, who entered it, at what cost
+/* Goods-in slips: what came in, when, who entered it, at what cost
    and selling price. The server takes who entered it from the session and adds the quantities to the sizes' stock. */
 
 export interface Receipt {
@@ -18,7 +18,7 @@ export interface Receipt {
   cost_price: number | null; sale_price: number; note: string; simulated: boolean; items: { size: string; quantity: number }[]; quantity: number;
   // Who delivered it (#20): the supplier's id, and its name as written on the slip (a later rename leaves it).
   supplier_id: number | null; supplier: string;
-  /** Who took delivery and checked the goods, typed on the slip (plan 2026-12-09-receipt-received-by); '' when not given.
+  /** Who took delivery and checked the goods, typed on the slip; '' when not given.
       Missing from a server process started before the change. */
   received_by?: string;
 }

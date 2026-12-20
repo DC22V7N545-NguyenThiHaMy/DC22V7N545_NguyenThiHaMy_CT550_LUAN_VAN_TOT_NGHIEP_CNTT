@@ -12,7 +12,7 @@ import { FUNNEL_LABELS } from './Dashboard';
 import { useSection } from '../../hooks/admin';
 import { customerKpis, DORMANT_DAYS, NEW_CUSTOMER_DAYS, SEGMENTS, segmentsOf, VIP_SPEND } from '../../lib/admin/segments';
 
-/** Create or edit an account (plan 2026-12-01). The password is required for a new account; on an existing one it is
+/** Create or edit an account. The password is required for a new account; on an existing one it is
  *  optional and, when set, signs the person out everywhere. Passwords are never shown. */
 function UserForm({ account, onSaved }: { account: AdminUser | null; onSaved: () => void }) {
   const { toast, closeModal } = useApp();
@@ -44,7 +44,7 @@ function UserForm({ account, onSaved }: { account: AdminUser | null; onSaved: ()
         <div className="field"><label htmlFor="u-phone">Số điện thoại</label><input id="u-phone" name="phone" type="tel" placeholder="Không bắt buộc" defaultValue={account?.phone ?? ''} pattern="0[0-9]{9,10}" title="10–11 chữ số, bắt đầu bằng 0" /></div>
       </div>
       <div className="field-row">
-        {/* One shop, one admin (D3, plan 2026-12-09-admin-reference-ui): the server refuses a second one, so the form offers none.
+        {/* One shop, one admin: the server refuses a second one, so the form offers none.
             The admin editing their own account keeps the role. */}
         {account?.role === 'admin' ? <input type="hidden" name="role" value="admin" />
           : <div className="field"><label htmlFor="u-role">Vai trò</label><select id="u-role" name="role" defaultValue={pendingReview ? '' : 'user'}>
@@ -94,7 +94,7 @@ function AccountLockForm({ account, onSaved }: { account: AdminUser; onSaved: ()
   );
 }
 
-/** Six tiles on top of the customers list (plan 2026-12-09-admin-reference-ui, G1), the admin left out. */
+/** Six tiles on top of the customers list, the admin left out. */
 function CustomerTiles({ shoppers, now }: { shoppers: AdminUser[]; now: number }) {
   const k = customerKpis(shoppers, now);
   return <StatTiles items={[
@@ -226,7 +226,7 @@ export function UsersSection() {
         key: t.key, label: t.label, count: (customerView && t.key !== 'quan-tri' ? shoppers : all).filter(t.test).length,
       }))} />}
       {/* Phone, address, role and the time of sign-up as their own columns (owner, 09/12/2026, after a reference list). */}
-      {/* Total spent and the last order (plan 2026-12-09-admin-reference-ui, G1); the customer groups sit under the name. */}
+      {/* Total spent and the last order; the customer groups sit under the name. */}
       <Table cards queryState={tableQuery} key={tab} headers={[customerView ? 'Khách hàng' : 'Người dùng', 'SĐT', 'Địa chỉ', 'Vai trò', 'Trạng thái', 'Đơn', 'Tổng chi', 'Mua gần nhất', 'Ngày tạo', 'Thao tác']}
         searchLabel="Tên, email, điện thoại hoặc địa chỉ"
         search={users.map(u => `${u.name} ${u.email} ${u.username ?? ''} ${u.phone ?? ''} ${u.province ?? ''} ${u.address ?? ''}`)} rows={users.map(u => {

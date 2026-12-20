@@ -8,7 +8,7 @@ import { AdminHead, ProductCell, ReportButton, reportUrl, sortCell, sortDateCell
 import { useSection } from '../../hooks/admin';
 import { DateRange } from './Stock';
 
-/* Goods out and stock counts (plan 2026-12-05-admin-l1-stock-reviews, #19). Both pages list the designs on sale with
+/* Goods out and stock counts (#19). Both pages list the designs on sale with
    their stock per size, open a slip for one of them, and show the slips of the chosen days. The server takes the stock
    with conditional updates: a goods-out slip never takes more than there is, and a count made on old figures is refused. */
 

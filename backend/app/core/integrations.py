@@ -1,4 +1,4 @@
-"""Cài đặt › Tích hợp (plan 2026-12-05-admin-settings-reconciliation, #27): each outside service the site can use, whether
+"""Cài đặt › Tích hợp (#27): each outside service the site can use, whether
 it is configured, which `.env` keys it needs and what happens without it. Read-only and never a secret: credentials are
 reported as set or not set, and the database only by its kind (its URL may hold a password). The callback addresses are
 shown because the owner has to enter them at Google, Facebook and payOS; they are not secret."""

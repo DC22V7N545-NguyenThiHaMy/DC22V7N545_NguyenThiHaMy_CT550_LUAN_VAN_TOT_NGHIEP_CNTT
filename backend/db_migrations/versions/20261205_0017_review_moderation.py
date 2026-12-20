@@ -4,7 +4,7 @@ Revision ID: 0017
 Revises: 0016
 Create Date: 2026-12-05
 
-Plan 2026-12-05-admin-l1-stock-reviews (approved by the owner, 05/12/2026). Additive: every existing review becomes
+Approved by the owner, 05/12/2026. Additive: every existing review becomes
 'published' through the column default, so the shop shows exactly what it showed before; one new, empty table.
 """
 from alembic import op

@@ -4,7 +4,7 @@ Revision ID: 0022
 Revises: 0021
 Create Date: 2026-12-05
 
-Plan 2026-12-05-admin-l3-sales-campaigns (approved by the owner, 05/12/2026). One new, empty table. Sending a campaign is
+Approved by the owner, 05/12/2026. One new, empty table. Sending a campaign is
 simulated: no e-mail is sent, `simulated` is always true.
 """
 from alembic import op

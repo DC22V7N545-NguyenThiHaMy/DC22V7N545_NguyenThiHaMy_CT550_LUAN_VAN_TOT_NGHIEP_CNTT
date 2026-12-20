@@ -11,9 +11,9 @@ import { AdminHead, FilterTabs, IconAction, plain, sortCell, sortDateCell, Table
 import { useSection } from '../../hooks/admin';
 import { MAX_PHOTO_BYTES, PHOTO_TYPES, uploadPhoto } from './Products';
 
-/* Nội dung website (plan 2026-12-05-admin-l4-site-content): the words and pictures of the running strip, the campaign
-   banner and the footer's policy links (#22), and the Cảm hứng articles (#23). Since plan
-   2026-12-05-admin-l6-suppliers-menu-pages also the header menu's simple links and the two cards of the "Sản phẩm" panel
+/* Nội dung website: the words and pictures of the running strip, the campaign
+   banner and the footer's policy links (#22), and the Cảm hứng articles (#23). Since 05/12/2026
+   also the header menu's simple links and the two cards of the "Sản phẩm" panel
    (#22 Menu), and the information pages (#24, PagesSection below). The layout of the home page and the two mega panels
    is the owner's design and is not edited here. Everything is plain text; links stay inside the shop (the server checks
    both). Lists are ordered with up and down buttons. */

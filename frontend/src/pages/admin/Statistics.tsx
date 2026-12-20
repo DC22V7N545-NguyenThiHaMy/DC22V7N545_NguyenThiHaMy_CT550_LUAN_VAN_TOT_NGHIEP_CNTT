@@ -12,7 +12,7 @@ import { useSection } from '../../hooks/admin';
 import { CustomerReport, OrderReport } from './Reports';
 import { DateRange } from './Stock';
 
-/* Thống kê (plan 2026-12-01-stock-receipts-and-sales-stats): the seller picks the days; totals, best sellers by units sold
+/* Thống kê: the seller picks the days; totals, best sellers by units sold
    and what is running out at their own threshold. Cost and profit are estimated from the goods-in slips' cost prices. */
 
 interface StatProduct { id: number; name: string; thumbnail: string; category: string; brand: string; active: boolean; stock: number | null }
@@ -28,7 +28,7 @@ export interface SalesStats {
   best_sellers: (StatProduct & { quantity: number; revenue: number; cost: number | null; profit: number | null })[];
   running_low: (StatProduct & { sold: number; per_day: number; days_left: number | null })[];
   running_low_count: number;
-  /** Plan 2026-12-09-slow-sellers: designs on sale with stock left, fewest units sold in the period first (none sold included).
+  /** Slow sellers: designs on sale with stock left, fewest units sold in the period first (none sold included).
       Missing from a server process started before the change until it restarts. */
   slow_sellers?: (StatProduct & { quantity: number; last_sold: string | null; listed: string; stock_value: number | null })[];
   unsold_count?: number;

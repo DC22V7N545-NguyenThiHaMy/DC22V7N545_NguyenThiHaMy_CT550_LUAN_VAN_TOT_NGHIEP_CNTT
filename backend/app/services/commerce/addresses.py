@@ -1,4 +1,4 @@
-"""Address book (plan 2026-12-03-account-addresses-returns-points, part A, approved by the owner 05/12/2026).
+"""Address book (approved by the owner 05/12/2026).
 
 At most `LIMIT` addresses per account and exactly one default while there is any: the first one becomes the default,
 and deleting the default hands it to the newest one left. Orders copy the address when they are placed, so nothing

@@ -51,7 +51,7 @@ def save_notification_settings(payload: NoticeSettingsIn, db=Depends(get_db), us
 
 @router.get('/thresholds', dependencies=allow('tong-quan', 'san-pham', 'phan-tich', 'he-thong'))
 def stock_thresholds(db=Depends(get_db)):
-    """The stock limits and the monthly revenue target (plan 2026-12-09-admin-reference-ui, G2): read by Sản phẩm, Kho, Thống kê."""
+    """The stock limits and the monthly revenue target: read by Sản phẩm, Kho, Thống kê."""
     return read_thresholds(db)
 
 @router.put('/thresholds', dependencies=allow('he-thong'))

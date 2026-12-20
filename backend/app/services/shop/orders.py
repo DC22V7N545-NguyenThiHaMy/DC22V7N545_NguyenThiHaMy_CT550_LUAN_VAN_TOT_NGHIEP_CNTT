@@ -92,7 +92,7 @@ def place_order(db, user, payload, request, variant_ids=None):
     if not items: raise HTTPException(400, 'Giỏ hàng của bạn đang trống.')
     if payload.payment_method != 'cod' and not gateway_module(payload.payment_method).configured():
         raise HTTPException(422, f'{GATEWAYS[payload.payment_method]} chưa được cấu hình. Vui lòng chọn thanh toán khi nhận hàng.')
-    # Priced now, not when the cart was looked at: a sale program that ended meanwhile no longer counts (plan l3).
+    # Priced now, not when the cart was looked at: a sale program that ended meanwhile no longer counts.
     prices = effective_prices(db, [item.variant.product for item in items])
     total = sum(item.quantity * prices[item.variant.product_id] for item in items)
     shipping = shipping_fee(total, payload.province or None)
@@ -222,7 +222,7 @@ def cancel_own_order(order_id: int, user, db: Session):
     db.refresh(order)
     return serialize_order(order)
 
-# ---- Exchanges, returns and reward points (plan 2026-12-03-account-addresses-returns-points, parts B and C) ----
+# ---- Exchanges, returns and reward points ----
 def owned_return(db, user, request_id):
     request = db.get(ReturnRequest, request_id)
     if not request or request.user_id != user.id: raise HTTPException(404, 'Không tìm thấy yêu cầu đổi trả.')

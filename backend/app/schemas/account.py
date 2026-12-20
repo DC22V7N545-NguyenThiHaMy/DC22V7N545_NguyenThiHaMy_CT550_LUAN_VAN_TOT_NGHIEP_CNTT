@@ -39,7 +39,7 @@ class Register(EmailIn, NewPassword):
 
 
 class AdminUserUpdate(EmailIn):
-    """An account edited by an admin (plan 2026-12-01). Username and phone are optional (simulated and social accounts may
+    """An account edited by an admin. Username and phone are optional (simulated and social accounts may
     have none); a new password is optional and, when given, signs the person out everywhere."""
     full_name: str = Field(min_length=2, max_length=100)
     username: str | None = Field(default=None, max_length=30)
@@ -125,7 +125,7 @@ class Profile(BaseModel):
     style: str = Field(default='', max_length=100)
     color: str = Field(default='', max_length=50)
     budget: int = Field(default=2000000, ge=0, le=100000000)
-    # Optional (plan 2026-12-03-account-small-apis): left out keeps the saved number, empty clears it.
+    # Optional: left out keeps the saved number, empty clears it.
     phone: str | None = Field(default=None, max_length=20)
 
     @field_validator('phone')
@@ -163,7 +163,7 @@ class ChangePassword(BaseModel):
 
 
 class AddressIn(BaseModel):
-    """A saved delivery address (part A of plan 2026-12-03-account-addresses-returns-points), checked like an order's."""
+    """A saved delivery address, checked like an order's."""
     full_name: str = Field(min_length=2, max_length=100)
     phone: str = Field(pattern=r'^0\d{9,10}$')
     province: str = Field(min_length=1, max_length=40)

@@ -57,7 +57,7 @@ def remove_voucher(voucher_id: int, db, user):
     db.commit()
     return {'ok': True}
 
-# ---- Admin backlog, round M (plan 2026-12-05-admin-backlog-m) ----
+# ---- Admin backlog, round M ----
 NOTICE_LIMIT = 2000  # most accounts one notice may reach
 
 def send_notice(payload: NoticeIn, db, user):
@@ -72,7 +72,7 @@ def send_notice(payload: NoticeIn, db, user):
     db.commit()
     return {'recipients': len(ids)}
 
-# Sale programs and e-mail campaigns (plan 2026-12-05-admin-l3-sales-campaigns, #12 and #14); the audit area is `sale`.
+# Sale programs and e-mail campaigns (#12 and #14); the audit area is `sale`.
 def program_or_404(db, program_id):
     program = db.get(SaleProgram, program_id)
     if not program: raise HTTPException(404, 'Không tìm thấy chương trình giảm giá.')

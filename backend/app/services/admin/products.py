@@ -19,7 +19,7 @@ from app.services.inventory import stock as inventory
 
 def products(archived: bool, db):
     # `usage`: what refers to each design (orders, shopper interactions, reviews, recommendation logs); only one with none
-    # can be deleted for good (plan 2026-12-01).
+    # can be deleted for good.
     if archived:
         # Designs taken off sale (DELETE /products/{id}).
         rows = list(db.scalars(select(Product).where(Product.active.is_(False)).order_by(Product.id.desc())))
@@ -31,7 +31,7 @@ def products(archived: bool, db):
     usage = admin_ops.product_usage_map(db, [p.id for p in catalog])
     # ok: CLIP can use it; stale: image, text or model changed since it was made; missing: never made.
     last = inventory.last_receipts(db, [p.id for p in catalog])
-    # Units sold and shopper views of the last 30 days (plan 2026-12-09-admin-reference-ui, FR3).
+    # Units sold and shopper views of the last 30 days.
     activity = recent_activity(db, 30)
     return [{**serialize_product(p), 'clip_text': p.clip_text, 'usage': usage[p.id], 'last_receipt': last.get(p.id),
              'sold_30d': activity.get(p.id, (0, 0))[0], 'views_30d': activity.get(p.id, (0, 0))[1],
@@ -189,7 +189,7 @@ async def import_commit(file: UploadFile, db, user):
         db.commit()
     return result
 
-# Collections (plan 2026-12-05-admin-l2-categories-collections, #18).
+# Collections (#18).
 def collection_or_404(db, collection_id):
     collection = db.get(Collection, collection_id)
     if not collection: raise HTTPException(404, 'Không tìm thấy bộ sưu tập.')

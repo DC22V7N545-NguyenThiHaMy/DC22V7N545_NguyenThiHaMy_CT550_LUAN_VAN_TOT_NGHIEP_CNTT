@@ -30,18 +30,18 @@ def categories(db: Session = Depends(get_db)):
 
 @router.get('/site-content')
 def site_content(db: Session = Depends(get_db)):
-    """The running strip, the campaign banner and the footer's policy links (plan 2026-12-05-admin-l4-site-content)."""
+    """The running strip, the campaign banner and the footer's policy links."""
     return read(db)
 
 @router.get('/sale-programs/current')
 def current_sale_programs(db: Session = Depends(get_db)):
     """Sale programs running now or starting within 24 hours that hold a design on sale, for the home page's Flash Sale
-    band and its countdown (plan 2026-12-05-admin-l3-sales-campaigns). Empty: the band stays hidden."""
+    band and its countdown. Empty: the band stays hidden."""
     return upcoming_and_running(db)
 
 @router.get('/collections')
 def collections(db: Session = Depends(get_db)):
-    """The collections on show (on, with a design on sale), in the owner's order (plan 2026-12-05-admin-l2-categories-collections)."""
+    """The collections on show (on, with a design on sale), in the owner's order."""
     return public_list(db)
 
 @router.get('/collections/{slug}')
@@ -86,7 +86,7 @@ def report_review(review_id: int, payload: ReviewReportIn, request: Request, use
 
 @router.get('/store')
 def store_info(db: Session = Depends(get_db)):
-    """The shop's places, hotlines and email for the footer and Liên hệ (plan 2026-12-05-admin-backlog-m, #27)."""
+    """The shop's places, hotlines and email for the footer and Liên hệ (#27)."""
     return ss.read(db, ss.STORE_KEY, ss.STORE_DEFAULT)
 
 @router.get('/looks')
@@ -104,7 +104,7 @@ async def semantic(q: str = Query(min_length=2, max_length=150), k: int = Query(
 
 @router.post('/search-log', status_code=204, dependencies=[Depends(search_log_throttle)])
 def search_log(payload: SearchLogIn, request: Request, user=Depends(optional_user), db: Session = Depends(get_db)):
-    """One search made on the products page (plan 2026-12-03-admin-dashboard-charts). Anonymous: the account or browser id
+    """One search made on the products page. Anonymous: the account or browser id
     is only hashed to skip repeats. An automated browser's searches are measurement noise and are not kept."""
     return catalog_service.search_log(payload=payload, request=request, user=user, db=db)
 
@@ -121,7 +121,7 @@ def storefront(db=Depends(get_db)):
 
 @router.get('/journal')
 def journal(db=Depends(get_db)):
-    # Published articles, newest first, with the fields the shop always had (plan 2026-12-05-admin-l4-site-content).
+    # Published articles, newest first, with the fields the shop always had.
     return [serialize_item(a) for a in published(db)]
 
 @router.get('/journal/{slug}')

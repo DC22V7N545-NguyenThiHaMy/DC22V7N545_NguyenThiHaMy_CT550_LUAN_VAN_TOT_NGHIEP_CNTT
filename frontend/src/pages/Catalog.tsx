@@ -113,7 +113,7 @@ export default function Catalog() {
     if (onSale && !apiParams.get('sort')) apiParams.set('sort', 'discount');
     return api<ProductPage>('/products?' + apiParams);
   }, [search]);
-  // The admin's keyword chart counts a search once its words have settled and its results are shown (FR3 of the plan).
+  // The admin's keyword chart counts a search once its words have settled and its results are shown.
   useSearchLog(q, semantic ? 'ai' : 'keyword', data && !loading ? data.total : null, (Number(params.get('page')) || 1) === 1);
   const tracking = useMemo<Tracking | undefined>(() => (q ? { slot: 'search', method: semantic ? 'semantic' : 'keyword' } : undefined), [q, semantic]);
   // The page's entry fade runs when the filters change, not on every letter typed in the search box.
@@ -267,7 +267,7 @@ export default function Catalog() {
               <h3>Danh mục <span>−</span></h3>
               <select name="category" aria-label="Danh mục" defaultValue={params.get('category') || ''}>
                 <option value="">Tất cả danh mục</option>
-                {/* As a tree (plan 2026-12-05-admin-l2-categories-collections): a parent, then its children set in; picking a parent shows its children's designs too. */}
+                {/* As a tree: a parent, then its children set in; picking a parent shows its children's designs too. */}
                 {categoryTree(categories.filter(c => c.count !== 0 || c.id === Number(params.get('category')))).map(({ item: c, depth }) => <option key={c.id} value={c.id}>{depth ? `— ${c.name}` : c.name}</option>)}
               </select>
             </div>

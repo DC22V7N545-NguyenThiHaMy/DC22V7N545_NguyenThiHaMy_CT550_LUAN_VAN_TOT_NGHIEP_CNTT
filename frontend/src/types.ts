@@ -8,7 +8,7 @@ export interface Product {
   category_id: number; brand_id: number; category: string; brand: string; stock: number;
   created_at: string; is_new: boolean; variants: Variant[]; images: string[];
   rating?: number | null; review_count?: number; simulated_review_count?: number; sold?: number; simulated_sold?: number;
-  /** What a shopper pays now: `price` less a running sale program (plan 2026-12-05-admin-l3-sales-campaigns). Older payloads lack it. */
+  /** What a shopper pays now: `price` less a running sale program. Older payloads lack it. */
   current_price?: number; sale_program?: SaleBadge | null;
   score?: number; reason?: string; clip_text?: string;
   /** Products sharing a design code are the colours of one design; `colors` lists them (product page only). */
@@ -30,7 +30,7 @@ export interface User {
   role: 'admin' | 'user'; google_linked: boolean; facebook_linked: boolean; has_password: boolean; preferences: Preferences;
 }
 
-/** A voucher as a shopper sees it (plan 2026-12-03-account-small-apis): `remaining` is null when uses are unlimited. */
+/** A voucher as a shopper sees it: `remaining` is null when uses are unlimited. */
 /** One signed-in device of this account (GET /api/auth/sessions); `id` names the session but cannot sign in. */
 export interface SignedInDevice { id: string; device: string; created_at: string | null; last_seen_at: string | null; current: boolean }
 export interface WalletVoucher { code: string; description: string; kind: 'percent' | 'fixed' | 'shipping'; value: number; min_order: number; max_discount: number | null; expires_at: string | null; remaining: number | null }
@@ -44,7 +44,7 @@ export interface Cart { items: CartItem[]; total: number; shipping: number; coun
 export const EMPTY_CART: Cart = { items: [], total: 0, shipping: 0, count: 0 };
 
 export interface Named { id: number; name: string; description: string; count?: number; parent_id?: number | null }
-/** A collection in the admin (plan 2026-12-05-admin-l2-categories-collections); `on_sale` counts its designs on sale. */
+/** A collection in the admin; `on_sale` counts its designs on sale. */
 export interface AdminCollection { id: number; slug: string; name: string; description: string; cover_image: string | null; active: boolean; position: number; created_at: string; product_ids: number[]; on_sale: number }
 /** A collection on show in the shop: without a cover of its own, `cover_image` is its first design's photo. */
 export interface CollectionCard { slug: string; name: string; description: string; cover_image: string; count: number }
@@ -99,7 +99,7 @@ export interface Order {
   receivable?: boolean; auto_complete_at?: string | null;
   /** Online orders awaiting payment: after this time (UTC) the order is cancelled and its stock released. */
   pay_before?: string | null;
-  /** Delivered orders (plan 2026-12-03-account-addresses-returns-points): until when a return can be asked (null: not now),
+  /** Delivered orders: until when a return can be asked (null: not now),
    *  whether one is open, and the pieces of each line (by order item id) still returnable. */
   return_until?: string | null; return_open?: boolean; returnable?: Record<string, number>; sizes?: Record<string, { size: string; in_stock: boolean }[]>;
 }
@@ -140,7 +140,7 @@ export interface Analytics {
   top_products: { id: number; name: string; quantity: number; revenue: number }[];
   payments: Record<string, number>; vouchers: Record<string, number>; recommendation_revenue: number; recommendation_share: number;
   recommendation_by_slot: Record<string, number>; simulated: boolean;
-  /** Thống kê › Doanh thu (plan 2026-12-09-admin-reference-ui, G2). Admin accounts are never among the customers. Older servers lack these. */
+  /** Thống kê › Doanh thu. Admin accounts are never among the customers. Older servers lack these. */
   top_customers?: { id: number; name: string; email: string; simulated: boolean; orders: number; revenue: number }[];
   recent_orders?: { id: number; full_name: string; total: number; status: string; payment_method: string; created_at: string }[];
   store_summary?: { products_on_sale: number; average_rating: number | null; reviews: number; buyers: number; returning: number; returning_rate: number | null };
@@ -160,7 +160,7 @@ export interface Storefront {
 }
 export interface JournalItem { slug: string; title: string; category: string; image: string; minutes: number; intro: string }
 export interface JournalArticle extends JournalItem { sections: [string, string][]; cta: string; href: string }
-/** An article in the admin (plan 2026-12-05-admin-l4-site-content): drafts too. */
+/** An article in the admin: drafts too. */
 export interface SaleBadge { name: string; kind: 'flash' | 'program'; percent: number; ends_at: string }
 export interface CurrentSale { id: number; name: string; kind: 'flash' | 'program'; percent: number; starts_at: string; ends_at: string; running: boolean; products: number }
 export interface AdminSaleProgram {
@@ -176,7 +176,7 @@ export interface AdminCampaign {
 }
 export interface AdminArticle extends JournalArticle { id: number; status: 'draft' | 'published'; created_by_name: string; published_at: string | null; updated_at: string; created_at: string }
 // `edited`: rewritten (or made) in Quản trị › Trang tĩnh; it then has an opening paragraph and headed sections, shown plain
-// in place of the designed layout (plan 2026-12-05-admin-l6-suppliers-menu-pages).
+// in place of the designed layout.
 export interface InfoPage { title: string; content: string; edited: boolean; intro?: string; sections?: [string, string][] }
 
 export interface ModelRun { id: number; kind: string; status: 'running' | 'completed' | 'failed'; message: string; result: unknown; created_at: string; finished_at: string | null }
@@ -195,7 +195,7 @@ export interface SettingsOverview {
   operations: { free_shipping_from: number; zones: number; payment_timeout_minutes: number; vietqr: boolean; payos: boolean; email: boolean; google_login: boolean; facebook_login: boolean };
   security: { cookie_secure: boolean; cookie_samesite: string; session_days: number; rate_limit_per_minute: number; ai_rate_limit_per_minute: number; max_upload_mb: number; cors_origins: number };
   ai: { clip_model: string; clip_device: string; alpha: number };
-  // Cài đặt › Tích hợp (plan 2026-12-05-admin-settings-reconciliation): key names and callback addresses, never secret values.
+  // Cài đặt › Tích hợp: key names and callback addresses, never secret values.
   integrations: { key: string; name: string; purpose: string; configured: boolean; env: string[]; missing: string; facts: [string, string][] }[];
 }
 export type NoticeSettings = Record<'order_email' | 'price_drop' | 'back_in_stock' | 'favorite_email' | 'review_result' | 'contact_email', boolean>;
@@ -260,7 +260,7 @@ export interface Dashboard {
   recent_orders: { id: number; full_name: string; total: number; status: string; created_at: string }[];
   conversion_30d: { viewers: number; buyers: number; rate: number | null; days: number };
 }
-/** One figure of the overview: this period, the period before (same length) and one value per day (plan 2026-12-03-admin-dashboard-charts). */
+/** One figure of the overview: this period, the period before (same length) and one value per day. */
 export interface OverviewFigure { value: number | null; previous: number | null; series: number[] }
 export interface Overview {
   days: number; from: string; to: string; simulated: boolean;
@@ -284,7 +284,7 @@ export interface Overview {
 export interface NewsletterSubscriber { id: number; email: string; user_id: number | null; created_at: string }
 export interface AdminUser { id: number; name: string; email: string; username: string | null; phone: string | null; email_verified: boolean; google_linked: boolean; facebook_linked: boolean; role: User['role']; simulated: boolean; created_at: string; orders?: number;
   locked?: boolean; locked_at?: string | null; locked_reason?: string | null; account_state?: 'active' | 'locked' | 'pending_review'; stored_role?: string | null;
-  /** Orders not cancelled, their money and the last of them (customer groups, plan 2026-12-05-admin-backlog-m). */
+  /** Orders not cancelled, their money and the last of them (customer groups). */
   kept_orders?: number; spent?: number; last_order_at?: string | null;
   /** Default saved address, else the latest order's delivery line (province then empty). Owner, 09/12/2026. */
   province?: string; address?: string }
@@ -311,13 +311,13 @@ export interface DatasetInfo {
     latest_real_interaction: string | null; latest_embedding: string | null; schema_version: string | null };
 }
 
-/** One answer of the shop assistant (POST /api/assistant, plan 2026-12-02-shop-assistant-chatbot). */
+/** One answer of the shop assistant (POST /api/assistant). */
 export interface AssistantReply {
   reply: string; products: Product[]; links: { label: string; href: string }[]; chips: string[];
   intent: string; source: 'rules' | 'gemini' | 'nvidia';
   conversation_id?: string; conversation_reset?: boolean;
   actions?: { type: 'choose_size'; product_id: number; size: string | null }[];
 }
-// Address book (plan 2026-12-03-account-addresses-returns-points, part A).
+// Address book.
 export interface Address { id: number; full_name: string; phone: string; province: string; address: string; is_default: boolean; created_at: string; updated_at: string }
 export interface AddressBook { limit: number; addresses: Address[] }

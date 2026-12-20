@@ -119,7 +119,7 @@ export function AccountSidebar() {
   );
 }
 
-/** Change the sign-in email (plan 2026-12-05-change-email): the password, then the 6-digit code sent to the new address.
+/** Change the sign-in email: the password, then the 6-digit code sent to the new address.
     The password stays in this dialog's memory only, so "Gửi lại mã" can ask again without retyping it. */
 function ChangeEmailDialog() {
   const { user, setUser, closeModal, toast } = useApp();
@@ -210,10 +210,10 @@ function PasswordForm() {
   );
 }
 
-/** Sign the account out on every other device without changing the password (plan 2026-12-03-account-small-apis). */
+/** Sign the account out on every other device without changing the password. */
 const seenAt = (value: string) => `${formatTime(value)} ${formatDate(value)}`;
 
-/** Signed-in devices, each signed out on its own, plus "sign out every other device" (plans 2026-12-03-account-small-apis, 2026-12-05-session-list). */
+/** Signed-in devices, each signed out on its own, plus "sign out every other device". */
 function SignOutOthers() {
   const { toast, confirmAction } = useApp();
   const [busy, setBusy] = useState(false);
@@ -345,7 +345,7 @@ function ProfileForm({ user }: { user: User }) {
 type Zones = { zones: ShippingZone[] };
 type Draft = Pick<Address, 'full_name' | 'phone' | 'province' | 'address'> & { id?: number; is_default?: boolean };
 
-/** Add or edit one saved address (plan 2026-12-03-account-addresses-returns-points, part A). Opens in the small modal. */
+/** Add or edit one saved address. Opens in the small modal. */
 function AddressForm({ draft, zones, first, onSaved }: { draft: Draft; zones: ShippingZone[]; first: boolean; onSaved: (book: AddressBookData) => void }) {
   const { closeModal, toast } = useApp();
   const [error, setError] = useState('');
@@ -393,7 +393,7 @@ function AddressForm({ draft, zones, first, onSaved }: { draft: Draft; zones: Sh
 }
 
 /**
- * Address book (plan 2026-12-03-account-addresses-returns-points, part A): up to 10 saved addresses, exactly one default,
+ * Address book: up to 10 saved addresses, exactly one default,
  * picked at checkout. Addresses of past orders that are not in the book yet are offered for saving, since the book is new.
  */
 function AddressBook() {
@@ -476,7 +476,7 @@ function AddressBook() {
 
 const VOUCHER_GROUPS = [['available', 'Dùng được'], ['used', 'Đã dùng'], ['expired', 'Hết hạn']] as const;
 
-/** Voucher wallet (plan 2026-12-03-account-small-apis): codes usable now, codes used on the shopper's orders, codes run out. */
+/** Voucher wallet: codes usable now, codes used on the shopper's orders, codes run out. */
 function VoucherWalletCard() {
   const { toast } = useApp();
   const { data, error, reload } = useAsync(() => api<VoucherWallet>('/vouchers'), []);
@@ -525,7 +525,7 @@ function VoucherWalletCard() {
 
 const STARS = (rating: number) => '★★★★★'.slice(0, rating) + '☆☆☆☆☆'.slice(0, 5 - rating);
 
-/** "Đánh giá của tôi" (plan 2026-12-03-account-small-apis): delivered designs waiting for a review, and the reviews written. */
+/** "Đánh giá của tôi": delivered designs waiting for a review, and the reviews written. */
 function MyReviewsCard() {
   const { showModal, closeModal, toast } = useApp();
   const { data, error, reload } = useAsync(() => api<MyReviews>('/my/reviews'), []);
@@ -790,7 +790,7 @@ export function OrdersPage() {
       }
     });
   };
-  // Exchanges and returns (plan 2026-12-03-account-addresses-returns-points): the form loads with its page's code.
+  // Exchanges and returns: the form loads with its page's code.
   const askReturn = (order: Order) => run(`return-${order.id}`, async () => {
     try {
       const { ReturnForm } = await import('./ReturnsPoints');

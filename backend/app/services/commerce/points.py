@@ -1,4 +1,4 @@
-"""Reward points (plan 2026-12-03-account-addresses-returns-points, part C; admin backlog #10).
+"""Reward points (admin backlog #10).
 
 Points earned from delivered orders, changes by the shop, checkout redemptions and refunds share the same ledger.
 Only points earned from orders and taken back on returns affect the member tier.
