@@ -1,6 +1,6 @@
 # Nghiệm thu hai vai trò HỲ.MA · 07/12/2026
 
-Đối chiếu 15 tiêu chí ở mục 7 của tài liệu yêu cầu hai vai trò. Phạm vi triển khai theo kế hoạch bản gọn G0–G7 và quyết định D1–D7. Mốc trước thay đổi là commit `f475c41`. Kết quả dùng SQLite cô lập và PostgreSQL thử nghiệm riêng. Database `hyma` chỉ được đọc để sao lưu và xác minh số liệu. [Báo cáo trước triển khai](https://github.com/DC22V7N545-NguyenThiHaMy/DC22V7N545_NguyenThiHaMy_LUAN_VAN/blob/4fb7a597fe7b613ca523457390134222e48b2591/BAO_CAO_KIEM_TRA_2_VAI_TRO.md)
+Đối chiếu 15 tiêu chí ở mục 7 của tài liệu yêu cầu hai vai trò. Phạm vi triển khai theo kế hoạch bản gọn G0–G7 và quyết định D1–D7. Mốc trước thay đổi là commit `f475c41`. Kết quả dùng SQLite cô lập và PostgreSQL thử nghiệm riêng. Database `hyma` chỉ được đọc để sao lưu và xác minh số liệu. [Báo cáo trước triển khai](https://github.com/DC22V7N545-NguyenThiHaMy/DC22V7N545-NguyenThiHaMy-DC22V7N545_NguyenThiHaMy_CT550_LUAN_VAN_TOT_NGHIEP_CNTT/blob/4fb7a597fe7b613ca523457390134222e48b2591/BAO_CAO_KIEM_TRA_2_VAI_TRO.md)
 
 Bản yêu cầu gốc được lưu trong `deadline_LUAN_VAN.zip`, tại `deadline_LUAN_VAN/yeu_cau_codex_2_vai_tro_web_thoi_trang.md`.
 
